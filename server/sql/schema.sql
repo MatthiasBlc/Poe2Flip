@@ -60,17 +60,3 @@ WHERE vol_a > 0 AND vol_b > 0 AND ratio_low_a > 0 AND ratio_high_a > 0
 ALTER TABLE items ADD COLUMN IF NOT EXISTS gold_fee int;
 -- Chemin de l'image du jeu, ex. Art/2DItems/Currency/CurrencyModValues
 ALTER TABLE items ADD COLUMN IF NOT EXISTS icon text;
-
--- Ordres réellement passés en jeu, saisis à la main : seule mesure du prix obtenu.
-CREATE TABLE IF NOT EXISTS orders (
-  id         int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  league_id  int NOT NULL REFERENCES leagues,
-  side       text NOT NULL CHECK (side IN ('sell', 'buy')),
-  item_id    int NOT NULL REFERENCES items,
-  hub_id     int NOT NULL REFERENCES items,
-  item_qty   int NOT NULL CHECK (item_qty > 0),
-  hub_qty    int NOT NULL CHECK (hub_qty > 0),
-  gold       int CHECK (gold >= 0),        -- taxe payée, jamais convertie en prix
-  ref_rate   float8                        -- devise par objet, moyenne exécutée à la saisie
-);
