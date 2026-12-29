@@ -1,17 +1,25 @@
 import { Fragment, useMemo, useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import type { Side, Venue } from '@/api/client'
-import { formatPct, formatQty, formatRate, shortHub } from '@/lib/format'
+import { formatPct, formatQty, shortHub } from '@/lib/format'
 import { ItemIcon, ItemLink } from '@/lib/icons'
 import { advised, bestOf, shownGain, usualOf } from '@/lib/venues'
 import { OrderForm } from './OrderForm'
 import { OrdersTab } from './OrdersTab'
-import { Price } from './Price'
-import { Note, Table, Td, Th, field } from './ui'
+import { Price, Rate } from './Price'
+import { Lead, Missing, Pill, Table, Td, Th, field } from './ui'
 
 const PAGE = 50
 
-const formatQueue = (hours: number) => (hours < 1 ? '< 1 h' : `≈ ${formatQty(Math.round(hours))} h`)
+const QUEUE_INFO = 'Temps estimé avant que ton ordre passe, d’après les offres affichées. Certaines peuvent être fausses.'
+const SAFE_INFO = 'Prix utilisé pour calculer le gain : un peu moins bon que la moyenne, par sécurité (un quart de l’écart vers le pire prix de l’heure).'
+
+const Queue = ({ hours }: { hours: number }) => (
+  <span className={hours < 3 ? 'text-emerald-300' : hours < 12 ? '' : 'text-amber-300'}>
+    {hours < 1 ? '< 1 h' : `≈ ${formatQty(Math.round(hours))} h`}
+  </span>
+)
+const Tax = ({ gold }: { gold: number | null }) => (gold == null ? <Missing>inconnue</Missing> : <>{formatQty(gold)} or</>)
 
 function Details({ venue, league }: { venue: Venue; league: string }) {
   return (
@@ -20,28 +28,31 @@ function Details({ venue, league }: { venue: Venue; league: string }) {
         <thead>
           <tr>
             <Th>Devise</Th>
-            <Th right>Prix réel (3 h)</Th>
-            <Th right>Valeur prudente</Th>
-            <Th right>Échangés / h</Th>
-            <Th right>Présence sur 12 h</Th>
-            <Th right>File d’attente</Th>
-            <Th right>Taxe / objet</Th>
+            <Th info="Moyenne des ventes réelles sur 3 heures.">Prix moyen payé</Th>
+            <Th right info={SAFE_INFO}>Prix retenu</Th>
+            <Th right>Ventes / h</Th>
+            <Th right info="Nombre d’heures avec au moins une vente, sur les 12 dernières.">Heures actives</Th>
+            <Th right info={QUEUE_INFO}>Attente</Th>
+            <Th right info="Taxe en or par objet, non déduite du gain.">Taxe</Th>
           </tr>
         </thead>
         <tbody>
           {venue.options.map((o) => (
-            <tr key={o.hubId} className={o.hubId === venue.bestHubId ? 'text-amber-400' : ''}>
+            <tr key={o.hubId} className={`border-t border-border/50 ${o.hubId === venue.bestHubId ? 'bg-primary/10' : ''}`}>
               <Td>
-                {shortHub(o.hub)}
-                {o.hubId === venue.usualHubId && <span className="text-muted-foreground"> (habituelle)</span>}
-                {!o.liquid && <span className="text-muted-foreground"> (trop peu d’échanges)</span>}
+                <span className="flex items-center gap-2">
+                  <ItemIcon name={o.hub} size={20} /><span className="font-semibold">{shortHub(o.hub)}</span>
+                  {o.hubId === venue.bestHubId && <span className="text-xs font-semibold text-primary">conseillée</span>}
+                  {o.hubId === venue.usualHubId && <span className="text-xs text-muted-foreground">habituelle</span>}
+                  {!o.liquid && <span className="text-xs font-semibold text-amber-300">trop peu de ventes</span>}
+                </span>
               </Td>
-              <Td right>{formatRate(o.rate, o.hub)}</Td>
+              <Td><Rate rate={o.rate} hub={o.hub} /></Td>
               <Td right><Price div={o.prudent} /></Td>
               <Td right>{formatQty(o.unitsPerHour)}</Td>
-              <Td right>{o.hours12} h</Td>
-              <Td right>{formatQueue(o.queueHours)}</Td>
-              <Td right>{o.goldPerItem == null ? 'inconnue' : `${formatQty(o.goldPerItem)} or`}</Td>
+              <Td right>{o.hours12} / 12</Td>
+              <Td right><Queue hours={o.queueHours} /></Td>
+              <Td right><Tax gold={o.goldPerItem} /></Td>
             </tr>
           ))}
         </tbody>
@@ -53,6 +64,13 @@ function Details({ venue, league }: { venue: Venue; league: string }) {
       </details>
     </div>
   )
+}
+
+function Gain({ venue }: { venue: Venue }) {
+  if (venue.bestHubId === venue.usualHubId) return <Pill tone="flat">0 %</Pill>
+  const gain = shownGain(venue)
+  if (gain <= 0) return <Pill tone="down">{formatPct(venue.side === 'sell' ? gain : -gain)}</Pill>
+  return venue.side === 'sell' ? <Pill tone="up">{formatPct(gain)}</Pill> : <Pill tone="save">{formatPct(-gain)}</Pill>
 }
 
 export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[]; league: string }) {
@@ -71,14 +89,11 @@ export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[
 
   return (
     <div className="flex flex-col gap-4">
-      <Note>
+      <Lead info="Prix tirés de ventes réelles, pas des offres affichées. En tête : ce qui rapporte le plus par heure. Rien ne garantit que ton ordre passe à ce prix.">
         {sell
-          ? 'Dans quelle devise vendre ce que tu as, pour en tirer plus que sur le marché le plus fréquenté.'
-          : 'Avec quelle devise acheter ce qu’il te faut, pour payer moins que sur le marché le plus fréquenté.'}{' '}
-        Les prix viennent des échanges réellement faits, pas des offres affichées.
-        Les objets sont classés par gain à l’heure, en supposant que tu captes 10 % des échanges.
-        La file d’attente, elle, dépend de ces offres : certaines peuvent être fausses.
-      </Note>
+          ? <>La devise qui <strong className="text-emerald-300">paie le mieux</strong> chaque objet.</>
+          : <>La devise avec laquelle chaque objet <strong className="text-sky-300">coûte le moins</strong>.</>}
+      </Lead>
       <div className="flex flex-wrap items-center gap-4">
         <input
           className={`${field} w-72`} placeholder="Chercher un objet" aria-label="Chercher un objet"
@@ -90,20 +105,21 @@ export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[
             type="number" min={0} className={`${field} w-20`} value={minPerHour}
             onChange={(e) => setMinPerHour(Math.max(0, Number(e.target.value)))}
           />
-          objets échangés par heure
+          ventes par heure
         </label>
       </div>
       <Table
         head={<>
           <Th>Objet</Th>
-          <Th>{sell ? 'Vendre contre' : 'Acheter avec'}</Th>
-          <Th>Au lieu de</Th>
-          <Th right>Valeur</Th>
-          <Th right>{sell ? 'Gain' : 'Économie'}</Th>
-          <Th right>{sell ? 'Gain / h' : 'Économie / h'}</Th>
-          <Th right>Échangés / h</Th>
-          <Th right>File d’attente</Th>
-          <Th right>Taxe / objet</Th>
+          <Th right info={sell ? 'Ce que tu touches en plus par rapport à la devise habituelle.' : 'Ce que tu paies en moins par rapport à la devise habituelle.'}>
+            {sell ? 'Tu gagnes' : 'Tu paies'}
+          </Th>
+          <Th>{sell ? 'Vends contre' : 'Paie avec'}</Th>
+          <Th info="Devise où cet objet se vend le plus souvent.">Plutôt que</Th>
+          <Th right info="Si tu prends 10 % des ventes.">{sell ? 'Gain / h' : 'Économie / h'}</Th>
+          <Th right>Ventes / h</Th>
+          <Th right info={QUEUE_INFO}>Attente</Th>
+          <Th right info="Taxe en or par objet, non déduite du gain.">Taxe</Th>
         </>}
       >
         {rows.slice(0, PAGE).map((v) => {
@@ -116,7 +132,7 @@ export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[
                 <Td>
                   <span className="flex items-center gap-2">
                     <button
-                      className="flex items-center gap-2 text-left font-medium" aria-expanded={expanded}
+                      className="flex items-center gap-2 text-left font-semibold" aria-expanded={expanded}
                       onClick={() => setOpen(expanded ? null : v.itemId)}
                     >
                       {expanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
@@ -126,22 +142,21 @@ export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[
                     <ItemLink name={v.name} />
                   </span>
                 </Td>
-                <Td><span className="text-amber-400">{formatRate(best.rate, best.hub)}</span></Td>
+                <Td right><Gain venue={v} /></Td>
+                <Td><Rate rate={best.rate} hub={best.hub} /></Td>
                 <Td>
-                  <span className="text-muted-foreground">
-                    {best === usual ? 'déjà le meilleur choix' : formatRate(usual.rate, usual.hub)}
-                  </span>
+                  {best === usual
+                    ? <span className="text-xs font-semibold text-primary">déjà la meilleure</span>
+                    : <Rate rate={usual.rate} hub={usual.hub} muted />}
                 </Td>
-                <Td right><Price div={best.price} /></Td>
-                <Td right><span className={sell ? 'font-semibold text-emerald-400' : 'font-semibold text-sky-400'}>{formatPct(shownGain(v))}</span></Td>
-                <Td right>{v.divPerHour > 0 ? <Price div={v.divPerHour} /> : '–'}</Td>
+                <Td right>{v.divPerHour > 0 ? <Price div={v.divPerHour} single /> : <Missing>aucun gain</Missing>}</Td>
                 <Td right>{formatQty(best.unitsPerHour)}</Td>
-                <Td right>{formatQueue(best.queueHours)}</Td>
-                <Td right>{best.goldPerItem == null ? 'inconnue' : `${formatQty(best.goldPerItem)} or`}</Td>
+                <Td right><Queue hours={best.queueHours} /></Td>
+                <Td right><Tax gold={best.goldPerItem} /></Td>
               </tr>
               {expanded && (
                 <tr className="bg-secondary/20">
-                  <td colSpan={9} className="px-6 py-4"><Details venue={v} league={league} /></td>
+                  <td colSpan={8} className="px-6 py-4"><Details venue={v} league={league} /></td>
                 </tr>
               )}
             </Fragment>
@@ -152,8 +167,8 @@ export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[
         {rows.length === 0
           ? 'Aucun objet ne correspond. Baisse le volume minimum ou change la recherche.'
           : rows.length > PAGE
-            ? `${PAGE} premiers objets sur ${rows.length}. Affine avec la recherche.`
-            : `${rows.length} objet(s).`}
+            ? `${PAGE} premiers objets sur ${rows.length}.`
+            : `${rows.length} objet${rows.length > 1 ? 's' : ''}.`}
       </p>
     </div>
   )

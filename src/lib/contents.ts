@@ -1,6 +1,6 @@
 import type { UniquePrice, Values, Venue } from '@/api/client'
 import conditions from '../../server/data/conditions.json'
-import { bossChoice, type BossChoice } from './bossRuns'
+import { bossChoice, bossOf, type BossChoice } from './bossRuns'
 import { measuredSessions, type Measured } from './farmSessions'
 import { lootIndex, type LootDay, type LootIndex } from './lootIndex'
 import { lootGroups, type LootGroup, type LootRow } from './loot'
@@ -49,7 +49,7 @@ export function computeContents(venues: Venue[], uniques: UniquePrice[], values:
     const sessions = measured.filter((s) => s.content === g.name)
     const raw = sessions.flatMap((s) => (s.rawShare === null ? [] : [s.rawShare]))
     return {
-      ...g, sessions,
+      ...g, sessions, rows: g.rows.map((r) => ({ ...r, boss: r.boss ?? bossOf(g.name, r.name) })),
       bosses: bossChoice(g.name, league, sessions.map((s) => s.divPerHour), price, loot, (name) => asks.get(name)),
       rawShare: raw.length > 0 ? raw.reduce((sum, r) => sum + r, 0) / raw.length : null,
       perHour: sessions.length > 0 ? sessions.reduce((sum, s) => sum + s.divPerHour, 0) / sessions.length : null,

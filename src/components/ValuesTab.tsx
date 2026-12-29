@@ -3,20 +3,24 @@ import { useQuery } from '@tanstack/react-query'
 import { fetchUniques, type ItemValue, type Values } from '@/api/client'
 import { change, useDisplay } from '@/lib/display'
 import { formatPct, formatQty, shortHub } from '@/lib/format'
-import { ItemName } from '@/lib/icons'
+import { ItemIcon, ItemName } from '@/lib/icons'
 import { Price } from './Price'
-import { field, Note, Table, Td, Th } from './ui'
+import { field, Info, Lead, Missing, Pill, PriceKind, Table, Td, Th } from './ui'
 
 const PAGE = 200
 const COINS = 'Monnaies'
 // poe.ninja écrit certaines catégories « [Sword|Two Hand Sword] ».
 const uniqueLabel = (c: string) => c.replace(/^\[(?:[^|\]]*\|)?([^\]]*)\]$/, '$1')
-const SORTS = [['value', 'Valeur'], ['day', 'Évolution 24 h'], ['week', 'Évolution 7 j'], ['volume', 'Échangés / 24 h']] as const
+const SORTS = [['value', 'Valeur'], ['day', 'En 24 h'], ['week', 'En 7 jours'], ['volume', 'Ventes / jour']] as const
 type Sort = (typeof SORTS)[number][0]
 
 const Change = ({ x }: { x: number | null }) =>
-  x == null ? <span className="text-muted-foreground">—</span>
-    : <span className={x > 0.005 ? 'text-emerald-400' : x < -0.005 ? 'text-red-400' : ''}>{formatPct(x)}</span>
+  x == null ? <Missing>pas d’historique</Missing>
+    : <Pill tone={x > 0.005 ? 'up' : x < -0.005 ? 'down' : 'flat'}>{formatPct(x)}</Pill>
+
+const Hub = ({ name }: { name: string }) => (
+  <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><ItemIcon name={name} size={18} />{shortHub(name)}</span>
+)
 
 function ExchangeTable({ items, hour, steps }: { items: ItemValue[]; hour: string; steps: boolean }) {
   const [sort, setSort] = useState<Sort>('value')
@@ -33,15 +37,15 @@ function ExchangeTable({ items, hour, steps }: { items: ItemValue[]; hour: strin
         head={<>
           <Th>Objet</Th>
           {SORTS.map(([id, label]) => (
-            <th key={id} aria-sort={sort === id ? 'descending' : undefined} className="px-4 py-3 text-right text-xs font-medium text-muted-foreground">
+            <th key={id} aria-sort={sort === id ? 'descending' : undefined} className="whitespace-nowrap px-3 py-2.5 text-right text-xs font-semibold text-muted-foreground">
               <button type="button" className={sort === id ? 'text-primary' : 'hover:text-foreground'} onClick={() => setSort(id)}>
                 {label}{sort === id && ' ↓'}
               </button>
             </th>
           ))}
-          {showSteps && <Th>En vaut</Th>}
-          <Th>Marché de référence</Th>
-          <Th>Mieux payé en</Th>
+          {showSteps && <Th info="Rapport avec l’objet juste en dessous dans la liste.">En vaut</Th>}
+          <Th info="Devise où cet objet se vend le plus : c’est elle qui donne la valeur.">Vendu en</Th>
+          <Th info="Devise qui paie au moins 10 % de plus, sur 24 h.">Mieux payé en</Th>
         </>}
       >
         {rows.slice(0, PAGE).map((v, i) => {
@@ -51,18 +55,18 @@ function ExchangeTable({ items, hour, steps }: { items: ItemValue[]; hour: strin
             <tr key={v.id} className="border-t border-border/50">
               <Td>
                 <ItemName name={v.name} />
-                {age >= 3 && <span className="block text-xs text-amber-400">dernier échange il y a {age} h</span>}
+                {age >= 3 && <span className="block text-xs text-amber-400">dernière vente il y a {age} h</span>}
               </Td>
               <Td right><Price div={v.div} /></Td>
               <Td right><Change x={v.day} /></Td>
               <Td right><Change x={v.week} /></Td>
               <Td right>{formatQty(v.volume)}</Td>
-              {showSteps && <Td>{next && <span className="text-amber-400">{formatQty(v.div / next.div)} × {next.name}</span>}</Td>}
-              <Td>{shortHub(v.hub)}</Td>
+              {showSteps && <Td>{next && <span className="flex items-center gap-1.5 whitespace-nowrap"><strong className="font-semibold tabular-nums">{formatQty(v.div / next.div)} ×</strong><ItemIcon name={next.name} size={20} />{next.name}</span>}</Td>}
+              <Td><Hub name={v.hub} /></Td>
               <Td>
                 {v.topHub && v.topRatio! >= 1.1
-                  ? `${shortHub(v.topHub)} (${formatPct(v.topRatio! - 1)})`
-                  : <span className="text-muted-foreground">—</span>}
+                  ? <span className="flex items-center gap-2"><Hub name={v.topHub} /><strong className="font-semibold text-emerald-300">{formatPct(v.topRatio! - 1)}</strong></span>
+                  : <span className="text-xs text-muted-foreground">pas mieux ailleurs</span>}
               </Td>
             </tr>
           )
@@ -84,7 +88,7 @@ export function ValuesTab({ values, league }: { values?: Values; league: string 
     return by
   }, [values])
   const uniqueCategories = useMemo(() => [...new Set((uniques.data ?? []).map((u) => u.category))].sort((a, b) => uniqueLabel(a).localeCompare(uniqueLabel(b))), [uniques.data])
-  if (!values) return <p className="text-sm text-muted-foreground">Chargement des valeurs…</p>
+  if (!values) return <p className="text-sm text-muted-foreground">Chargement des prix…</p>
 
   const needle = search.trim().toLowerCase()
   const items = values.items.filter((v) => (needle ? v.name.toLowerCase().includes(needle) : v.category === picked))
@@ -96,7 +100,7 @@ export function ValuesTab({ values, league }: { values?: Values; league: string 
       key={id} type="button" aria-pressed={!needle && picked === id}
       onClick={() => { setPicked(id); setSearch('') }}
       className={`rounded-md border px-3 py-1.5 text-sm ${
-        !needle && picked === id ? 'border-primary text-primary' : 'border-border text-muted-foreground hover:text-foreground'}`}
+        !needle && picked === id ? 'border-primary bg-primary/10 font-semibold text-primary' : 'border-border text-muted-foreground hover:text-foreground'}`}
     >
       {label}
     </button>
@@ -104,10 +108,9 @@ export function ValuesTab({ values, league }: { values?: Values; league: string 
 
   return (
     <div className="flex flex-col gap-4">
-      <Note>
-        Valeurs tirées des échanges réels, sur le marché où passent le plus d’objets. Le même objet peut se payer bien
-        plus cher dans une autre devise : c’est la dernière colonne. Évolutions mesurées en {shortHub(unit.name)}.
-      </Note>
+      <Lead info={`Prix de la devise où l’objet se vend le plus. Il peut se payer plus cher dans une autre : voir la dernière colonne. Évolutions mesurées en ${shortHub(unit.name)}.`}>
+        Ce que vaut chaque objet, d’après les <strong>ventes réelles</strong>.
+      </Lead>
       <input
         type="search" aria-label="Chercher un objet" placeholder="Chercher dans toutes les catégories"
         className={`${field} w-80`} value={search} onChange={(e) => setSearch(e.target.value)}
@@ -129,7 +132,7 @@ export function ValuesTab({ values, league }: { values?: Values; league: string 
       {items.length > 0 && <ExchangeTable items={items} hour={values.hour} steps={!needle && picked === COINS} />}
       {asked.length > 0 && (
         <>
-          <Note>Uniques : prix demandé dans les annonces (poe.ninja), pas des ventes réelles.</Note>
+          <h2 className="flex items-center gap-2.5 text-xl font-bold">Uniques <PriceKind asked /><Info>Prix demandés dans les annonces (poe.ninja), pas des ventes réelles.</Info></h2>
           <Table head={<><Th>Unique</Th><Th>Base</Th><Th right>Prix demandé</Th><Th right>Annonces</Th></>}>
             {asked.slice(0, PAGE).map((u, i) => (
               <tr key={i} className="border-t border-border/50">

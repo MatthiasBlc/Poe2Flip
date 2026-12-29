@@ -103,8 +103,14 @@ export function dailyPrices(rows: LootDay[], fallback: Prices): Prices[] {
   return [...days.values()].map((d) => (name) => d.get(name) ?? fallback(name))
 }
 
+const TAGS: Record<string, Record<string, string[]>> = data.bossLoot
+
+/** Boss dont un objet est le butin propre ; null si tout le contenu peut le donner. */
+export const bossOf = (content: string, item: string) =>
+  Object.entries(TAGS[content] ?? {}).find(([, items]) => items.includes(item))?.[0] ?? null
+
 export function bossLoot(content: string, rows: LootDay[]): BossLoot | null {
-  const names = Object.values((data.bossLoot as Record<string, Record<string, string[]>>)[content] ?? {}).flat()
+  const names = Object.values(TAGS[content] ?? {}).flat()
   const items = MECHANICS.find((m) => m.name === content)?.items ?? []
   const boss = lootIndex(names, rows)
   const general = lootIndex(items.filter((i) => !names.includes(i)), rows)

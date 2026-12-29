@@ -66,6 +66,9 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
   main, une seule ligue), puis la valeur moyenne d'un objet de butin (`src/lib/lootIndex.ts`), où la part de
   chaque objet dans les quantités échangées remplace le taux de drop. Cette valeur ignore la monnaie brute et
   ne prédit pas le gain par heure.
+- À l'écran, l'essentiel se lit d'un coup d'œil : peu de texte, détail dans `Info`, avertissement qui change une
+  décision dans `Warn`, mêmes colonnes d'un bloc à l'autre, donnée absente marquée par `Missing` (`src/components/ui.tsx`).
+  Dire « Payé » / « Demandé » et « ventes », jamais « prudent » ni « échangé ».
 - « Contenu ou boss ? » (`src/lib/bossRuns.ts`) compare d'abord les gains par heure : sessions publiées contre taux de
   drop de boss estimés par des joueurs × prix échangés. À défaut, il compare l'espérance de butin (rareté × prix) des
   objets de boss et du butin général, toujours en confiance faible car elle ignore le temps passé.
