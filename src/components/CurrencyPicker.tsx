@@ -1,4 +1,5 @@
 import { useDisplay } from '@/lib/display'
+import { ItemIcon } from '@/lib/icons'
 import { shortHub } from '@/lib/format'
 
 export function CurrencyPicker() {
@@ -11,9 +12,9 @@ export function CurrencyPicker() {
           <button
             key={c.name} type="button" aria-pressed={on} onClick={() => toggle(c.name)}
             title={on ? 'Masquer cette devise' : 'Afficher les prix dans cette devise'}
-            className={`px-3 py-1.5 ${on ? 'bg-primary font-medium text-primary-foreground' : 'bg-secondary hover:text-foreground'}`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 ${on ? 'bg-primary/15 font-medium text-foreground' : 'opacity-50 hover:opacity-100'}`}
           >
-            {shortHub(c.name)}
+            <ItemIcon name={c.name} size={20} />{shortHub(c.name)}
           </button>
         )
       })}

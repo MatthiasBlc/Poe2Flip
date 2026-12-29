@@ -131,15 +131,16 @@ async function catchUp(days: number): Promise<void> {
 
 async function fillNames(): Promise<void> {
   const { rows } = await pool.query<{ metadata_id: string }>(
-    'SELECT metadata_id FROM items WHERE name IS NULL',
+    'SELECT metadata_id FROM items WHERE name IS NULL OR icon IS NULL',
   )
   if (rows.length === 0) return
-  const base = await getJson<Record<string, { name: string }>>(NAMES_URL)
+  const base = await getJson<Record<string, { name: string; visual_identity?: { dds_file?: string } }>>(NAMES_URL)
   const known = rows.filter((r) => base[r.metadata_id]?.name)
   await pool.query(
-    `UPDATE items SET name = t.name FROM unnest($1::text[], $2::text[]) t(id, name)
+    `UPDATE items SET name = t.name, icon = t.icon FROM unnest($1::text[], $2::text[], $3::text[]) t(id, name, icon)
      WHERE metadata_id = t.id`,
-    [known.map((r) => r.metadata_id), known.map((r) => base[r.metadata_id].name)],
+    [known.map((r) => r.metadata_id), known.map((r) => base[r.metadata_id].name),
+      known.map((r) => base[r.metadata_id].visual_identity?.dds_file?.replace(/\.dds$/, '') ?? null)],
   )
   console.log(`${known.length}/${rows.length} nom(s) d'objet résolu(s)`)
 }

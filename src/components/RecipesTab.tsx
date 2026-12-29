@@ -4,6 +4,7 @@ import { fetchUniques, type Venue } from '@/api/client'
 import { forgeEvolutions, MIN_LISTINGS, NOTES_TO_REVIEW, specialEvolutions } from '@/lib/evolutions'
 import { formatPct, formatQty, formatRate } from '@/lib/format'
 import { computeRecipes } from '@/lib/recipes'
+import { ItemName } from '@/lib/icons'
 import { EvolutionTable } from './EvolutionTable'
 import { Price } from './Price'
 import { field, Note, Table, Td, Th } from './ui'
@@ -84,8 +85,8 @@ function BenchRecipes({ venues }: { venues: Venue[] }) {
       >
         {rows.map((r) => (
           <tr key={r.input} className="border-t border-border/50">
-            <Td>{r.input}</Td><Td>{formatRate(r.buy.rate, r.buy.hub)}</Td>
-            <Td>{r.output}</Td><Td>{formatRate(r.sell.rate, r.sell.hub)}</Td>
+            <Td><ItemName name={r.input} /></Td><Td>{formatRate(r.buy.rate, r.buy.hub)}</Td>
+            <Td><ItemName name={r.output} /></Td><Td>{formatRate(r.sell.rate, r.sell.hub)}</Td>
             <Td right>{formatPct(r.margin)}</Td>
             <Td right><Price div={r.profit} /></Td>
             <Td right><Price div={r.divPerHour} /></Td>

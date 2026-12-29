@@ -104,5 +104,46 @@
   "The Unborn Lich": "Drops from Vessel of Kulemak.",
   "The Vertex": "This item has 2 variants which are determined when it drops: Equipment has no Attribute Requirements or Skill Gems have no Attribute Requirements. It is not possible to reroll the variant. These apply globally to all equipment and all skill gems respectively.",
   "Voices": "Drops in the Simulacrum."
+ },
+ "contents": {
+  "Breach": {
+   "emblem": "Breachstone",
+   "entry": "Breachstone"
+  },
+  "Delirium": {
+   "emblem": "Simulacrum",
+   "entry": "Simulacrum"
+  },
+  "Ritual": {
+   "emblem": "An Audience with the King",
+   "entry": "An Audience with the King"
+  },
+  "Expedition": {
+   "emblem": "Expedition Logbook",
+   "entry": "Expedition Logbook"
+  },
+  "Abyss": {
+   "emblem": "Kulemak's Invitation",
+   "entry": "Kulemak's Invitation"
+  },
+  "Fate of the Vaal": {
+   "emblem": "Architect's Orb"
+  },
+  "The Trial of Chaos": {
+   "emblem": "Victorious Fate",
+   "guaranteed": {
+    "match": "Soul Core of ",
+    "qty": 3,
+    "label": "3 Soul Cores par épreuve complète (salles 4, 7 et 10)"
+   }
+  },
+  "Conquerors of Wraeclast": {
+   "emblem": "Bloodvial of Sevira"
+  }
+ },
+ "leagueEmblems": {
+  "Conquerors of Wraeclast": "Bloodvial of Sevira",
+  "Standard": "Divine Orb",
+  "Hardcore": "Divine Orb"
  }
 }

@@ -1,25 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { fetchLeagues, fetchValues, fetchVenues } from './api/client'
+import { Skull } from 'lucide-react'
+import { fetchLeagues, fetchUniques, fetchValues, fetchVenues } from './api/client'
 import { CurrencyPicker } from './components/CurrencyPicker'
+import { HomeTab } from './components/HomeTab'
 import { Ladder } from './components/Ladder'
 import { LootTab } from './components/LootTab'
-import { OrdersTab } from './components/OrdersTab'
 import { RecipesTab } from './components/RecipesTab'
 import { ValuesTab } from './components/ValuesTab'
 import { VenuesTab } from './components/VenuesTab'
 import { field } from './components/ui'
 import { DisplayProvider } from './lib/display'
+import { IconProvider, ItemIcon } from './lib/icons'
+import { TABS, type Tab } from './lib/tabs'
+import conditions from '../server/data/conditions.json'
 import catalog from '../server/data/uniques-catalog.json'
 
-const TABS = [
-  ['sell', 'Vendre'],
-  ['buy', 'Acheter'],
-  ['values', 'Valeurs'],
-  ['recipes', 'Recettes'],
-  ['loot', 'Butin'],
-  ['orders', 'Mes ordres'],
-] as const
 const PERMANENT = ['Standard', 'Hardcore', 'Early Access', 'HC Early Access']
 const isHardcore = (league: string) => league === 'Hardcore' || league.startsWith('HC ')
 const LEAGUE_GROUPS = [
@@ -27,10 +23,25 @@ const LEAGUE_GROUPS = [
   ['Permanentes', (l: string) => PERMANENT.includes(l)],
 ] as const
 const LEAGUE_KEY = 'poeflip.ligue'
-type Tab = (typeof TABS)[number][0]
+const EMBLEMS: Record<string, string> = conditions.leagueEmblems
+
+// L'onglet vit dans l'adresse : retour arrière et favoris fonctionnent.
+const readTab = (): Tab => {
+  const id = location.hash.slice(1)
+  return id in TABS ? (id as Tab) : 'home'
+}
+function useTab(): [Tab, (tab: Tab) => void] {
+  const [tab, setTab] = useState(readTab)
+  useEffect(() => {
+    const sync = () => { setTab(readTab()); window.scrollTo(0, 0) }
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+  return [tab, (next) => { location.hash = next }]
+}
 
 export default function App() {
-  const [tab, setTab] = useState<Tab>('sell')
+  const [tab, setTab] = useTab()
   const [picked, setPicked] = useState(() => localStorage.getItem(LEAGUE_KEY))
   const leagues = useQuery({ queryKey: ['leagues'], queryFn: fetchLeagues })
   // Une ligue mémorisée puis terminée n'est plus proposée : retour à la plus active.
@@ -49,15 +60,30 @@ export default function App() {
     queryFn: () => fetchValues(league!),
     enabled: !!league,
   })
+  const uniques = useQuery({
+    queryKey: ['uniques', league],
+    queryFn: () => fetchUniques(league!),
+    enabled: !!league,
+  })
   const error = leagues.error ?? venues.error
   // Un digest couvre une heure entière : on affiche sa fin.
   const until = venues.data && new Date(new Date(venues.data.hour).getTime() + 3_600_000)
 
   return (
+    <IconProvider values={values.data} uniques={uniques.data}>
     <DisplayProvider values={values.data}>
     <div className="mx-auto flex min-h-screen max-w-screen-xl flex-col gap-6 px-6 pb-24 pt-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-xl font-bold">PoeFlip</h1>
+        <div className="flex items-center gap-3">
+          <ItemIcon name={EMBLEMS[(league ?? '').replace(/^HC /, '')] ?? 'Divine Orb'} size={52} />
+          <div>
+            <h1 className="font-display text-2xl font-bold leading-tight text-primary">PoeFlip</h1>
+            <p className="flex items-center gap-1.5 text-sm text-foreground">
+              {league && isHardcore(league) && <Skull className="h-4 w-4 text-red-400" aria-label="Hardcore" />}
+              {league?.replace(/^HC /, '')}
+            </p>
+          </div>
+        </div>
         <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
           {until && (
             <span>
@@ -76,17 +102,20 @@ export default function App() {
           </select>
         </div>
       </header>
-      <nav className="flex gap-1 border-b border-border">
-        {TABS.map(([id, label]) => (
-          <button
-            key={id} onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium ${
-              tab === id ? 'border-primary text-primary' : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            {label}
-          </button>
-        ))}
+      <nav className="sticky top-0 z-10 -mx-6 flex gap-1 overflow-x-auto border-b border-border bg-background/95 px-6 backdrop-blur">
+        {(Object.keys(TABS) as Tab[]).map((id) => {
+          const { label, icon: Icon, tone } = TABS[id]
+          return (
+            <button
+              key={id} onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}
+              className={`flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium ${
+                tab === id ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <Icon className={`h-4 w-4 ${tone}`} aria-hidden />{label}
+            </button>
+          )
+        })}
       </nav>
       <main>
         {(tab === 'recipes' || tab === 'loot') && leagues.data?.[0] && leagues.data[0] !== catalog.league && (
@@ -98,15 +127,16 @@ export default function App() {
         {values.error && <p role="alert" className="mb-4 text-sm text-red-400">Valeurs indisponibles, prix affichés en divines. {values.error.message}</p>}
         {!error && !venues.data && <p className="text-sm text-muted-foreground">Chargement des échanges…</p>}
         {venues.data && league && (
-          tab === 'orders' ? <OrdersTab league={league} />
+          tab === 'home' ? <HomeTab venues={venues.data.items} values={values.data} league={league} go={setTab} />
           : tab === 'values' ? <ValuesTab key={league} values={values.data} league={league} />
           : tab === 'recipes' ? <RecipesTab venues={venues.data.items} league={league} />
-          : tab === 'loot' ? <LootTab venues={venues.data.items} league={league} />
+          : tab === 'loot' ? <LootTab venues={venues.data.items} values={values.data} league={league} />
           : <VenuesTab key={`${tab}-${league}`} side={tab} venues={venues.data.items} league={league} />
         )}
       </main>
     </div>
     {values.data && <Ladder values={values.data} />}
     </DisplayProvider>
+    </IconProvider>
   )
 }

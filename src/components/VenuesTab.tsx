@@ -2,7 +2,10 @@ import { Fragment, useMemo, useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import type { Side, Venue } from '@/api/client'
 import { formatPct, formatQty, formatRate, shortHub } from '@/lib/format'
+import { ItemIcon } from '@/lib/icons'
+import { advised, bestOf, shownGain, usualOf } from '@/lib/venues'
 import { OrderForm } from './OrderForm'
+import { OrdersTab } from './OrdersTab'
 import { Price } from './Price'
 import { Note, Table, Td, Th, field } from './ui'
 
@@ -44,6 +47,10 @@ function Details({ venue, league }: { venue: Venue; league: string }) {
         </tbody>
       </table>
       <OrderForm venue={venue} league={league} />
+      <details className="text-sm">
+        <summary className="cursor-pointer text-muted-foreground">Mes ordres notés</summary>
+        <div className="mt-3"><OrdersTab league={league} /></div>
+      </details>
     </div>
   )
 }
@@ -56,13 +63,10 @@ export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[
 
   const rows = useMemo(() => {
     const needle = search.trim().toLowerCase()
-    return venues.filter((v) => {
-      if (v.side !== side) return false
-      // Une recherche montre toujours l'objet, même sans gain ni volume.
-      if (needle) return v.name.toLowerCase().includes(needle)
-      const best = v.options.find((o) => o.hubId === v.bestHubId)!
-      return v.bestHubId !== v.usualHubId && v.gain > 0.05 && v.divPerHour > 0 && best.unitsPerHour >= minPerHour
-    })
+    // Une recherche montre toujours l'objet, même sans gain ni volume.
+    return needle
+      ? venues.filter((v) => v.side === side && v.name.toLowerCase().includes(needle))
+      : advised(venues, side, minPerHour)
   }, [venues, side, search, minPerHour])
 
   return (
@@ -103,8 +107,8 @@ export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[
         </>}
       >
         {rows.slice(0, PAGE).map((v) => {
-          const best = v.options.find((o) => o.hubId === v.bestHubId)!
-          const usual = v.options.find((o) => o.hubId === v.usualHubId)!
+          const best = bestOf(v)
+          const usual = usualOf(v)
           const expanded = open === v.itemId
           return (
             <Fragment key={v.itemId}>
@@ -115,6 +119,7 @@ export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[
                     onClick={() => setOpen(expanded ? null : v.itemId)}
                   >
                     {expanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                    <ItemIcon name={v.name} />
                     {v.name}
                   </button>
                 </Td>
@@ -125,7 +130,7 @@ export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[
                   </span>
                 </Td>
                 <Td right><Price div={best.price} /></Td>
-                <Td right>{sell ? formatPct(v.gain) : formatPct(1 - 1 / (1 + v.gain))}</Td>
+                <Td right><span className={sell ? 'font-semibold text-emerald-400' : 'font-semibold text-sky-400'}>{formatPct(shownGain(v))}</span></Td>
                 <Td right>{v.divPerHour > 0 ? <Price div={v.divPerHour} /> : '–'}</Td>
                 <Td right>{formatQty(best.unitsPerHour)}</Td>
                 <Td right>{formatQueue(best.queueHours)}</Td>

@@ -32,6 +32,7 @@ const config: Config = {
           foreground: 'hsl(var(--card-foreground))',
         },
       },
+      fontFamily: { display: ['Palatino Linotype', 'Palatino', 'Book Antiqua', 'Georgia', 'serif'] },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',

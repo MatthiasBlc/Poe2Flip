@@ -2,6 +2,8 @@
 -- Mêmes ordres que l'écran (20 premiers par div/h), constatés à h+1.
 -- ecart = prix des 3 h du signal / médiane des 12 h d'avant, compté positif dans le sens
 -- qui rend l'ordre alléchant (vente trop chère, achat trop bon marché).
+CREATE INDEX ON venues (side, item, hub, hour);
+ANALYZE venues;
 WITH top AS (
   SELECT * FROM (
     SELECT s.*, row_number() OVER (PARTITION BY side, hour ORDER BY div_h DESC, item) AS rk

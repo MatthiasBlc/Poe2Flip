@@ -37,7 +37,7 @@ day AS (
 volume AS (SELECT item, sum(units) AS units_day FROM day GROUP BY 1),
 -- Marché le mieux payé, à partir de 10 unités de devise échangées par heure en moyenne.
 top AS (SELECT DISTINCT ON (item) item, hub, div FROM day WHERE hub_units >= 240 ORDER BY item, div DESC)
-SELECT i.id, i.metadata_id AS "metadataId", i.name, h.name AS hub, a.last AS "lastHour",
+SELECT i.id, i.metadata_id AS "metadataId", i.name, i.icon, h.name AS hub, a.last AS "lastHour",
        a.div, a.div_1d AS "div1d", a.div_7d AS "div7d", coalesce(v.units_day, 0) AS "unitsDay",
        ht.name AS "topHub", top.div / d.div AS "topRatio"
 FROM agg a JOIN items i ON i.id = a.item JOIN items h ON h.id = a.hub LEFT JOIN volume v ON v.item = a.item
@@ -45,7 +45,7 @@ LEFT JOIN day d ON d.item = a.item AND d.hub = a.hub
 LEFT JOIN top ON top.item = a.item AND top.hub <> a.hub AND top.div > d.div LEFT JOIN items ht ON ht.id = top.hub
 WHERE i.name IS NOT NULL
 UNION ALL
-SELECT i.id, i.metadata_id, i.name, i.name, now.h, 1, 1, 1,
+SELECT i.id, i.metadata_id, i.name, i.icon, i.name, now.h, 1, 1, 1,
        (SELECT coalesce(sum(vol_from), 0)::float8 FROM e WHERE from_id = i.id AND hour > now.h - interval '24 hours'),
        NULL, NULL
 FROM items i JOIN dv ON dv.id = i.id, now

@@ -12,13 +12,14 @@ export interface UniquePrice {
   price: number
   listings: number
   corrupted: boolean
+  icon: string | null
 }
 
 interface Overview {
   core: { primary: string }
   lines: {
     name: string; baseType: string; category: string
-    primaryValue: number | null; listingCount: number; corrupted: boolean
+    primaryValue: number | null; listingCount: number; corrupted: boolean; icon?: string
   }[]
 }
 
@@ -32,7 +33,7 @@ async function fetchType(league: string, type: string): Promise<UniquePrice[]> {
   if (lines.length && core.primary !== 'divine') throw new Error(`poe.ninja : prix en ${core.primary}`)
   return lines.flatMap((l) => l.primaryValue && l.primaryValue > 0 ? [{
     name: l.name, base: l.baseType, category: l.category,
-    price: l.primaryValue, listings: l.listingCount, corrupted: l.corrupted,
+    price: l.primaryValue, listings: l.listingCount, corrupted: l.corrupted, icon: l.icon ?? null,
   }] : [])
 }
 

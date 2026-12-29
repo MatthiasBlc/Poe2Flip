@@ -2,6 +2,9 @@ const fr = (n: number, digits: number) =>
   n.toLocaleString('fr-FR', { maximumSignificantDigits: digits })
 
 export const formatQty = (n: number) => (n >= 1000 ? Math.round(n).toLocaleString('fr-FR') : fr(n, 3))
+/** Très gros montants : « 6,5 M ». */
+export const formatBig = (n: number) =>
+  n.toLocaleString('fr-FR', { notation: 'compact', maximumSignificantDigits: 2 })
 export const formatPct = (x: number) =>
   `${Math.round(x * 100) >= 0 ? '+' : '−'}${Math.abs(x * 100).toLocaleString('fr-FR', { maximumFractionDigits: 0 })} %`
 
