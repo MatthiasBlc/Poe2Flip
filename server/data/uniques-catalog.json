@@ -1,6 +1,6 @@
 {
  "source": "https://poe2db.tw/us/",
- "fetchedAt": "2026-12-29T10:04:17.904Z",
+ "fetchedAt": "2026-12-29T13:07:14.589Z",
  "league": "Conquerors of Wraeclast",
  "uniques": [
   "Ab Aeterno",
@@ -5863,6 +5863,380 @@
      1
     ]
    ]
+  }
+ ],
+ "reforges": [
+  {
+   "from": "Adept Rune",
+   "to": "Greater Adept Rune"
+  },
+  {
+   "from": "Body Rune",
+   "to": "Greater Body Rune"
+  },
+  {
+   "from": "Charging Rune",
+   "to": "Greater Charging Rune"
+  },
+  {
+   "from": "Concentrated Liquid Fear",
+   "to": "Concentrated Liquid Suffering"
+  },
+  {
+   "from": "Concentrated Liquid Suffering",
+   "to": "Concentrated Liquid Isolation"
+  },
+  {
+   "from": "Desert Rune",
+   "to": "Greater Desert Rune"
+  },
+  {
+   "from": "Diluted Liquid Greed",
+   "to": "Liquid Paranoia"
+  },
+  {
+   "from": "Diluted Liquid Guilt",
+   "to": "Diluted Liquid Greed"
+  },
+  {
+   "from": "Diluted Liquid Ire",
+   "to": "Diluted Liquid Guilt"
+  },
+  {
+   "from": "Essence of Abrasion",
+   "to": "Greater Essence of Abrasion"
+  },
+  {
+   "from": "Essence of Alacrity",
+   "to": "Greater Essence of Alacrity"
+  },
+  {
+   "from": "Essence of Battle",
+   "to": "Greater Essence of Battle"
+  },
+  {
+   "from": "Essence of Command",
+   "to": "Greater Essence of Command"
+  },
+  {
+   "from": "Essence of Electricity",
+   "to": "Greater Essence of Electricity"
+  },
+  {
+   "from": "Essence of Enhancement",
+   "to": "Greater Essence of Enhancement"
+  },
+  {
+   "from": "Essence of Flames",
+   "to": "Greater Essence of Flames"
+  },
+  {
+   "from": "Essence of Grounding",
+   "to": "Greater Essence of Grounding"
+  },
+  {
+   "from": "Essence of Haste",
+   "to": "Greater Essence of Haste"
+  },
+  {
+   "from": "Essence of Ice",
+   "to": "Greater Essence of Ice"
+  },
+  {
+   "from": "Essence of Insulation",
+   "to": "Greater Essence of Insulation"
+  },
+  {
+   "from": "Essence of Opulence",
+   "to": "Greater Essence of Opulence"
+  },
+  {
+   "from": "Essence of Ruin",
+   "to": "Greater Essence of Ruin"
+  },
+  {
+   "from": "Essence of Seeking",
+   "to": "Greater Essence of Seeking"
+  },
+  {
+   "from": "Essence of Sorcery",
+   "to": "Greater Essence of Sorcery"
+  },
+  {
+   "from": "Essence of Thawing",
+   "to": "Greater Essence of Thawing"
+  },
+  {
+   "from": "Essence of the Body",
+   "to": "Greater Essence of the Body"
+  },
+  {
+   "from": "Essence of the Infinite",
+   "to": "Greater Essence of the Infinite"
+  },
+  {
+   "from": "Essence of the Mind",
+   "to": "Greater Essence of the Mind"
+  },
+  {
+   "from": "Glacial Rune",
+   "to": "Greater Glacial Rune"
+  },
+  {
+   "from": "Inspiration Rune",
+   "to": "Greater Inspiration Rune"
+  },
+  {
+   "from": "Iron Rune",
+   "to": "Greater Iron Rune"
+  },
+  {
+   "from": "Lesser Adept Rune",
+   "to": "Adept Rune"
+  },
+  {
+   "from": "Lesser Body Rune",
+   "to": "Body Rune"
+  },
+  {
+   "from": "Lesser Charging Rune",
+   "to": "Charging Rune"
+  },
+  {
+   "from": "Lesser Desert Rune",
+   "to": "Desert Rune"
+  },
+  {
+   "from": "Lesser Essence of Abrasion",
+   "to": "Essence of Abrasion"
+  },
+  {
+   "from": "Lesser Essence of Alacrity",
+   "to": "Essence of Alacrity"
+  },
+  {
+   "from": "Lesser Essence of Battle",
+   "to": "Essence of Battle"
+  },
+  {
+   "from": "Lesser Essence of Command",
+   "to": "Essence of Command"
+  },
+  {
+   "from": "Lesser Essence of Electricity",
+   "to": "Essence of Electricity"
+  },
+  {
+   "from": "Lesser Essence of Enhancement",
+   "to": "Essence of Enhancement"
+  },
+  {
+   "from": "Lesser Essence of Flames",
+   "to": "Essence of Flames"
+  },
+  {
+   "from": "Lesser Essence of Grounding",
+   "to": "Essence of Grounding"
+  },
+  {
+   "from": "Lesser Essence of Haste",
+   "to": "Essence of Haste"
+  },
+  {
+   "from": "Lesser Essence of Ice",
+   "to": "Essence of Ice"
+  },
+  {
+   "from": "Lesser Essence of Insulation",
+   "to": "Essence of Insulation"
+  },
+  {
+   "from": "Lesser Essence of Opulence",
+   "to": "Essence of Opulence"
+  },
+  {
+   "from": "Lesser Essence of Ruin",
+   "to": "Essence of Ruin"
+  },
+  {
+   "from": "Lesser Essence of Seeking",
+   "to": "Essence of Seeking"
+  },
+  {
+   "from": "Lesser Essence of Sorcery",
+   "to": "Essence of Sorcery"
+  },
+  {
+   "from": "Lesser Essence of Thawing",
+   "to": "Essence of Thawing"
+  },
+  {
+   "from": "Lesser Essence of the Body",
+   "to": "Essence of the Body"
+  },
+  {
+   "from": "Lesser Essence of the Infinite",
+   "to": "Essence of the Infinite"
+  },
+  {
+   "from": "Lesser Essence of the Mind",
+   "to": "Essence of the Mind"
+  },
+  {
+   "from": "Lesser Glacial Rune",
+   "to": "Glacial Rune"
+  },
+  {
+   "from": "Lesser Inspiration Rune",
+   "to": "Inspiration Rune"
+  },
+  {
+   "from": "Lesser Iron Rune",
+   "to": "Iron Rune"
+  },
+  {
+   "from": "Lesser Mind Rune",
+   "to": "Mind Rune"
+  },
+  {
+   "from": "Lesser Rebirth Rune",
+   "to": "Rebirth Rune"
+  },
+  {
+   "from": "Lesser Resolve Rune",
+   "to": "Resolve Rune"
+  },
+  {
+   "from": "Lesser Robust Rune",
+   "to": "Robust Rune"
+  },
+  {
+   "from": "Lesser Stone Rune",
+   "to": "Stone Rune"
+  },
+  {
+   "from": "Lesser Storm Rune",
+   "to": "Storm Rune"
+  },
+  {
+   "from": "Lesser Tempered Rune",
+   "to": "Tempered Rune"
+  },
+  {
+   "from": "Lesser Vision Rune",
+   "to": "Vision Rune"
+  },
+  {
+   "from": "Lesser Ward Rune",
+   "to": "Ward Rune"
+  },
+  {
+   "from": "Liquid Despair",
+   "to": "Concentrated Liquid Fear"
+  },
+  {
+   "from": "Liquid Disgust",
+   "to": "Liquid Despair"
+  },
+  {
+   "from": "Liquid Envy",
+   "to": "Liquid Disgust"
+  },
+  {
+   "from": "Liquid Paranoia",
+   "to": "Liquid Envy"
+  },
+  {
+   "from": "Mind Rune",
+   "to": "Greater Mind Rune"
+  },
+  {
+   "from": "Rebirth Rune",
+   "to": "Greater Rebirth Rune"
+  },
+  {
+   "from": "Resolve Rune",
+   "to": "Greater Resolve Rune"
+  },
+  {
+   "from": "Robust Rune",
+   "to": "Greater Robust Rune"
+  },
+  {
+   "from": "Stone Rune",
+   "to": "Greater Stone Rune"
+  },
+  {
+   "from": "Storm Rune",
+   "to": "Greater Storm Rune"
+  },
+  {
+   "from": "Tempered Rune",
+   "to": "Greater Tempered Rune"
+  },
+  {
+   "from": "Vision Rune",
+   "to": "Greater Vision Rune"
+  },
+  {
+   "from": "Ward Rune",
+   "to": "Greater Ward Rune"
+  },
+  {
+   "from": "Waystone (Tier 1)",
+   "to": "Waystone (Tier 2)"
+  },
+  {
+   "from": "Waystone (Tier 10)",
+   "to": "Waystone (Tier 11)"
+  },
+  {
+   "from": "Waystone (Tier 11)",
+   "to": "Waystone (Tier 12)"
+  },
+  {
+   "from": "Waystone (Tier 12)",
+   "to": "Waystone (Tier 13)"
+  },
+  {
+   "from": "Waystone (Tier 13)",
+   "to": "Waystone (Tier 14)"
+  },
+  {
+   "from": "Waystone (Tier 14)",
+   "to": "Waystone (Tier 15)"
+  },
+  {
+   "from": "Waystone (Tier 2)",
+   "to": "Waystone (Tier 3)"
+  },
+  {
+   "from": "Waystone (Tier 3)",
+   "to": "Waystone (Tier 4)"
+  },
+  {
+   "from": "Waystone (Tier 4)",
+   "to": "Waystone (Tier 5)"
+  },
+  {
+   "from": "Waystone (Tier 5)",
+   "to": "Waystone (Tier 6)"
+  },
+  {
+   "from": "Waystone (Tier 6)",
+   "to": "Waystone (Tier 7)"
+  },
+  {
+   "from": "Waystone (Tier 7)",
+   "to": "Waystone (Tier 8)"
+  },
+  {
+   "from": "Waystone (Tier 8)",
+   "to": "Waystone (Tier 9)"
+  },
+  {
+   "from": "Waystone (Tier 9)",
+   "to": "Waystone (Tier 10)"
   }
  ],
  "notes": {

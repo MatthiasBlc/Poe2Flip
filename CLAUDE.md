@@ -27,6 +27,7 @@ npm run typecheck   # client et serveur
 npm run build
 npm run backtest -- --only venues   # ou rank | spikes | recipes | loops | loot
 npm run maj         # données de jeu après un patch : suivre le skill maj-poe2
+npm run fraicheur   # dit quelles données figées sont périmées, sans rien modifier
 ```
 
 Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pour le SQL, et l'interface.
@@ -76,6 +77,8 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
 
 ## Pièges
 
+- Tout fichier de `server/data/` porte sa date (`checkedAt` ou `fetchedAt`) et, s'il en dépend, sa `league` : l'app les
+  affiche en bas de page (`src/components/DataAge.tsx`) et `npm run fraicheur` les contrôle.
 - L'API garde chaque vue en cache par heure. `npm run dev` redémarre quand le SQL change ; sinon,
   relancer l'API à la main.
 - GGG ne publie aucun taux de drop : ne pas présenter le classement Farm comme un gain par heure.

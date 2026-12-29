@@ -3,6 +3,7 @@
 import { parseArgs } from 'node:util'
 import { pool } from './db'
 import { queryMarket } from './market'
+import catalog from './data/uniques-catalog.json'
 import { nextTier } from '../src/lib/reforge'
 import { BOSS_CONTENTS, bossLoot, dailyPrices, minutes, perKill, pickSide, RUNS } from '../src/lib/bossRuns'
 import sessions from './data/farm-sessions.json'
@@ -12,7 +13,7 @@ import { MECHANICS } from '../src/lib/mechanics'
 const { values } = parseArgs({
   options: {
     only: { type: 'string' }, // venues | rank | spikes | recipes | loops | loot : ne lance qu'un des calculs
-    league: { type: 'string', default: 'Conquerors of Wraeclast' },
+    league: { type: 'string', default: catalog.league },
     share: { type: 'string', default: '0.1' },
   },
 })

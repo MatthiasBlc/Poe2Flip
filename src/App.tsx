@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Skull } from 'lucide-react'
 import { fetchLeagues, fetchUniques, fetchValues, fetchVenues } from './api/client'
 import { CurrencyPicker } from './components/CurrencyPicker'
+import { DataAge } from './components/DataAge'
 import { HomeTab } from './components/HomeTab'
 import { Ladder } from './components/Ladder'
 import { LootTab } from './components/LootTab'
@@ -141,6 +142,7 @@ export default function App() {
           : <VenuesTab key={`${tab}-${league}`} side={tab} venues={venues.data.items} league={league} />
         )}
       </main>
+      <DataAge current={leagues.data?.[0]} />
     </div>
     {values.data && <Ladder values={values.data} />}
     </DisplayProvider>

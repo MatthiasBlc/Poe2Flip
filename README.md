@@ -67,7 +67,7 @@ rattrapées, dans la limite de 14 jours.
 | `npm run dev` | Lance l'interface, l'API et l'import horaire. |
 | `npm run collect -- --days 30` | Importe un historique plus long (14 jours par défaut). |
 | `npm run backtest -- --only venues` | Vérifie sur l'historique si les écarts signalés auraient rapporté. |
-| `npm run maj` | Met à jour la taxe en or, les recettes et le butin après un patch. |
+| `npm run maj` | Met à jour la taxe en or, les recettes et le butin après un patch, puis signale ce qui est périmé. |
 | `npm run typecheck` | Vérifie les types du client et du serveur. |
 | `npm run build` | Compile l'interface dans `dist/`. |
 
