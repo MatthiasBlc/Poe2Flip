@@ -105,6 +105,10 @@
   "The Vertex": "This item has 2 variants which are determined when it drops: Equipment has no Attribute Requirements or Skill Gems have no Attribute Requirements. It is not possible to reroll the variant. These apply globally to all equipment and all skill gems respectively.",
   "Voices": "Drops in the Simulacrum."
  },
+ "fragments": {
+  "Breach Splinter": 300,
+  "Simulacrum Splinter": 300
+ },
  "contents": {
   "Breach": {
    "emblem": "Breachstone",

@@ -16,7 +16,7 @@ Elle tourne sur ta machine, et son interface est en français.
 | **Vendre** | La devise qui paie le mieux un objet, comparée à celle où il s'échange le plus. |
 | **Acheter** | La devise avec laquelle un objet coûte le moins cher. |
 | **Recettes** | Les fabrications rentables : banc de reforge, évolutions d'uniques, forge runique. |
-| **Farm** | Les contenus du jeu, classés par valeur de leur butin échangé en 24 h. |
+| **Farm** | Les contenus du jeu, classés par valeur moyenne de leur butin, avec un indice de confiance. |
 | **Valeurs** | La valeur de chaque objet et son évolution sur 24 h et 7 jours. |
 
 Dans Vendre et Acheter, déplie un objet pour comparer toutes les devises et noter les ordres que tu
@@ -52,8 +52,8 @@ rattrapées, dans la limite de 14 jours.
   demandés sur poe.ninja : vérifie les annonces en jeu avant d'acheter.
 - **Le gain par heure suppose que tu captes 10 % des échanges.**
 - **L'or est une taxe.** Il est indiqué à part et n'est jamais déduit des gains.
-- **Le classement Farm n'est pas un gain par heure.** GGG ne publie pas les taux de drop, et un
-  contenu très joué monte dans le classement.
+- **Le classement Farm n'est pas un gain par heure.** GGG ne publie pas les taux de drop : la
+  rareté est estimée d'après les quantités échangées.
 - **Rien ne garantit que ton ordre sera exécuté au prix prévu.** Les écarts sont vérifiés sur
   l'historique, pas encore sur de vrais ordres.
 
@@ -69,7 +69,7 @@ rattrapées, dans la limite de 14 jours.
 | `npm run typecheck` | Vérifie les types du client et du serveur. |
 | `npm run build` | Compile l'interface dans `dist/`. |
 
-Le backtest accepte aussi `rank`, `spikes`, `recipes` et `loops`, ainsi que `--league "Nom"` pour
+Le backtest accepte aussi `rank`, `spikes`, `recipes`, `loops` et `loot`, ainsi que `--league "Nom"` pour
 choisir la ligue. Après `npm run maj`, les nouvelles recettes et conditions restent à relire : la
 marche à suivre est dans [le skill maj-poe2](.claude/skills/maj-poe2/SKILL.md).
 

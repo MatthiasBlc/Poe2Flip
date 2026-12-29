@@ -1,5 +1,6 @@
 // API locale + import automatique de chaque nouvelle heure.
 import { createServer, type IncomingMessage } from 'node:http'
+import catalog from './data/uniques-catalog.json'
 import { watch } from './collect'
 import { migrate, pool } from './db'
 import { queryMarket } from './market'
@@ -44,6 +45,14 @@ const venues = (league: string) => hourly('venues', league, async (hour) => ({
 }))
 
 const values = (league: string) => hourly('values', league, (hour) => itemValues(league, hour))
+
+// Sept tranches de 24 h : assez pour lisser les prix et voir s'ils sont stables.
+const LOOT = new Set(catalog.mechanics.flatMap((m) => m.items))
+const loot = (league: string) => hourly('loot', league, async (hour) => ({
+  items: (await queryMarket<{ name: string }>(['loot.sql'], {
+    league, share: 0.1, since: new Date(hour.getTime() - 167 * HOUR_MS),
+  })).filter((r) => LOOT.has(r.name)),
+}))
 
 async function leagues(): Promise<unknown> {
   const { rows } = await pool.query(
@@ -114,6 +123,7 @@ async function route(req: IncomingMessage): Promise<unknown> {
     case 'GET /api/leagues': return leagues()
     case 'GET /api/venues': return venues(league())
     case 'GET /api/values': return values(league())
+    case 'GET /api/loot': return loot(league())
     case 'GET /api/uniques': {
       const name = league()
       await lastHour(name) // refuse une ligue inconnue avant d'appeler poe.ninja

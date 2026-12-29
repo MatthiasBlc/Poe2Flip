@@ -1,3 +1,5 @@
+import type { LootDay } from '@/lib/lootIndex'
+
 export type Side = 'sell' | 'buy'
 
 export interface VenueOption {
@@ -103,6 +105,7 @@ export const fetchLeagues = () => request<string[]>('/leagues')
 export const fetchVenues = (league: string) =>
   request<{ hour: string; items: Venue[] }>(`/venues${q(league)}`)
 export const fetchValues = (league: string) => request<Values>(`/values${q(league)}`)
+export const fetchLoot = (league: string) => request<{ hour: string; items: LootDay[] }>(`/loot${q(league)}`)
 export const fetchUniques = (league: string) => request<UniquePrice[]>(`/uniques${q(league)}`)
 export const fetchOrders = (league: string) => request<Order[]>(`/orders${q(league)}`)
 export const deleteOrder = (id: number) => request(`/orders/${id}`, { method: 'DELETE' })
