@@ -1,0 +1,71 @@
+# PoeFlip
+
+Application web locale (interface en français) qui aide à échanger au mieux sur le Currency Exchange
+de Path of Exile 2.
+
+**But :** trouver des échanges réellement rentables, prouvés sur des trades exécutés et non sur les
+prix de consensus de poe.ninja.
+
+## Règles du domaine
+
+- **L'or est une taxe, pas une devise.** Les devises sont les divine, chaos, exalted, etc., dans un
+  système de troc.
+- **La valeur vient des trades réellement exécutés.** Le stock listé et les prix demandés ne sont
+  qu'un second regard : de fausses offres manipulent le marché. Les prix d'uniques de poe.ninja sont
+  des prix demandés.
+- Un même objet a des valeurs exécutées différentes selon la devise. Préciser laquelle.
+- Ne rien inventer : une donnée de jeu non recoupée se signale comme telle.
+- Un nouveau signal de rentabilité se vérifie au backtest avant d'être affiché.
+
+## Commandes
+
+```bash
+npm ci
+npm run db:up       # Postgres 17 dans Docker, 127.0.0.1:5433
+npm run dev         # web sur 5173, API sur 8787, import horaire inclus
+npm run typecheck   # client et serveur
+npm run build
+npm run backtest -- --only venues   # ou rank | spikes | recipes | loops
+npm run maj         # données de jeu après un patch : suivre le skill maj-poe2
+```
+
+Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pour le SQL, et l'interface.
+`DATABASE_URL` et `PORT` remplacent les valeurs par défaut.
+
+## Architecture
+
+- `server/` : TypeScript lancé par tsx. `main.ts` (API HTTP et import), `collect.ts` (relevés GGG),
+  `market.ts` (exécute les fichiers SQL), `backtest.ts`.
+- `server/sql/` : le calcul. `base.sql`, puis `venues.sql`, puis `venues-live.sql` (affichage) ou
+  `venues-*backtest.sql`. `venues.sql` est partagé : le modifier change l'affichage et le backtest.
+- `server/data/` : `conditions.json` est le seul fichier écrit à la main ; `uniques-catalog.json` et
+  `gold-fees.json` sont générés.
+- `src/` : React, Tailwind, React Query. Alias `@/` vers `src/`.
+- `archive/2026-06/` : ancienne interface, pour mémoire. `memory/` et `docs/` datent aussi de juin
+  2026 et décrivent en partie cette ancienne approche.
+
+## Sources de données
+
+- `web.poecdn.com/api/currency-exchange/poe2/{heure_unix}` : source principale. API publique de GGG,
+  un relevé par heure terminée. Ce n'est pas un carnet d'ordres.
+- `repoe-fork.github.io` : noms et icônes des objets.
+- `poe.ninja` : prix demandés des uniques.
+- `poe2db.tw` : taxe en or, recettes et butin.
+
+L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
+
+## Décisions prises
+
+- Postgres plutôt que SQLite.
+- Le cœur est le choix de la bonne devise pour **un seul ordre** (vendre ou acheter). Les boucles
+  d'arbitrage ont été écartées : trop coûteuses en or, ou fondées sur des pics qui disparaissent.
+  Elles ne restent que dans le backtest.
+- Le classement se fait en divines gagnées par heure (10 % du volume), et non en pourcentage.
+- La devise « habituelle » est celle où s'échangent le plus d'objets, pas la plus grande valeur.
+- Limite connue : rien ne prouve encore que les ordres du joueur soient exécutés au prix prévu.
+
+## Pièges
+
+- L'API garde chaque vue en cache par heure. `npm run dev` redémarre quand le SQL change ; sinon,
+  relancer l'API à la main.
+- GGG ne publie aucun taux de drop : ne pas présenter le classement Farm comme un gain par heure.
