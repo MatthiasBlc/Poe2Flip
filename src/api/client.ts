@@ -90,25 +90,6 @@ export interface Values {
   direct: { from: string; to: string; rate: number }[]
 }
 
-export interface FarmSession {
-  id: number
-  createdAt: string
-  content: string
-  minutes: number
-  /** Divines tirées de ventes hors Currency Exchange, saisies à la main. */
-  extraDiv: number
-  /** Quantité négative = consommé. unitDiv est figé à la saisie. */
-  items: { name: string; qty: number; unitDiv: number }[]
-}
-
-export interface NewFarmSession {
-  league: string
-  content: string
-  minutes: number
-  extraDiv: number
-  items: { itemId: number; qty: number }[]
-}
-
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api${path}`, init)
   const body = await res.json().catch(() => null)
@@ -130,12 +111,4 @@ export const addOrder = (order: NewOrder) =>
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(order),
-  })
-export const fetchSessions = (league: string) => request<FarmSession[]>(`/sessions${q(league)}`)
-export const deleteSession = (id: number) => request(`/sessions/${id}`, { method: 'DELETE' })
-export const addSession = (session: NewFarmSession) =>
-  request('/sessions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(session),
   })

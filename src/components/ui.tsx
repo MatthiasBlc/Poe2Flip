@@ -11,7 +11,7 @@ export const Td = ({ children, right }: { children?: ReactNode; right?: boolean 
 )
 
 export const Table = ({ head, children }: { head: ReactNode; children: ReactNode }) => (
-  <div className="relative overflow-x-auto rounded-lg border border-border">
+  <div className="overflow-x-auto rounded-lg border border-border">
     <table className="w-full">
       <thead className="border-b border-border bg-secondary/50"><tr>{head}</tr></thead>
       <tbody>{children}</tbody>
