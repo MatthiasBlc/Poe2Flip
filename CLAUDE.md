@@ -38,7 +38,7 @@ Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pou
   `market.ts` (exécute les fichiers SQL), `backtest.ts`.
 - `server/sql/` : le calcul. `base.sql`, puis `venues.sql`, puis `venues-live.sql` (affichage) ou
   `venues-*backtest.sql`. `venues.sql` est partagé : le modifier change l'affichage et le backtest.
-- `server/data/` : `conditions.json` et `farm-sessions.json` s'écrivent à la main ; `uniques-catalog.json`
+- `server/data/` : `conditions.json`, `farm-sessions.json` et `boss-runs.json` s'écrivent à la main ; `uniques-catalog.json`
   et `gold-fees.json` sont générés.
 - `src/` : React, Tailwind, React Query. Alias `@/` vers `src/`.
 - `archive/2026-06/` : ancienne interface, pour mémoire. `memory/` et `docs/` datent aussi de juin
@@ -69,6 +69,9 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
 - À l'écran, l'essentiel se lit d'un coup d'œil : peu de texte, détail dans `Info`, avertissement qui change une
   décision dans `Warn`, mêmes colonnes d'un bloc à l'autre, donnée absente marquée par `Missing` (`src/components/ui.tsx`).
   Dire « Payé » / « Demandé » et « ventes », jamais « prudent » ni « échangé ».
+- « Contenu ou boss ? » (`src/lib/bossRuns.ts`) compare d'abord les gains par heure : sessions publiées contre taux de
+  drop de boss estimés par des joueurs × prix échangés. À défaut, il compare l'espérance de butin (rareté × prix) des
+  objets de boss et du butin général, toujours en confiance faible car elle ignore le temps passé.
 - Limite connue : rien ne prouve encore que les ordres du joueur soient exécutés au prix prévu.
 
 ## Pièges

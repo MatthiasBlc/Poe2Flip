@@ -6,6 +6,7 @@ import { computeContents, type Content } from '@/lib/contents'
 import { SESSIONS_DATE, SESSIONS_SOURCE } from '@/lib/farmSessions'
 import { formatBig, formatQty, formatShare, oneIn } from '@/lib/format'
 import { ItemIcon, ItemName } from '@/lib/icons'
+import { BossAnswer, BossTable } from './BossVerdict'
 import { Price } from './Price'
 import { field, Info, Lead, Missing, PriceKind, Reliability, ShareBar, Table, Td, Th, Warn } from './ui'
 
@@ -47,6 +48,7 @@ function ContentCard({ content: c, rank, picked, pick }: { content: Content; ran
         </span>
       </span>
       <span className="flex w-full flex-col px-4 py-2">
+        <Fact label="Contenu ou boss ?"><BossAnswer bosses={c.bosses} /></Fact>
         <Fact label="Un objet vaut">{c.index ? <Price div={c.index.value} single /> : <Missing>non estimé</Missing>}</Fact>
         <Fact label="Fiabilité de l’estimation">{c.index ? <Reliability level={c.index.confidence} /> : <Missing>non estimée</Missing>}</Fact>
         <Fact label="Monnaie brute">{c.rawShare === null ? <Missing>non notée</Missing> : <ShareBar share={c.rawShare} label={formatShare(c.rawShare)} />}</Fact>
@@ -115,6 +117,7 @@ export function LootTab({ venues, values, league }: { venues: Venue[]; values?: 
           <ContentCard key={c.name} content={c} rank={i + 1} picked={!needle && c === current} pick={() => { setPicked(c.name); setSearch('') }} />
         ))}
       </div>
+      <BossTable contents={contents} />
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <h2 className="mr-auto text-xl font-bold">{needle ? 'Résultats' : `Butin : ${current.name}`}</h2>
         {!needle && (

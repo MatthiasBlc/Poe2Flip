@@ -4,6 +4,8 @@ import { parseArgs } from 'node:util'
 import { pool } from './db'
 import { queryMarket } from './market'
 import { nextTier } from '../src/lib/reforge'
+import { BOSS_CONTENTS, bossLoot, dailyPrices, minutes, perKill, pickSide, RUNS } from '../src/lib/bossRuns'
+import sessions from './data/farm-sessions.json'
 import { lootIndex, type LootDay } from '../src/lib/lootIndex'
 import { MECHANICS } from '../src/lib/mechanics'
 
@@ -99,4 +101,46 @@ if (loot) {
     })
   }
   show(out)
+
+  console.log('\n7. Contenu ou boss : le choix fait sur 7 jours de prix, contre le jour suivant')
+  console.log('   Taux de drop, durées et gains des contenus restent fixes : seule la tenue des prix est testée')
+  const mean = (rows: LootDay[]) => {
+    const t = new Map<string, { units: number; total: number }>()
+    for (const r of rows) {
+      const x = t.get(r.name) ?? { units: 0, total: 0 }
+      t.set(r.name, { units: x.units + r.units, total: x.total + r.units * r.div })
+    }
+    return (name: string) => { const x = t.get(name); return x && x.total / x.units }
+  }
+  show(BOSS_CONTENTS.map((content) => {
+    const pairs: [number, number][] = []
+    for (let day = 0; day + 7 < last; day++) {
+      const before = bossLoot(content, loot.filter((r) => r.day > day && r.day <= day + 7))
+      const after = bossLoot(content, loot.filter((r) => r.day === day))
+      if (before && after) pairs.push([before.share, after.share])
+    }
+    const avg = (i: 0 | 1) => (100 * pairs.reduce((s, p) => s + p[i], 0)) / pairs.length
+    return {
+      contenu: content, 'part des boss prévue %': avg(0), 'part le lendemain %': avg(1),
+      'même choix': `${pairs.filter(([a, b]) => pickSide(a, 1 - a) === pickSide(b, 1 - b)).length}/${pairs.length}`,
+    }
+  }))
+  show(RUNS.map((run) => {
+    const rates = sessions.sessions.filter((s) => s.content === run.content).map((s) => s.divPerHour)
+    const content = rates.length > 0 ? rates.reduce((a, b) => a + b, 0) / rates.length : null
+    const pairs: [number, number][] = []
+    for (let day = 0; day + 7 < last; day++) {
+      const price = mean(loot.filter((r) => r.day > day && r.day <= day + 7))
+      const [next] = dailyPrices(loot.filter((r) => r.day === day), price)
+      const [before, after] = [perKill(run, price), next ? perKill(run, next) : null]
+      if (before !== null && after !== null) pairs.push([before, after].map((d) => (d * 60) / minutes(run)) as [number, number])
+    }
+    const same = (f: (x: number) => unknown) => `${pairs.filter(([a, b]) => f(a) === f(b)).length}/${pairs.length}`
+    return {
+      boss: run.boss, 'contenu div/h': content ?? '—',
+      'boss prévu div/h': pairs.reduce((s, [a]) => s + a, 0) / pairs.length,
+      'boss lendemain div/h': pairs.reduce((s, [, b]) => s + b, 0) / pairs.length,
+      'même signe': same((x) => x > 0), 'même choix': content === null ? '—' : same((x) => pickSide(x, content)),
+    }
+  }))
 }
