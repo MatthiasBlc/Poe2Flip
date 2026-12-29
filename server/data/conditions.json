@@ -50,7 +50,8 @@
     }
    ],
    "output": "Loreweave",
-   "condition": "Recette à débloquer : objet de quête Journey to the East (Expedition), à remettre à Dannig. Doublons acceptés. Trois mods tirés au hasard : le prix obtenu varie beaucoup."
+   "condition": "Recette à débloquer : objet de quête Journey to the East (Expedition), à remettre à Dannig. Doublons acceptés. Trois mods tirés au hasard : le prix obtenu varie beaucoup.",
+   "risk": "Résultat aléatoire"
   },
   {
    "inputs": [
@@ -61,7 +62,8 @@
     }
    ],
    "output": "Palm of the Dreamer",
-   "condition": "Vaal Orb sur une Guiding Palm. Résultat de corruption, donc non garanti : aucun taux publié."
+   "condition": "Vaal Orb sur une Guiding Palm. Résultat de corruption, donc non garanti : aucun taux publié.",
+   "risk": "Résultat aléatoire"
   },
   {
    "inputs": [
@@ -73,7 +75,8 @@
    ],
    "output": "Runeseeker's Call",
    "place": "Secluded Temple",
-   "condition": "Zone d’Expedition. Battre Uhtred, the Stardrinker (drop rare, une fois par personnage). Utiliser la rune avec 10 000 de mana actuel, puis la donner à Farrow."
+   "condition": "Zone d’Expedition. Battre Uhtred, the Stardrinker (drop rare, une fois par personnage). Utiliser la rune avec 10 000 de mana actuel, puis la donner à Farrow.",
+   "risk": "Une fois par personnage"
   }
  ],
  "lootNotes": {

@@ -1,19 +1,21 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { fetchUniques, type Venue } from '@/api/client'
-import { forgeEvolutions, MIN_LISTINGS, NOTES_TO_REVIEW, specialEvolutions } from '@/lib/evolutions'
-import { formatPct, formatQty, formatRate } from '@/lib/format'
+import { FORGE_CONDITION, forgeEvolutions, MIN_LISTINGS, NOTES_TO_REVIEW, specialEvolutions } from '@/lib/evolutions'
+import { formatPct, formatQty } from '@/lib/format'
 import { computeRecipes } from '@/lib/recipes'
 import { ItemName } from '@/lib/icons'
 import { EvolutionTable } from './EvolutionTable'
-import { Price } from './Price'
-import { field, Note, Table, Td, Th } from './ui'
+import { Price, Rate } from './Price'
+import { field, Info, Lead, Missing, Pill, PriceKind, Table, Td, Th, Warn } from './ui'
 
 const TOP = 15
 
-const Section = ({ title, children }: { title: string; children: ReactNode }) => (
-  <section className="flex flex-col gap-4">
-    <h2 className="text-lg font-semibold">{title}</h2>
+const Section = ({ title, asked, info, children }: { title: string; asked: boolean; info: ReactNode; children: ReactNode }) => (
+  <section className="flex flex-col gap-3">
+    <h2 className="flex items-center gap-2.5 text-xl font-bold">
+      {title}<span className="text-sm font-normal text-muted-foreground">Prix de vente :</span><PriceKind asked={asked} /><Info>{info}</Info>
+    </h2>
     {children}
   </section>
 )
@@ -28,13 +30,13 @@ function UniqueEvolutions({ venues, league }: { venues: Venue[]; league: string 
 
   return (
     <>
-      <Section title="Évolutions d’uniques">
-        <Note>
-          Les uniques ne passent pas par le Currency Exchange : leurs prix sont ceux demandés dans les annonces
-          (poe.ninja), pas des ventes réelles. Vérifier le prix des annonces en jeu avant d’acheter.
-        </Note>
+      <Section
+        title="Évolutions d’uniques" asked
+        info="Les uniques ne passent pas par le Currency Exchange : on ne connaît que les prix demandés dans les annonces (poe.ninja)."
+      >
+        <Warn>Vérifie les annonces en jeu avant d’acheter.</Warn>
         {uniques.error && <p role="alert" className="text-sm text-red-400">Prix des uniques indisponibles. {uniques.error.message}</p>}
-        <EvolutionTable rows={special} />
+        <EvolutionTable rows={special} steps />
         {NOTES_TO_REVIEW.length > 0 && (
           <details className="text-sm text-muted-foreground">
             <summary className="cursor-pointer">{NOTES_TO_REVIEW.length} note(s) poe2db à vérifier, nouvelles ou modifiées</summary>
@@ -44,11 +46,11 @@ function UniqueEvolutions({ venues, league }: { venues: Venue[]; league: string 
           </details>
         )}
       </Section>
-      <Section title="Forge runique d’uniques">
-        <Note>
-          L’unique garde ses mods et passe sur une base plus forte. Verisium et Crests sont comptés au prix prudent des
-          échanges réels, l’unique au prix demandé.
-        </Note>
+      <Section
+        title="Forge runique" asked
+        info="Verisium et Crests sont comptés au prix réellement payé, avec une marge de sécurité. L’unique est compté au prix demandé."
+      >
+        <Lead info={`Il faut : ${FORGE_CONDITION}.`}>L’unique garde ses mods et passe sur une <strong>base plus forte</strong>.</Lead>
         {uniques.isPending && <p className="text-sm text-muted-foreground">Chargement des prix…</p>}
         {uniques.data && <>
           <EvolutionTable rows={all ? shown : shown.slice(0, TOP)} />
@@ -58,8 +60,7 @@ function UniqueEvolutions({ venues, league }: { venues: Venue[]; league: string 
             </button>
           )}
           <p className="text-sm text-muted-foreground">
-            {shown.length} forge(s) rentable(s) sur {forge.length} chiffrées. {thin} autre(s) masquée(s) : moins
-            de {MIN_LISTINGS} annonces, prix trop fragile.
+            <strong className="text-foreground">{shown.length} rentables</strong> sur {forge.length}. {thin} masquées : moins de {MIN_LISTINGS} annonces, prix trop fragile.
           </p>
         </>}
       </Section>
@@ -71,32 +72,35 @@ function BenchRecipes({ venues }: { venues: Venue[] }) {
   const all = useMemo(() => computeRecipes(venues), [venues])
   const rows = all.filter((r) => r.profit > 0)
   return (
-    <Section title="Banc de reforge">
-      <Note>
-        Condition : fusionner 3 objets identiques au banc de reforge. Chaque côté utilise la meilleure devise, au prix
-        prudent des échanges réels. Classées par profit à l’heure, en supposant que tu captes 10 % des échanges.
-        Sur l’historique de Conquerors of Wraeclast en SC (11 au 29 décembre), environ 3 recettes affichées sur 4 ont gagné, mais presque toutes très peu.
-      </Note>
+    <Section
+      title="Banc de reforge" asked={false}
+      info="Chaque côté utilise la meilleure devise, au prix réellement payé avec une marge de sécurité. En tête : le plus gros profit par heure, si tu prends 10 % des ventes."
+    >
+      <Lead>Fusionne <strong>3 objets identiques</strong> et revends le résultat.</Lead>
+      <Warn info="Vérifié sur l’historique de Conquerors of Wraeclast en SC, du 11 au 29 décembre.">Environ 3 recettes sur 4 ont gagné, mais presque toutes très peu.</Warn>
       <Table
         head={<>
-          <Th>Acheter 3 ×</Th><Th>Prix d’achat</Th><Th>Revendre 1 ×</Th><Th>Prix de vente</Th>
-          <Th right>Marge</Th><Th right>Profit / craft</Th><Th right>Profit / h</Th><Th right>Crafts / h échangés</Th><Th right>Taxe / craft</Th>
+          <Th>Achète 3 ×</Th><Th>Paie avec</Th><Th>Revends 1 ×</Th><Th>Vends contre</Th>
+          <Th right>Marge</Th><Th right>Profit / craft</Th>
+          <Th right info="Si tu prends 10 % des ventes.">Profit / h</Th>
+          <Th right info="Nombre de crafts que le marché peut absorber en une heure.">Crafts / h</Th>
+          <Th right info="Taxe en or, non déduite du profit.">Taxe</Th>
         </>}
       >
         {rows.map((r) => (
           <tr key={r.input} className="border-t border-border/50">
-            <Td><ItemName name={r.input} /></Td><Td>{formatRate(r.buy.rate, r.buy.hub)}</Td>
-            <Td><ItemName name={r.output} /></Td><Td>{formatRate(r.sell.rate, r.sell.hub)}</Td>
-            <Td right>{formatPct(r.margin)}</Td>
+            <Td><ItemName name={r.input} /></Td><Td><Rate rate={r.buy.rate} hub={r.buy.hub} /></Td>
+            <Td><ItemName name={r.output} /></Td><Td><Rate rate={r.sell.rate} hub={r.sell.hub} /></Td>
+            <Td right><Pill tone="up">{formatPct(r.margin)}</Pill></Td>
             <Td right><Price div={r.profit} /></Td>
-            <Td right><Price div={r.divPerHour} /></Td>
+            <Td right><Price div={r.divPerHour} single /></Td>
             <Td right>{formatQty(r.craftsPerHour)}</Td>
-            <Td right>{r.gold == null ? 'inconnue' : `${formatQty(r.gold)} or`}</Td>
+            <Td right>{r.gold == null ? <Missing>inconnue</Missing> : `${formatQty(r.gold)} or`}</Td>
           </tr>
         ))}
       </Table>
       <p className="text-sm text-muted-foreground">
-        {rows.length} recette(s) rentable(s) sur {all.length} dont les deux côtés s’échangent en ce moment.
+        <strong className="text-foreground">{rows.length} rentables</strong> sur {all.length} recettes qui se vendent en ce moment.
       </p>
     </Section>
   )

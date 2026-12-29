@@ -3,7 +3,7 @@ import { deleteOrder, fetchOrders } from '@/api/client'
 import type { Order } from '@/api/client'
 import { formatPct, formatQty, formatRate } from '@/lib/format'
 import { ItemLink } from '@/lib/icons'
-import { Note, Table, Td, Th } from './ui'
+import { Lead, Table, Td, Th } from './ui'
 
 /** Écart entre le prix obtenu et la moyenne du marché ; positif = mieux que la moyenne. */
 function versusMarket(o: Order): number | null {
@@ -27,9 +27,7 @@ export function OrdersTab({ league }: { league: string }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <Note>
-        Tes ordres réellement passés, à noter depuis la fiche d’un objet. Ils montrent si tu obtiens vraiment les prix affichés.
-      </Note>
+      <Lead>Obtiens-tu vraiment les prix affichés ?</Lead>
       {error && <p role="alert" className="text-sm text-red-400">{error.message}</p>}
       {median !== null && (
         <p className="text-sm">
@@ -37,7 +35,7 @@ export function OrdersTab({ league }: { league: string }) {
         </p>
       )}
       {orders.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Aucun ordre noté. Ouvre un objet dans Vendre ou Acheter pour en ajouter un.</p>
+        <p className="text-sm text-muted-foreground">Aucun ordre noté.</p>
       ) : (
         <Table head={<><Th>Date</Th><Th>Sens</Th><Th>Objet</Th><Th>Prix obtenu</Th><Th right>Contre le marché</Th><Th right>Taxe</Th><Th /></>}>
           {orders.map((o) => {

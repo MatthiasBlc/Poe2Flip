@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Swords } from 'lucide-react'
 import { fetchLoot, fetchUniques, type Values, type Venue } from '@/api/client'
@@ -6,15 +6,10 @@ import { computeContents, type Content } from '@/lib/contents'
 import { SESSIONS_DATE, SESSIONS_SOURCE } from '@/lib/farmSessions'
 import { formatBig, formatQty, formatShare, oneIn } from '@/lib/format'
 import { ItemIcon, ItemName } from '@/lib/icons'
-import type { Confidence } from '@/lib/lootIndex'
 import { Price } from './Price'
-import { field, Note, Table, Td, Th } from './ui'
+import { field, Info, Lead, Missing, PriceKind, Reliability, ShareBar, Table, Td, Th, Warn } from './ui'
 
-const TONES: Record<Confidence, string> = {
-  bonne: 'border-emerald-400/40 bg-emerald-400/10 text-emerald-300',
-  moyenne: 'border-amber-400/40 bg-amber-400/10 text-amber-300',
-  faible: 'border-red-400/40 bg-red-400/10 text-red-300',
-}
+const TOP = 3
 
 const perHourRange = (c: Content) => {
   const rates = c.sessions.map((s) => Math.round(s.divPerHour))
@@ -22,53 +17,67 @@ const perHourRange = (c: Content) => {
   return low === high ? `${low}` : `${low} à ${high}`
 }
 
+/** Ligne d'une fiche : toujours affichée, au même endroit, même quand la donnée manque. */
+const Fact = ({ label, children }: { label: string; children: ReactNode }) => (
+  <span className="flex h-7 items-center justify-between gap-3">
+    <span className="whitespace-nowrap text-muted-foreground">{label}</span>
+    <span className="flex min-w-0 items-center justify-end gap-1.5 text-right font-semibold tabular-nums">{children}</span>
+  </span>
+)
+
 function ContentCard({ content: c, rank, picked, pick }: { content: Content; rank: number; picked: boolean; pick: () => void }) {
   return (
     <button
       type="button" aria-pressed={picked} onClick={pick}
-      className={`flex flex-col gap-3 rounded-xl border bg-card p-4 text-left ${picked ? 'border-primary' : 'border-border hover:border-muted-foreground'}`}
+      className={`flex flex-col overflow-hidden rounded-xl border bg-card text-left text-sm ${picked ? 'border-rose-400 ring-1 ring-rose-400' : 'border-border hover:border-muted-foreground'}`}
     >
-      <span className="flex w-full items-center gap-3">
+      <span className="flex h-[4.5rem] w-full items-center gap-3 bg-rose-400/10 px-4">
         {c.emblem ? <ItemIcon name={c.emblem} size={40} /> : <Swords className="mx-2 h-6 w-6 text-muted-foreground" aria-hidden />}
-        <span className="flex-1">
-          <span className="block font-semibold">{c.name}</span>
-          <span className="text-sm text-muted-foreground">{c.perHour ? `n° ${rank}` : c.index ? 'gain par heure non mesuré' : 'uniques seulement'}</span>
+        <span className="min-w-0 flex-1 text-base font-bold leading-tight">
+          {c.perHour && <span className="text-rose-300">{rank}. </span>}{c.name}
         </span>
-        {c.perHour && (
-          <span className="text-right text-sm tabular-nums">
-            <span className="font-semibold">{perHourRange(c)} div / h</span>
-            <span className="block text-xs text-muted-foreground">sur {c.sessions.reduce((n, s) => n + s.runs, 0)} parties notées</span>
-          </span>
-        )}
+        <span className="flex shrink-0 flex-col items-end tabular-nums">
+          {c.perHour ? <>
+            <span className="text-xl font-bold leading-tight text-rose-300">{perHourRange(c)}</span>
+            <span className="text-xs text-muted-foreground">div / h · {c.sessions.reduce((n, s) => n + s.runs, 0)} parties</span>
+          </> : <>
+            <Missing>non mesuré</Missing>
+            <span className="mt-0.5 text-xs text-muted-foreground">div / h</span>
+          </>}
+        </span>
       </span>
-      {c.index && (
-        <span className="flex w-full flex-col gap-1 text-sm">
-          <span className={`self-start rounded-md border px-2 py-0.5 text-xs font-medium ${TONES[c.index.confidence]}`}>
-            Estimation du butin : confiance {c.index.confidence}
-          </span>
-          <span className="text-muted-foreground">
-            Valeur d’un objet de butin : <span className="font-medium text-foreground">{formatQty(c.index.value)} div</span> en moyenne, entre {formatQty(c.index.low)} et {formatQty(c.index.high)} div ; objet qui pèse le plus : {c.index.pivot}
-          </span>
-          <span className="mt-1 flex justify-between text-xs text-muted-foreground"><span>Ce qui fait la valeur</span><span>rareté · part</span></span>
-          {c.index.items.slice(0, 3).map((t) => (
-            <span key={t.name} className="flex items-center gap-2">
+      <span className="flex w-full flex-col px-4 py-2">
+        <Fact label="Un objet vaut">{c.index ? <Price div={c.index.value} single /> : <Missing>non estimé</Missing>}</Fact>
+        <Fact label="Fiabilité de l’estimation">{c.index ? <Reliability level={c.index.confidence} /> : <Missing>non estimée</Missing>}</Fact>
+        <Fact label="Monnaie brute">{c.rawShare === null ? <Missing>non notée</Missing> : <ShareBar share={c.rawShare} label={formatShare(c.rawShare)} />}</Fact>
+        <Fact label="Entrée">{c.entry ? <><ItemIcon name={c.entry.name} size={20} /><Price div={c.entry.div} inline /></> : <Missing>non renseignée</Missing>}</Fact>
+        <Fact label="Butin garanti">{c.guaranteed ? <span title={c.guaranteed.label}>≈ <Price div={c.guaranteed.div} inline /></span> : <Missing>aucun connu</Missing>}</Fact>
+        <Fact label="Gros lot">
+          {c.jackpot ? <><ItemIcon name={c.jackpot.name} size={20} /><span className="truncate font-normal" title={c.jackpot.name}>{c.jackpot.name}</span><Price div={c.jackpot.price} inline /></> : <Missing>sans prix</Missing>}
+        </Fact>
+      </span>
+      <span className="mt-auto flex w-full flex-col border-t border-border px-4 py-2">
+        <span className="flex h-6 items-center justify-between text-xs font-semibold text-muted-foreground"><span>À ramasser</span><span>Part de la valeur</span></span>
+        {Array.from({ length: TOP }, (_, i) => c.index?.items[i]).map((t, i) => (
+          <span key={i} className="flex h-7 items-center gap-2">
+            {t ? <>
               <ItemIcon name={t.name} size={22} />
-              <span className="flex-1 truncate">{t.name}</span>
-              <span className="tabular-nums text-muted-foreground">{oneIn(t.unitShare)} · {formatShare(t.valueShare)}</span>
-            </span>
-          ))}
-        </span>
-      )}
-      <span className="mt-auto flex flex-col gap-1 text-sm text-muted-foreground">
-        {c.rawShare !== null && <span>Monnaie brute : <span className="text-foreground">{formatShare(c.rawShare)}</span> du butin noté par les joueurs</span>}
-        {c.index && <span>{formatShare(c.index.overOneDiv)} des objets valent 1 div ou plus ; {formatBig(c.index.divPerDay)} div échangées / jour</span>}
-        {c.entry && <span>Entrée : {c.entry.name}, <span className="text-foreground"><Price div={c.entry.div} inline /></span></span>}
-        {c.guaranteed && <span>Garanti : {c.guaranteed.label}, environ <span className="text-foreground"><Price div={c.guaranteed.div} inline /></span></span>}
-        {c.jackpot && <span>Gros lot : {c.jackpot.name}, <span className="text-foreground"><Price div={c.jackpot.price} inline /></span> demandés</span>}
+              <span className="flex-1 truncate font-medium" title={t.name}>{t.name}</span>
+              <ShareBar share={t.valueShare} label={formatShare(t.valueShare)} />
+            </> : i === (c.index?.items.length ?? 0) && <Missing>pas de vente connue</Missing>}
+          </span>
+        ))}
       </span>
     </button>
   )
 }
+
+const Stat = ({ label, info, children }: { label: string; info: string; children: ReactNode }) => (
+  <div className="rounded-lg border border-border bg-card px-4 py-2.5">
+    <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">{label}<Info>{info}</Info></dt>
+    <dd className="mt-0.5 truncate text-base font-bold tabular-nums">{children}</dd>
+  </div>
+)
 
 export function LootTab({ venues, values, league }: { venues: Venue[]; values?: Values; league: string }) {
   const [picked, setPicked] = useState<string | null>(null)
@@ -78,60 +87,36 @@ export function LootTab({ venues, values, league }: { venues: Venue[]; values?: 
   const contents = useMemo(() => (values && loot.data ? computeContents(venues, uniques.data ?? [], values, loot.data.items, league) : []),
     [venues, uniques.data, values, loot.data, league])
   if (loot.error) return <p role="alert" className="text-sm text-red-400">{loot.error.message}</p>
-  if (contents.length === 0) return <p className="text-sm text-muted-foreground">Chargement des valeurs…</p>
+  if (contents.length === 0) return <p className="text-sm text-muted-foreground">Chargement des prix…</p>
 
   const sessions = contents.flatMap((c) => c.sessions).sort((a, b) => b.divPerHour - a.divPerHour)
   const needle = search.trim().toLowerCase()
   const current = contents.find((c) => c.name === picked) ?? contents[0]
+  const index = current.index
   const rows = (needle ? contents : [current])
     .flatMap((g) => g.rows.map((r) => ({ ...r, group: g.name, sold: r.unique ? undefined : g.index?.items.find((i) => i.name === r.name) })))
     .filter((r) => r.name.toLowerCase().includes(needle))
+  const noted = rows.some((r) => r.note)
 
   return (
     <div className="flex flex-col gap-5">
-      <Note>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Lead info="« Un objet vaut » : valeur moyenne d’un objet de butin, d’après 7 jours de ventes réelles. Ce n’est ni un taux de drop, ni un gain par heure. Uniques et monnaie brute (divine, chaos, exalted…) n’y sont pas comptés. L’estimation est peu fiable quand elle dépend d’un seul objet ou change d’un jour à l’autre.">
+          {sessions.length > 0
+            ? <>Classés par <strong className="text-rose-300">gain par heure</strong>, puis par valeur d’un objet de butin.</>
+            : <>Classés par <strong className="text-rose-300">valeur d’un objet</strong> de butin.</>}
+        </Lead>
         {sessions.length > 0
-          ? 'D’abord les contenus dont des joueurs ont publié le gain par heure, du meilleur au moins bon. Ensuite les autres, par valeur moyenne d’un objet de butin.'
-          : 'Classés par valeur moyenne d’un objet de butin : aucun gain par heure n’a été relevé pour cette ligue.'}
-      </Note>
-      <Note>
-        La valeur moyenne vient de 7 jours d’échanges réels : plus un objet s’échange, plus on le suppose courant. Ce n’est
-        ni un taux de drop, ni un gain à l’heure. Elle ignore les uniques et la monnaie brute (divine, chaos, exalted…), qui
-        tombe partout. Sa confiance baisse quand elle dépend d’un seul objet ou change d’un jour à l’autre.
-      </Note>
+          ? <Warn info="Ces gains viennent de joueurs rapides et bien équipés, sur peu de parties, et ne sont pas vérifiés ici.">Attends-toi à moins que ces gains.</Warn>
+          : <Warn>Aucun gain par heure relevé dans cette ligue.</Warn>}
+      </div>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {contents.map((c, i) => (
           <ContentCard key={c.name} content={c} rank={i + 1} picked={!needle && c === current} pick={() => { setPicked(c.name); setSearch('') }} />
         ))}
       </div>
-      {sessions.length > 0 && (
-        <section className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold">Sessions mesurées par des joueurs</h2>
-          <Note>
-            Gains publiés par <a href={SESSIONS_SOURCE} target="_blank" rel="noreferrer" className="underline underline-offset-2">Farm of Exile</a>,
-            relevés le {new Date(SESSIONS_DATE).toLocaleDateString('fr-FR')} et non vérifiés ici. Peu de parties, des joueurs
-            rapides et bien équipés : attends-toi à moins. Le butin noté est compté aux prix échangés du moment ; il est
-            partiel, chaque joueur ne détaille que l’essentiel.
-          </Note>
-          <Table head={<><Th>Contenu</Th><Th>Stratégie</Th><Th right>Parties</Th><Th right>Gain publié</Th><Th right>Butin noté par partie</Th><Th right>Dont monnaie brute</Th></>}>
-            {sessions.map((s) => (
-              <tr key={s.url} className="border-t border-border/50">
-                <Td><span className="font-medium">{s.content}</span></Td>
-                <Td>
-                  <a href={s.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-primary">{s.title}</a>
-                  {s.author && <span className="text-muted-foreground"> par {s.author}</span>}
-                </Td>
-                <Td right>{s.runs}</Td>
-                <Td right>{Math.round(s.divPerHour)} div / h</Td>
-                <Td right>{formatQty(s.perRun)} div</Td>
-                <Td right>{s.rawShare === null ? 'non notée' : formatShare(s.rawShare)}</Td>
-              </tr>
-            ))}
-          </Table>
-        </section>
-      )}
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="mr-auto text-lg font-semibold">{needle ? 'Résultats' : `Butin : ${current.name}`}</h2>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <h2 className="mr-auto text-xl font-bold">{needle ? 'Résultats' : `Butin : ${current.name}`}</h2>
         {!needle && (
           <a href={current.url} target="_blank" rel="noreferrer" className="text-sm underline underline-offset-2">Source poe2db</a>
         )}
@@ -140,26 +125,63 @@ export function LootTab({ venues, values, league }: { venues: Venue[]; values?: 
           value={search} onChange={(e) => setSearch(e.target.value)}
         />
       </div>
+      {!needle && (
+        <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Stat label="Un objet vaut entre" info="Fourchette obtenue en retirant un objet, ou en ne gardant qu’un seul jour.">
+            {index ? `${formatQty(index.low)} et ${formatQty(index.high)} div` : <Missing>non estimé</Missing>}
+          </Stat>
+          <Stat label="Dépend surtout de" info="L’objet dont le prix change le plus l’estimation.">{index ? index.pivot : <Missing />}</Stat>
+          <Stat label="Objets à 1 div ou plus" info="Part des objets vendus qui valent au moins 1 divine.">{index ? formatShare(index.overOneDiv) : <Missing />}</Stat>
+          <Stat label="Ventes par jour" info="Valeur totale vendue par jour, tous joueurs confondus.">{index ? `${formatBig(index.divPerDay)} div` : <Missing />}</Stat>
+        </dl>
+      )}
       {uniques.error && <p role="alert" className="text-sm text-red-400">Prix des uniques indisponibles. {uniques.error.message}</p>}
       <Table
         head={<>
-          <Th>Objet</Th>{needle && <Th>Contenu</Th>}<Th>Boss</Th><Th>Condition</Th><Th right>Rareté estimée</Th><Th right>Part de la valeur</Th><Th right>Prix</Th><Th>Type de prix</Th>
+          <Th>Objet</Th>{needle && <Th>Contenu</Th>}<Th right>Prix</Th>
+          <Th info="« Payé » : ventes réelles, avec une marge de sécurité. « Demandé » : prix affiché par des vendeurs, à vérifier en jeu.">Type de prix</Th>
+          <Th right info="Estimée d’après les quantités vendues : GGG ne publie pas les taux de drop. Les uniques ne sont pas estimés.">Rareté estimée</Th>
+          <Th right>Part de la valeur</Th><Th>Boss</Th>{noted && <Th>Condition</Th>}
         </>}
       >
         {rows.map((r) => (
           <tr key={`${r.group}-${r.name}`} className="border-t border-border/50">
             <Td><ItemName name={r.name} /></Td>
             {needle && <Td>{r.group}</Td>}
-            <Td>{r.boss ?? '—'}</Td>
-            <Td>{r.note ?? '—'}</Td>
-            <Td right>{r.sold ? oneIn(r.sold.unitShare) : '—'}</Td>
-            <Td right>{r.sold ? formatShare(r.sold.valueShare) : '—'}</Td>
-            <Td right>{r.price == null ? '—' : <Price div={r.price} />}</Td>
-            <Td>{r.price == null ? 'aucun' : r.unique ? 'demandé (annonces)' : 'échangé, prudent'}</Td>
+            <Td right>{r.price == null ? <Missing>pas de prix</Missing> : <Price div={r.price} />}</Td>
+            <Td>{r.price == null ? <Missing>aucun</Missing> : <PriceKind asked={r.unique} />}</Td>
+            <Td right>{r.sold ? oneIn(r.sold.unitShare) : <Missing>non estimée</Missing>}</Td>
+            <Td right>{r.sold ? <ShareBar share={r.sold.valueShare} label={formatShare(r.sold.valueShare)} /> : <Missing>non comptée</Missing>}</Td>
+            <Td>{r.boss ?? <span className="text-muted-foreground">tous</span>}</Td>
+            {noted && <Td>{r.note ?? <Missing>aucune connue</Missing>}</Td>}
           </tr>
         ))}
       </Table>
       {rows.length === 0 && <p className="text-sm text-muted-foreground">Aucun objet propre à un contenu ne porte ce nom.</p>}
+      {sessions.length > 0 && (
+        <section className="mt-4 flex flex-col gap-3">
+          <h2 className="flex items-center gap-2 text-xl font-bold">
+            Parties mesurées par des joueurs
+            <Info>Relevé du {new Date(SESSIONS_DATE).toLocaleDateString('fr-FR')}, non vérifié ici. Butin compté aux prix du moment ; il est partiel, chaque joueur ne note que l’essentiel.</Info>
+            <a href={SESSIONS_SOURCE} target="_blank" rel="noreferrer" className="ml-auto text-sm font-normal underline underline-offset-2">Source Farm of Exile</a>
+          </h2>
+          <Table head={<><Th>Contenu</Th><Th right>Gain publié</Th><Th right>Parties</Th><Th right>Butin noté / partie</Th><Th right>Monnaie brute</Th><Th>Stratégie</Th></>}>
+            {sessions.map((s) => (
+              <tr key={s.url} className="border-t border-border/50">
+                <Td><span className="font-semibold">{s.content}</span></Td>
+                <Td right><span className="text-base font-bold text-rose-300">{Math.round(s.divPerHour)} div / h</span></Td>
+                <Td right>{s.runs}</Td>
+                <Td right>{formatQty(s.perRun)} div</Td>
+                <Td right>{s.rawShare === null ? <Missing>non notée</Missing> : <ShareBar share={s.rawShare} label={formatShare(s.rawShare)} />}</Td>
+                <Td>
+                  <a href={s.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-primary">{s.title}</a>
+                  {s.author && <span className="text-muted-foreground"> par {s.author}</span>}
+                </Td>
+              </tr>
+            ))}
+          </Table>
+        </section>
+      )}
     </div>
   )
 }

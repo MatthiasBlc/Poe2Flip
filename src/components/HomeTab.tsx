@@ -6,53 +6,59 @@ import { TABS, type Tab } from '@/lib/tabs'
 import { computeContents } from '@/lib/contents'
 import { change, useDisplay } from '@/lib/display'
 import { MIN_LISTINGS, forgeEvolutions, specialEvolutions } from '@/lib/evolutions'
-import { formatPct, formatQty, formatRate, shortHub } from '@/lib/format'
+import { formatPct, formatQty, shortHub } from '@/lib/format'
 import { ItemIcon, ItemLink } from '@/lib/icons'
 import { computeRecipes } from '@/lib/recipes'
 import { advised, bestOf, shownGain, usualOf } from '@/lib/venues'
-import { Price } from './Price'
+import { Price, Rate } from './Price'
+import { Info, Missing, Pill, PriceKind } from './ui'
 
 const TOP = 5
-/** En dessous, une hausse sur 24 h repose sur trop peu d'échanges. */
+/** En dessous, une hausse sur 24 h repose sur trop peu de ventes. */
 const MIN_DIV_DAY = 2000
 
-function Card({ tab, title, hint, go, empty, children }: {
-  tab: Tab; title: string; hint: string; go: (tab: Tab) => void; empty: string; children: ReactNode[]
+// Mêmes colonnes dans tous les blocs : objet, repère, chiffre qui décide.
+// Sur téléphone, le repère passe sous le nom.
+const COLUMNS = 'grid grid-cols-[2.25rem_minmax(0,1fr)_6rem] items-center gap-x-3 px-3 sm:grid-cols-[2.25rem_minmax(0,1fr)_8.5rem_6.5rem]'
+
+function Card({ tab, title, info, heads, go, empty, children }: {
+  tab: Tab; title: string; info: string; heads: [string, string, string]; go: (tab: Tab) => void; empty: string; children: ReactNode[]
 }) {
-  const { icon: Icon, tone } = TABS[tab]
+  const { icon: Icon, tone, top, tint } = TABS[tab]
   return (
-    <section className="flex min-w-0 flex-col rounded-xl border border-border bg-card">
-      <header className="flex items-start gap-3 px-5 pb-3 pt-5">
-        <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${tone}`} aria-hidden />
-        <div className="flex-1">
-          <h2 className="font-semibold">{title}</h2>
-          <p className="text-sm text-muted-foreground">{hint}</p>
-        </div>
-        <button type="button" onClick={() => go(tab)} className="flex items-center gap-1 whitespace-nowrap text-sm text-muted-foreground hover:text-foreground">
+    <section className={`flex min-w-0 flex-col overflow-hidden rounded-xl border border-t-2 border-border bg-card ${top}`}>
+      <header className={`flex items-center gap-2.5 px-5 py-3 ${tint}`}>
+        <Icon className={`h-5 w-5 shrink-0 ${tone}`} aria-hidden />
+        <h2 className="font-bold sm:text-lg">{title}</h2>
+        <Info>{info}</Info>
+        <button type="button" onClick={() => go(tab)} className="ml-auto flex items-center gap-1 whitespace-nowrap text-sm text-muted-foreground hover:text-foreground">
           Tout voir <ArrowRight className="h-4 w-4" aria-hidden />
         </button>
       </header>
-      {children.length > 0
-        ? <ol className="flex flex-col px-2 pb-2">{children}</ol>
-        : <p className="px-5 pb-5 text-sm text-muted-foreground">{empty}</p>}
+      {children.length > 0 ? (
+        <div className="px-2 pb-2">
+          <div className={`${COLUMNS} py-2 text-xs font-semibold text-muted-foreground`}>
+            <span className="col-span-2">{heads[0]}</span><span className="hidden sm:block">{heads[1]}</span><span className="text-right">{heads[2]}</span>
+          </div>
+          <ol className="divide-y divide-border/50">{children}</ol>
+        </div>
+      ) : <p className="px-5 py-5 text-sm text-muted-foreground">{empty}</p>}
     </section>
   )
 }
 
 /** `url` remplace la fiche de l'objet `icon` comme cible du lien. */
-const Line = ({ icon, name, url, detail, value, unit }: {
-  icon: string; name: string; url?: string; detail: ReactNode; value: ReactNode; unit: string
+const Line = ({ icon, name, url, detail, mark, value }: {
+  icon: string; name: string; url?: string; detail: ReactNode; mark: ReactNode; value: ReactNode
 }) => (
-  <li className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-secondary/50">
+  <li className={`${COLUMNS} min-h-[3.75rem] py-1.5 hover:bg-secondary/50`}>
     <ItemIcon name={icon} size={36} />
-    <div className="min-w-0 flex-1">
-      <p className="truncate font-medium"><ItemLink name={url ? name : icon} url={url}>{name}</ItemLink></p>
-      <p className="text-sm text-muted-foreground">{detail}</p>
+    <div className="min-w-0">
+      <p className="line-clamp-2 font-semibold leading-snug"><ItemLink name={url ? name : icon} url={url}>{name}</ItemLink></p>
+      <p className="truncate text-xs text-muted-foreground">{detail}</p>
     </div>
-    <div className="text-right text-sm tabular-nums">
-      {value}
-      <span className="block text-xs text-muted-foreground">{unit}</span>
-    </div>
+    <div className="col-start-2 row-start-2 mt-1 min-w-0 text-sm sm:col-start-3 sm:row-start-1 sm:mt-0">{mark}</div>
+    <div className="col-start-3 row-start-1 flex justify-end text-right text-sm tabular-nums sm:col-start-4">{value}</div>
   </li>
 )
 
@@ -77,43 +83,58 @@ export function HomeTab({ venues, values, league, go }: {
 
   return (
     <div className="grid gap-5 lg:grid-cols-2">
-      <Card tab="sell" title="Si tu as ça, vends-le ici" hint="La devise qui paie mieux que le marché habituel" go={go} empty="Aucun écart intéressant cette heure-ci.">
+      <Card
+        tab="sell" title="Vends plus cher" heads={['Si tu as', 'Vends contre', 'Tu gagnes']} go={go} empty="Aucun écart intéressant cette heure-ci."
+        info="La devise qui paie mieux que celle où cet objet se vend d’habitude. En tête : ce qui rapporte le plus à l’heure, pas le plus gros pourcentage."
+      >
         {sells.map((v) => (
-          <Line key={v.itemId} icon={v.name} name={v.name} unit="de plus"
-            detail={<>Contre {formatRate(bestOf(v).rate, bestOf(v).hub)}, au lieu de {shortHub(usualOf(v).hub)}</>}
-            value={<span className="font-semibold text-emerald-400">{formatPct(shownGain(v))}</span>} />
+          <Line key={v.itemId} icon={v.name} name={v.name} detail={`plutôt que ${shortHub(usualOf(v).hub)}`}
+            mark={<Rate rate={bestOf(v).rate} hub={bestOf(v).hub} />} value={<Pill tone="up">{formatPct(shownGain(v))}</Pill>} />
         ))}
       </Card>
-      <Card tab="buy" title="S’il te faut ça, achète-le ainsi" hint="La devise qui coûte moins que le marché habituel" go={go} empty="Aucun écart intéressant cette heure-ci.">
+      <Card
+        tab="buy" title="Achète moins cher" heads={['S’il te faut', 'Paie avec', 'Tu paies']} go={go} empty="Aucun écart intéressant cette heure-ci."
+        info="La devise qui coûte moins que celle où cet objet s’achète d’habitude. En tête : ce qui fait économiser le plus à l’heure, pas le plus gros pourcentage."
+      >
         {buys.map((v) => (
-          <Line key={v.itemId} icon={v.name} name={v.name} unit="moins cher"
-            detail={<>Avec {formatRate(bestOf(v).rate, bestOf(v).hub)}, au lieu de {shortHub(usualOf(v).hub)}</>}
-            value={<span className="font-semibold text-sky-400">{formatPct(-shownGain(v))}</span>} />
+          <Line key={v.itemId} icon={v.name} name={v.name} detail={`plutôt que ${shortHub(usualOf(v).hub)}`}
+            mark={<Rate rate={bestOf(v).rate} hub={bestOf(v).hub} />} value={<Pill tone="save">{formatPct(-shownGain(v))}</Pill>} />
         ))}
       </Card>
-      <Card tab="loot" title="Où farmer" hint="Gain mesuré par des joueurs, sinon valeur moyenne du butin" go={go} empty={loot.error ? 'Butin indisponible.' : 'Chargement des valeurs…'}>
+      <Card
+        tab="loot" title="Où farmer" heads={['Contenu', 'Gain par heure', 'Un objet vaut']} go={go} empty={loot.error ? 'Butin indisponible.' : 'Chargement des prix…'}
+        info="Gain par heure : publié par des joueurs bien équipés, attends-toi à moins. « Un objet vaut » : valeur moyenne d’un objet de butin, sans la monnaie brute."
+      >
         {contents.map((c) => (
-          <Line key={c.name} icon={c.emblem ?? ''} name={c.name} url={c.url} unit={c.perHour ? 'mesuré par des joueurs' : 'par objet, en moyenne'}
-            detail={<>{(c.rawShare ?? 0) >= 0.5 ? 'Surtout de la monnaie brute, puis ' : 'Vise '}{c.index!.items.slice(0, 2).map((t) => t.name).join(' et ')}</>}
-            value={c.perHour ? <>{Math.round(c.perHour)} div / h</> : <>{formatQty(c.index!.value)} div</>} />
+          <Line key={c.name} icon={c.emblem ?? ''} name={c.name} url={c.url}
+            detail={(c.rawShare ?? 0) >= 0.5 ? 'surtout de la monnaie brute' : `vise ${c.index!.items[0].name}`}
+            mark={c.perHour ? <span className="text-base font-bold text-rose-300">{Math.round(c.perHour)} div / h</span> : <Missing>non mesuré</Missing>}
+            value={<Price div={c.index!.value} single />} />
         ))}
       </Card>
-      <Card tab="recipes" title="À fabriquer" hint="Banc de reforge, puis uniques (prix demandés, à vérifier)" go={go} empty="Aucune recette rentable en ce moment.">
+      <Card
+        tab="recipes" title="À fabriquer" heads={['Résultat', 'Prix de vente', 'Profit']} go={go} empty="Aucune recette rentable en ce moment."
+        info="« Payé » : prix de ventes réelles. « Demandé » : prix affiché par des vendeurs d’uniques, à vérifier en jeu avant d’acheter."
+      >
         {[
           ...bench.map((r) => (
-            <Line key={r.input} icon={r.output} name={r.output} unit="par craft" detail={`3 × ${r.input} au banc de reforge`} value={<Price div={r.profit} inline />} />
+            <Line key={r.input} icon={r.output} name={r.output} detail={`3 × ${r.input}`} mark={<PriceKind asked={false} />}
+              value={<Price div={r.profit} />} />
           )),
           ...evolutions.map((e) => (
-            <Line key={e.output} icon={e.item} name={e.output} unit="d’écart demandé"
-              detail={e.place ? <>Carte <span className="font-medium text-sky-300">{e.place}</span></> : e.forge ? 'Forge runique' : 'Voir la condition'}
-              value={<Price div={e.profit} inline />} />
+            <Line key={e.output} icon={e.item} name={e.output} mark={<PriceKind asked />}
+              detail={e.place ? <span className="font-semibold text-sky-300">{e.place}</span> : e.forge ? 'Forge runique' : e.risk ?? 'Évolution'}
+              value={<Price div={e.profit} />} />
           )),
         ]}
       </Card>
-      <Card tab="values" title="Ce qui monte" hint={`Plus fortes hausses sur 24 h, mesurées en ${shortHub(unit.name)}`} go={go} empty="Aucune hausse nette sur des objets bien échangés.">
+      <Card
+        tab="values" title="Ce qui monte" heads={['Objet', 'Ventes / jour', 'En 24 h']} go={go} empty="Aucune hausse nette en ce moment."
+        info={`Plus fortes hausses sur 24 h, mesurées en ${shortHub(unit.name)}, parmi les objets qui se vendent beaucoup.`}
+      >
         {rising.map((i) => (
-          <Line key={i.id} icon={i.name} name={i.name} unit="en 24 h" detail={<>{formatQty(i.unitsDay)} échangés par jour</>}
-            value={<span className="font-semibold text-emerald-400">{formatPct(i.up)}</span>} />
+          <Line key={i.id} icon={i.name} name={i.name} detail={<>vaut <Price div={i.div} inline /></>}
+            mark={<span className="tabular-nums">{formatQty(i.unitsDay)}</span>} value={<Pill tone="up">{formatPct(i.up)}</Pill>} />
         ))}
       </Card>
     </div>
