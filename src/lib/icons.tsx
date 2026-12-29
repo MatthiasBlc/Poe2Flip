@@ -27,16 +27,23 @@ export function ItemIcon({ name, size = 28 }: { name: string; size?: number }) {
 }
 
 /** Lien vers la fiche poe2db de l'objet, dans un nouvel onglet. Sans contenu : l'icône seule. */
-export const ItemLink = ({ name, url, children }: { name: string; url?: string; children?: ReactNode }) => (
-  <a
-    href={url ?? poe2dbUrl(name)} target="_blank" rel="noreferrer" title={`Voir ${name} sur poe2db`}
-    aria-label={children ? undefined : `Voir ${name} sur poe2db`}
-    className="group/link hover:text-primary hover:underline underline-offset-2"
-  >
-    {children}
-    <ExternalLink className={`${children ? 'ml-1.5 ' : ''}inline h-3.5 w-3.5 align-baseline text-muted-foreground group-hover/link:text-primary`} aria-hidden />
-  </a>
-)
+export function ItemLink({ name, url, children }: { name: string; url?: string; children?: ReactNode }) {
+  // Le dernier mot et l'icône vont ensemble, pour que l'icône ne tombe jamais seule à la ligne.
+  const cut = typeof children === 'string' ? children.lastIndexOf(' ') + 1 : 0
+  const [start, end] = typeof children === 'string' ? [children.slice(0, cut), children.slice(cut)] : [children, null]
+  return (
+    <a
+      href={url ?? poe2dbUrl(name)} target="_blank" rel="noreferrer" title={`Voir ${name} sur poe2db`}
+      aria-label={children ? undefined : `Voir ${name} sur poe2db`}
+      className="group/link hover:text-primary hover:underline underline-offset-2"
+    >
+      {start}
+      <span className="whitespace-nowrap">
+        {end}<ExternalLink className={`${children ? 'ml-1.5 ' : ''}inline h-3 w-3 align-baseline text-muted-foreground/50 group-hover/link:text-primary`} aria-hidden />
+      </span>
+    </a>
+  )
+}
 
 export const ItemName = ({ name, children }: { name: string; children?: ReactNode }) => (
   <span className="flex items-center gap-2.5">

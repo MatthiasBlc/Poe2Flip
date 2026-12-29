@@ -15,6 +15,15 @@ const KEY = 'poeflip.echelle'
 
 const short = (name: string) => shortHub(name).replace('Orb of ', '').replace('Scroll of ', '').replace(' of Kalandra', '')
 
+/** « 1 A = n B », colonnes fixes pour que les lignes s'alignent. */
+const Equal = ({ from, qty, to }: { from: string; qty: number; to: string }) => (
+  <span className="grid grid-cols-[3.25rem_3.25rem_auto] items-center gap-x-2 tabular-nums">
+    <span className="flex items-center gap-1.5">1 <ItemIcon name={from} size={16} /> =</span>
+    <strong className="text-right font-semibold">{formatQty(qty)}</strong>
+    <span className="flex items-center gap-1.5"><ItemIcon name={to} size={16} />{short(to)}</span>
+  </span>
+)
+
 /** Échelle des monnaies, toujours visible dans le coin de l'écran. */
 export function Ladder({ values }: { values: Values }) {
   const [open, setOpen] = useState(() => {
@@ -34,23 +43,17 @@ export function Ladder({ values }: { values: Values }) {
   const direct = low && values.direct.find((d) => d.from === top.name && d.to === low.name)?.rate
 
   return (
-    <aside aria-label="Échelle des monnaies" className="fixed bottom-4 right-4 z-10 w-60 rounded-lg border border-border bg-card text-sm shadow-lg">
+    <aside aria-label="Échelle des monnaies" className="fixed bottom-4 right-4 z-10 w-64 rounded-lg border border-border bg-card text-sm shadow-lg">
       <button
         type="button" aria-expanded={open} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left"
         onClick={() => { localStorage.setItem(KEY, open ? 'fermee' : 'ouverte'); setOpen(!open) }}
       >
         <span>
-          {hubs.slice(1).map((h, i) => (
-            <span key={h.name} className="block tabular-nums">
-              1 {short(hubs[i].name)} = {formatQty(ratio(hubs[i], h))} {short(h.name)}
-            </span>
-          ))}
+          {hubs.slice(1).map((h, i) => <Equal key={h.name} from={hubs[i].name} qty={ratio(hubs[i], h)} to={h.name} />)}
+          {low && <Equal from={top.name} qty={direct ?? chain} to={low.name} />}
           {low && (
-            <span className="mt-1 block border-t border-border pt-1 tabular-nums">
-              1 {short(top.name)} = {formatQty(direct ?? chain)} {short(low.name)}
-              <span className="block text-xs text-muted-foreground">
-                {direct ? `en direct ; ${formatQty(chain)} via ${short(mid.name)} (${formatPct(chain / direct - 1)})` : `via ${short(mid.name)}, pas de troc direct`}
-              </span>
+            <span className={`text-xs text-muted-foreground ${open ? 'block' : 'hidden sm:block'}`}>
+              {direct ? `en direct ; ${formatQty(chain)} via ${short(mid.name)} (${formatPct(chain / direct - 1)})` : `via ${short(mid.name)}, pas de troc direct`}
             </span>
           )}
           {hubs.length < 2 && 'Échelle des monnaies'}
@@ -59,10 +62,6 @@ export function Ladder({ values }: { values: Values }) {
       </button>
       {open && (
         <div className="max-h-[70vh] overflow-y-auto border-t border-border px-3 py-2">
-          <p className="mb-2 text-xs text-muted-foreground">
-            Divine, chaos et exalted entre elles : taux de troc direct. Le reste est converti via la divine, d’où de
-            petits écarts.
-          </p>
           <ol>
             {rows.map((r, i) => (
               <li key={r.name} className="flex items-start justify-between gap-2 py-1">
