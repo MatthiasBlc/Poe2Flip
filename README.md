@@ -13,10 +13,11 @@ Elle tourne sur ta machine, et son interface est en français.
 | Onglet | Contenu |
 | --- | --- |
 | **Accueil** | Les meilleures lignes de chaque onglet pour la dernière heure connue. |
+| **Farm** | Les contenus du jeu, classés par gain mesuré par des joueurs, sinon par valeur moyenne du butin. |
+| **Recettes** | Les fabrications rentables : banc de reforge, évolutions d'uniques, forge runique. |
+| **Flip** | Les objets à acheter avec une monnaie et à revendre contre une autre. |
 | **Vendre** | La devise qui paie le mieux un objet, comparée à celle où il s'échange le plus. |
 | **Acheter** | La devise avec laquelle un objet coûte le moins cher. |
-| **Recettes** | Les fabrications rentables : banc de reforge, évolutions d'uniques, forge runique. |
-| **Farm** | Les contenus du jeu, classés par gain mesuré par des joueurs, sinon par valeur moyenne du butin. |
 | **Valeurs** | La valeur de chaque objet et son évolution sur 24 h et 7 jours. |
 
 Dans Vendre et Acheter, déplie un objet pour comparer toutes les devises et noter les ordres que tu
@@ -71,7 +72,7 @@ rattrapées, dans la limite de 14 jours.
 | `npm run typecheck` | Vérifie les types du client et du serveur. |
 | `npm run build` | Compile l'interface dans `dist/`. |
 
-Le backtest accepte aussi `rank`, `spikes`, `recipes`, `loops` et `loot`, ainsi que `--league "Nom"` pour
+Le backtest accepte aussi `rank`, `spikes`, `recipes`, `loops`, `flips` et `loot`, ainsi que `--league "Nom"` pour
 choisir la ligue. Après `npm run maj`, les nouvelles recettes et conditions restent à relire : la
 marche à suivre est dans [le skill maj-poe2](.claude/skills/maj-poe2/SKILL.md).
 

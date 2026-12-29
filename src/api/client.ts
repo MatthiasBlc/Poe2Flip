@@ -85,6 +85,30 @@ export interface ItemValue {
   topRatio: number | null
 }
 
+/** Acheter un objet avec une monnaie, le revendre contre une autre. */
+export interface Flip {
+  itemId: number
+  name: string
+  /** Tour entre monnaies seules : montré pour comparaison, même perdant. */
+  pure: boolean
+  buyHub: string
+  sellHub: string
+  /** Unités de monnaie par objet, marge de sécurité comprise. */
+  buyRate: number
+  sellRate: number
+  /** Retour à la monnaie de départ compris. */
+  gain: number
+  divPerHour: number
+  /** Objets par heure, et leur valeur en divines, en captant 10 % des échanges. */
+  qty: number
+  stake: number
+  unitsPerHour: number
+  queueHours: number
+  /** Or par divine gagnée : les deux ordres, puis le change de retour. */
+  goldPerDiv: number | null
+  goldBackPerDiv: number | null
+}
+
 export interface Values {
   hour: string
   items: ItemValue[]
@@ -104,6 +128,7 @@ const q = (league: string) => `?league=${encodeURIComponent(league)}`
 export const fetchLeagues = () => request<string[]>('/leagues')
 export const fetchVenues = (league: string) =>
   request<{ hour: string; items: Venue[] }>(`/venues${q(league)}`)
+export const fetchFlips = (league: string) => request<{ hour: string; items: Flip[] }>(`/flips${q(league)}`)
 export const fetchValues = (league: string) => request<Values>(`/values${q(league)}`)
 export const fetchLoot = (league: string) => request<{ hour: string; items: LootDay[] }>(`/loot${q(league)}`)
 export const fetchUniques = (league: string) => request<UniquePrice[]>(`/uniques${q(league)}`)

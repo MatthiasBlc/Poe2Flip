@@ -45,6 +45,13 @@ const venues = (league: string) => hourly('venues', league, async (hour) => ({
   }),
 }))
 
+// 15 h : les 3 h du signal et les 12 h d'avant, qui écartent les pics de prix.
+const flips = (league: string) => hourly('flips', league, async (hour) => ({
+  items: await queryMarket(['flips.sql', 'flips-live.sql'], {
+    league, share: 0.1, since: new Date(hour.getTime() - 14 * HOUR_MS),
+  }),
+}))
+
 const values = (league: string) => hourly('values', league, (hour) => itemValues(league, hour))
 
 // Sept tranches de 24 h : assez pour lisser les prix et voir s'ils sont stables.
@@ -123,6 +130,7 @@ async function route(req: IncomingMessage): Promise<unknown> {
   switch (`${req.method} ${url.pathname}`) {
     case 'GET /api/leagues': return leagues()
     case 'GET /api/venues': return venues(league())
+    case 'GET /api/flips': return flips(league())
     case 'GET /api/values': return values(league())
     case 'GET /api/loot': return loot(league())
     case 'GET /api/uniques': {
