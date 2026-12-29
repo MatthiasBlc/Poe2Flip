@@ -56,6 +56,7 @@
    "inputs": [
     {
      "name": "Guiding Palm (Eye, Heart ou Mind)",
+     "item": "Guiding Palm of the Eye",
      "qty": 1
     }
    ],
@@ -66,6 +67,7 @@
    "inputs": [
     {
      "name": "Depleted Mana Rune (non échangeable)",
+     "item": "Depleted Mana Rune",
      "qty": 1
     }
    ],

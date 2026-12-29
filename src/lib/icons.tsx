@@ -1,5 +1,7 @@
 import { createContext, useContext, useMemo, type ReactNode } from 'react'
+import { ExternalLink } from 'lucide-react'
 import type { UniquePrice, Values } from '@/api/client'
+import { poe2dbUrl } from './poe2db'
 
 const ART = 'https://repoe-fork.github.io/poe2/'
 const Context = createContext<Map<string, string>>(new Map())
@@ -24,9 +26,21 @@ export function ItemIcon({ name, size = 28 }: { name: string; size?: number }) {
   )
 }
 
+/** Lien vers la fiche poe2db de l'objet, dans un nouvel onglet. Sans contenu : l'icône seule. */
+export const ItemLink = ({ name, url, children }: { name: string; url?: string; children?: ReactNode }) => (
+  <a
+    href={url ?? poe2dbUrl(name)} target="_blank" rel="noreferrer" title={`Voir ${name} sur poe2db`}
+    aria-label={children ? undefined : `Voir ${name} sur poe2db`}
+    className="group/link hover:text-primary hover:underline underline-offset-2"
+  >
+    {children}
+    <ExternalLink className={`${children ? 'ml-1.5 ' : ''}inline h-3.5 w-3.5 align-baseline text-muted-foreground group-hover/link:text-primary`} aria-hidden />
+  </a>
+)
+
 export const ItemName = ({ name, children }: { name: string; children?: ReactNode }) => (
   <span className="flex items-center gap-2.5">
     <ItemIcon name={name} />
-    <span className="font-medium">{children ?? name}</span>
+    <span className="font-medium"><ItemLink name={name}>{children ?? name}</ItemLink></span>
   </span>
 )

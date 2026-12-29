@@ -7,7 +7,7 @@ import { computeContents } from '@/lib/contents'
 import { change, useDisplay } from '@/lib/display'
 import { MIN_LISTINGS, forgeEvolutions, specialEvolutions } from '@/lib/evolutions'
 import { formatPct, formatQty, formatRate, shortHub } from '@/lib/format'
-import { ItemIcon } from '@/lib/icons'
+import { ItemIcon, ItemLink } from '@/lib/icons'
 import { computeRecipes } from '@/lib/recipes'
 import { advised, bestOf, shownGain, usualOf } from '@/lib/venues'
 import { Price } from './Price'
@@ -39,13 +39,14 @@ function Card({ tab, title, hint, go, empty, children }: {
   )
 }
 
-const Line = ({ icon, name, detail, value, unit }: {
-  icon: string; name: string; detail: ReactNode; value: ReactNode; unit: string
+/** `url` remplace la fiche de l'objet `icon` comme cible du lien. */
+const Line = ({ icon, name, url, detail, value, unit }: {
+  icon: string; name: string; url?: string; detail: ReactNode; value: ReactNode; unit: string
 }) => (
   <li className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-secondary/50">
     <ItemIcon name={icon} size={36} />
     <div className="min-w-0 flex-1">
-      <p className="truncate font-medium">{name}</p>
+      <p className="truncate font-medium"><ItemLink name={url ? name : icon} url={url}>{name}</ItemLink></p>
       <p className="text-sm text-muted-foreground">{detail}</p>
     </div>
     <div className="text-right text-sm tabular-nums">
@@ -92,7 +93,7 @@ export function HomeTab({ venues, values, league, go }: {
       </Card>
       <Card tab="loot" title="Où farmer" hint="Contenus dont chaque objet de butin vaut le plus, en moyenne" go={go} empty={loot.error ? 'Butin indisponible.' : 'Chargement des valeurs…'}>
         {contents.map((c) => (
-          <Line key={c.name} icon={c.emblem ?? ''} name={c.name} unit="par objet, en moyenne"
+          <Line key={c.name} icon={c.emblem ?? ''} name={c.name} url={c.url} unit="par objet, en moyenne"
             detail={<>Confiance {c.index!.confidence} ; vise {c.index!.items.slice(0, 2).map((t) => t.name).join(' et ')}</>}
             value={<>{formatQty(c.index!.value)} div</>} />
         ))}
@@ -103,8 +104,8 @@ export function HomeTab({ venues, values, league, go }: {
             <Line key={r.input} icon={r.output} name={r.output} unit="par craft" detail={`3 × ${r.input} au banc de reforge`} value={<Price div={r.profit} inline />} />
           )),
           ...evolutions.map((e) => (
-            <Line key={e.output} icon={e.output.replace(/ \(.*/, '')} name={e.output} unit="d’écart demandé"
-              detail={e.place ? <>Carte <span className="font-medium text-sky-300">{e.place}</span></> : e.sourceUrl.endsWith('Runeforging') ? 'Forge runique' : 'Voir la condition'}
+            <Line key={e.output} icon={e.item} name={e.output} unit="d’écart demandé"
+              detail={e.place ? <>Carte <span className="font-medium text-sky-300">{e.place}</span></> : e.forge ? 'Forge runique' : 'Voir la condition'}
               value={<Price div={e.profit} inline />} />
           )),
         ]}

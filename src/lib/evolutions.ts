@@ -7,8 +7,13 @@ import catalog from '../../server/data/uniques-catalog.json'
 export const MIN_LISTINGS = 20
 
 export interface Evolution {
-  inputs: string[]
+  /** `item` : nom exact de l'objet, null s'il n'est pas connu. */
+  inputs: { label: string; item: string | null }[]
   output: string
+  /** Nom exact de l'unique obtenu, sans sa base. */
+  item: string
+  /** Obtenu à la forge runique, sinon par une évolution spéciale. */
+  forge: boolean
   /** Carte ou zone où se rendre ; null = aucune en particulier. */
   place: string | null
   condition: string
@@ -18,11 +23,11 @@ export interface Evolution {
   profit: number | null
   /** Annonces concurrentes du résultat. */
   listings: number
-  sourceUrl: string
 }
 
 interface Special {
-  inputs: { name: string; qty: number; anyCategory?: string }[]
+  /** `item` : nom exact quand `name` est un libellé. */
+  inputs: { name: string; item?: string; qty: number; anyCategory?: string }[]
   output: string
   place?: string
   condition: string
@@ -31,8 +36,6 @@ const SPECIALS: Special[] = conditions.evolutions
 
 /** Notes poe2db nouvelles ou modifiées depuis la dernière relecture. */
 export const NOTES_TO_REVIEW = pendingNotes(catalog as unknown as Catalog, conditions)
-
-const SOURCE = catalog.source
 
 /** Objets non corrompus ; à nom et base égaux, l'annonce la moins chère. */
 function priceIndex(uniques: UniquePrice[]) {
@@ -63,10 +66,12 @@ export function specialEvolutions(uniques: UniquePrice[]): Evolution[] {
     const out = index.get(s.output)
     const proceeds = out?.price ?? null
     return {
-      inputs: inputs.map((i) =>
-        `${i.qty} × ${i.name}${i.anyCategory && i.found ? ` (ex. ${i.found.name})` : ''}`),
-      output: s.output, place: s.place ?? null, condition: s.condition, cost, proceeds,
-      profit: minus(proceeds, cost), listings: out?.listings ?? 0, sourceUrl: SOURCE + s.output.replace(/'/g, '').replace(/ /g, '_'),
+      inputs: inputs.map((i) => ({
+        label: `${i.qty} × ${i.name}${i.anyCategory && i.found ? ` (ex. ${i.found.name})` : ''}`,
+        item: i.anyCategory ? i.found?.name ?? null : i.item ?? i.name,
+      })),
+      output: s.output, item: s.output, forge: false, place: s.place ?? null, condition: s.condition, cost, proceeds,
+      profit: minus(proceeds, cost), listings: out?.listings ?? 0,
     }
   }).sort(byProfit)
 }
@@ -87,12 +92,16 @@ export function forgeEvolutions(uniques: UniquePrice[], venues: Venue[]): Evolut
       cost += price * qty
     }
     return [{
-      inputs: [`1 × ${f.name} (${f.from})`, ...f.ingredients.map(([name, qty]) => `${qty} × ${name}`)],
+      inputs: [
+        { label: `1 × ${f.name} (${f.from})`, item: f.name },
+        ...(f.ingredients as [string, number][]).map(([name, qty]) => ({ label: `${qty} × ${name}`, item: name })),
+      ],
       output: `${f.name} (${f.to})`,
+      item: f.name,
+      forge: true,
       place: null,
       condition: 'Verisium Anvil, « Unique Runeforging » débloqué (Acte 3). Objet non corrompu.',
       cost, proceeds: out.price, profit: out.price - cost, listings: out.listings,
-      sourceUrl: `${SOURCE}Runeforging`,
     }]
   }).sort(byProfit)
 }
