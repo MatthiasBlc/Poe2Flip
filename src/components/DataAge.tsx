@@ -1,14 +1,20 @@
-import conditions from '../../server/data/conditions.json'
-import sessions from '../../server/data/farm-sessions.json'
-import gold from '../../server/data/gold-fees.json'
-import catalog from '../../server/data/uniques-catalog.json'
+/// <reference types="vite/client" />
+interface Dated { checkedAt?: string; fetchedAt?: string; league?: string }
 
-const DATA: { label: string; at: string; league?: string }[] = [
-  { label: 'Taxe en or', at: gold.fetchedAt },
-  { label: 'Recettes et butin', at: catalog.fetchedAt, league: catalog.league },
-  { label: 'Conditions d’obtention', at: conditions.checkedAt, league: conditions.league },
-  { label: 'Gains Farm', at: sessions.checkedAt, league: sessions.league },
-]
+// Tout fichier de données ajouté plus tard s'affiche d'office.
+const FILES = import.meta.glob<Dated>('../../server/data/*.json', { eager: true, import: 'default' })
+const LABELS: Record<string, string> = {
+  'gold-fees.json': 'Taxe en or',
+  'uniques-catalog.json': 'Recettes et butin',
+  'conditions.json': 'Conditions d’obtention',
+  'farm-sessions.json': 'Gains Farm',
+  'boss-runs.json': 'Gains des boss',
+}
+const DATA = Object.entries(FILES).flatMap(([path, { checkedAt, fetchedAt, league }]) => {
+  const name = path.split('/').pop()!
+  const at = checkedAt ?? fetchedAt
+  return at ? [{ label: LABELS[name] ?? name, at, league }] : []
+})
 
 /** Date des données livrées avec l'app : contrairement aux prix, elles ne changent qu'à une mise à jour. */
 export function DataAge({ current }: { current?: string }) {

@@ -40,8 +40,7 @@ Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pou
 - `server/sql/` : le calcul. `base.sql`, puis `venues.sql`, puis `venues-live.sql` (affichage) ou
   `venues-*backtest.sql`. `venues.sql` est partagé : le modifier change l'affichage et le backtest.
 - `server/data/` : `conditions.json` et `farm-sessions.json` s'écrivent à la main ; `uniques-catalog.json`
-  et `gold-fees.json` sont générés. Chaque fichier porte sa date et, sauf la taxe en or, sa ligue ; l'app les
-  affiche en bas de page (`src/components/DataAge.tsx`).
+  et `gold-fees.json` sont générés.
 - `src/` : React, Tailwind, React Query. Alias `@/` vers `src/`.
 - `archive/2026-06/` : ancienne interface, pour mémoire. `memory/` et `docs/` datent aussi de juin
   2026 et décrivent en partie cette ancienne approche.
@@ -75,6 +74,8 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
 
 ## Pièges
 
+- Tout fichier de `server/data/` porte sa date (`checkedAt` ou `fetchedAt`) et, s'il en dépend, sa `league` : l'app les
+  affiche en bas de page (`src/components/DataAge.tsx`) et `npm run fraicheur` les contrôle.
 - L'API garde chaque vue en cache par heure. `npm run dev` redémarre quand le SQL change ; sinon,
   relancer l'API à la main.
 - GGG ne publie aucun taux de drop : ne pas présenter le classement Farm comme un gain par heure.

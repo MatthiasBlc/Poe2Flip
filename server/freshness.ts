@@ -33,12 +33,14 @@ const LABELS: Record<string, string> = {
   'gold-fees.json': 'Taxe en or (npm run maj)',
   'uniques-catalog.json': 'Recettes, forge et butin (npm run maj)',
   'conditions.json': 'Conditions et butin ajoutés à la main',
+  'boss-runs.json': 'Taux de drop et durées des boss, relevés à la main',
   'farm-sessions.json': 'Gains par heure des joueurs, relevés à la main',
 }
 const league = await currentLeague()
 console.log(league ? `Ligue en cours d'après GGG : ${league}\n` : 'Aucune ligue temporaire en cours\n')
 // Tout fichier de données ajouté plus tard est contrôlé d'office.
-for (const name of (await readdir(new URL('./data/', import.meta.url))).filter((f) => f.endsWith('.json')).sort()) {
+const files = (await readdir(new URL('./data/', import.meta.url))).filter((f) => f.endsWith('.json')).sort()
+for (const name of files) {
   const label = LABELS[name] ?? name
   const data = await read<Dated>(name)
   const at = data.checkedAt ?? data.fetchedAt
@@ -61,6 +63,10 @@ interface Hand {
 }
 const hand = await read<Hand>('conditions.json')
 const farm = await read<{ sessions: { content: string; loot: Record<string, number> }[] }>('farm-sessions.json')
+const bosses: {
+  bossLoot: Record<string, Record<string, string[]>>
+  runs: { content: string; entry: { name: string }; drops: Record<string, number>; uniques: Record<string, number> }[]
+} = files.includes('boss-runs.json') ? await read('boss-runs.json') : { bossLoot: {}, runs: [] }
 const catalog = await read<{ uniques: string[]; mechanics: { name: string }[] }>('uniques-catalog.json')
 const base = await getJson<Record<string, { name: string }>>('https://repoe-fork.github.io/poe2/base_items.min.json')
 const known = new Set([...Object.values(base).map((i) => i.name), ...catalog.uniques])
@@ -69,12 +75,15 @@ const used = [
   ...Object.keys(hand.lootNotes), ...Object.values(hand.extraLoot).flat(), ...Object.keys(hand.fragments),
   ...Object.values(hand.contents).flatMap((c) => [c.emblem, c.entry]), ...Object.values(hand.leagueEmblems),
   ...farm.sessions.flatMap((s) => Object.keys(s.loot)),
+  ...Object.values(bosses.bossLoot).flatMap((b) => Object.values(b).flat()),
+  ...bosses.runs.flatMap((r) => [r.entry.name, ...Object.keys(r.drops), ...Object.keys(r.uniques)]),
 ]
 const unknown = [...new Set(used)].filter((n) => n && !known.has(n))
 console.log(unknown.length ? `\nNOMS INCONNUS du jeu : ${unknown.join(', ')}` : '\nTous les noms écrits à la main existent dans le jeu')
 
 const contents = new Set(catalog.mechanics.map((m) => m.name))
-const lost = [...Object.keys(hand.extraLoot), ...Object.keys(hand.contents), ...farm.sessions.map((s) => s.content)]
+const lost = [...Object.keys(hand.extraLoot), ...Object.keys(hand.contents), ...farm.sessions.map((s) => s.content),
+  ...Object.keys(bosses.bossLoot), ...bosses.runs.map((r) => r.content)]
   .filter((n) => !contents.has(n))
 if (lost.length) console.log(`CONTENUS INCONNUS du catalogue : ${[...new Set(lost)].join(', ')}`)
 const bare = [...contents].filter((n) => !hand.contents[n]?.emblem)

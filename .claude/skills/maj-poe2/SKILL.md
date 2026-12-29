@@ -24,7 +24,8 @@ Les prix s'importent seuls chaque heure. Ce skill concerne les données livrées
    - `contents` : objet emblème, objet d'entrée (`entry`) et butin garanti (`guaranteed`) de chaque
      contenu. Un butin garanti exige deux sources ; `leagueEmblems` : objet emblème de la ligue.
    Retirer ou corriger ce que le patch a supprimé.
-4. Relever les gains par heure dans `server/data/farm-sessions.json` (partie suivante).
+4. Relever les gains par heure des contenus (`server/data/farm-sessions.json`) et des boss
+   (`server/data/boss-runs.json`) : voir les deux parties suivantes.
 5. Recettes de reforge : le scan les relève. `src/lib/reforge.ts` n'affiche que les runes et les émotions
    liquides ; une nouvelle famille d'objets n'y entre qu'après avoir vérifié que son résultat n'est pas aléatoire.
 6. `npm run poe2db -- --accept` marque les notes comme relues et date `conditions.json`. Ne le faire
@@ -47,6 +48,16 @@ Source : https://farmofexile.com/poe2/strategies, puis la page de chaque straté
   toutes les lignes et mettre `checkedAt` au jour même.
 - Page illisible ou butin absent : garder l'ancienne ligne et le dire, ne jamais compléter de tête.
 
+## Boss (boss-runs.json)
+
+Sources : https://www.pathofkalandra.com/poe2/bosses et https://farmofexile.com/poe2/strategies/boss, puis la page de
+chaque boss (`url` de la ligne), à lire avec WebFetch.
+
+- `drops` et `uniques` : taux estimés par des joueurs, en fraction (0,05 = 5 %) ; `minutes` : une ou deux durées ;
+  `entry` : objet d'entrée et quantité ; `bossLoot` : objets propres à chaque boss, par contenu.
+- Mettre à jour une ligne si un taux, une durée ou l'entrée a changé sur la page. Ajouter un boss seulement si ses taux
+  sont publiés. Relire toutes les lignes avant de changer `checkedAt`.
+
 ## Nouvelle ligue
 
 1. Le scan ajoute la page de la ligue au catalogue. S'il affiche `PAGE DE LIGUE INTROUVABLE`, chercher son adresse sur
@@ -55,7 +66,8 @@ Source : https://farmofexile.com/poe2/strategies, puis la page de chaque straté
    suivie d'office ; si son contenu a disparu du jeu, la retirer de `MECHANICS`, du catalogue (`mechanics`) et de
    `conditions.json` avant de relancer le scan.
 3. Compléter `contents` et `leagueEmblems` pour la nouvelle ligue, et relire tout `conditions.json`.
-4. Dans `farm-sessions.json`, vider `sessions` et changer `league` et `checkedAt`. Les gains de l'ancienne ligue
+4. Dans `boss-runs.json`, relire chaque boss et `bossLoot`, retirer ce qui a disparu, puis changer `league` et `checkedAt`.
+   Dans `farm-sessions.json`, vider `sessions` et changer `league` et `checkedAt`. Les gains de l'ancienne ligue
    ne sont pas comparables. Remplir au fil des relevés suivants : il n'y en a presque aucun la première semaine.
 5. Taxe en or et recettes de forge : le scan suffit, relire seulement les changements.
 
