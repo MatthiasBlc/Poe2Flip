@@ -1,5 +1,6 @@
 // API locale + import automatique de chaque nouvelle heure.
 import { createServer, type IncomingMessage } from 'node:http'
+import { BOSS_ITEMS } from '../src/lib/bossRuns'
 import { MECHANICS } from '../src/lib/mechanics'
 import { watch } from './collect'
 import { migrate, pool } from './db'
@@ -47,7 +48,7 @@ const venues = (league: string) => hourly('venues', league, async (hour) => ({
 const values = (league: string) => hourly('values', league, (hour) => itemValues(league, hour))
 
 // Sept tranches de 24 h : assez pour lisser les prix et voir s'ils sont stables.
-const LOOT = new Set(MECHANICS.flatMap((m) => m.items))
+const LOOT = new Set([...MECHANICS.flatMap((m) => m.items), ...BOSS_ITEMS])
 const loot = (league: string) => hourly('loot', league, async (hour) => ({
   items: (await queryMarket<{ name: string }>(['loot.sql'], {
     league, share: 0.1, since: new Date(hour.getTime() - 167 * HOUR_MS),
