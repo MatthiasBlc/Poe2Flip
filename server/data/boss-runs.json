@@ -1,0 +1,106 @@
+{
+ "source": "https://www.pathofkalandra.com/poe2/bosses",
+ "league": "Conquerors of Wraeclast",
+ "checkedAt": "2026-12-29",
+ "sources": {
+  "kalandra": { "name": "Path of Kalandra", "url": "https://www.pathofkalandra.com/poe2/bosses" },
+  "foe": { "name": "Farm of Exile", "url": "https://farmofexile.com/poe2/strategies/boss" }
+ },
+ "bossIsContent": {
+  "Trial of the Sekhemas": "Zarokh, the Temporal",
+  "The Trial of Chaos": "The Trialmaster"
+ },
+ "bossLoot": {
+  "Breach": {
+   "Xesht, We That Are One": ["Uul-Netol's Embrace", "Tul's Stillness", "Xoph's Pyre", "Esh's Radiance"],
+   "It That Was Esh, It That Was Tul": ["Breachlord Sac", "Esh's Prowess", "Tul's Avalanche"]
+  },
+  "Delirium": {
+   "The Raven Trickster": ["Raven-Touched Shard", "Trickster's Shard", "Tangmazu's Thurible"],
+   "Kosis, The Revelation": ["Raven's Reflection"]
+  },
+  "Ritual": {
+   "The King in the Mists": ["Head of the King"],
+   "The Bodach": ["Mórrigan's Insight", "Carved Mischief", "Carved Majesty", "Carved Tenacity", "Carved Cunning"]
+  },
+  "Expedition": {
+   "Olroth, Origin of the Fall": ["Uhtred's Exodus", "Uhtred's Omen", "Uhtred's Augury", "Olroth's Hubris"],
+   "Uhtred, the Stardrinker": ["Uhtred's Rite", "Uhtred's Constellation"],
+   "Medved, the Fallen Seer": ["Vorana's Siege"],
+   "The Aberration": ["Olroth's Conviction", "Emergent Protection", "Emergent Possibility", "Emergent Vigour", "Emergent Instinct", "Warding Starlit Ore", "Venerable Starlit Ore", "Veridical Starlit Ore", "Revered Starlit Ore"]
+  },
+  "Abyss": {
+   "Vessel of Kulemak": ["Ancient Rib", "Ancient Jawbone", "Ancient Collarbone", "Tecrod's Revenge"]
+  },
+  "Fate of the Vaal": {
+   "Atziri": ["Atziri's Communion", "Atziri's Impatience", "Zerphi's Infamy"]
+  },
+  "Conquerors of Wraeclast": {
+   "Eldra, Warlord of Rathmire": ["Sevira's First Signet"],
+   "Rithva, Warlord of Lazarin": ["Sevira's Second Signet"],
+   "Laukoto, Warlord of Morukoa": ["Sevira's Third Signet"]
+  }
+ },
+ "runs": [
+  {
+   "content": "Ritual", "boss": "The King in the Mists", "url": "https://www.pathofkalandra.com/poe2/boss/the-king-in-the-mists",
+   "entry": { "name": "An Audience with the King", "qty": 1 }, "minutes": [4],
+   "drops": {
+    "Head of the King": 1,
+    "Omen of Whittling": 0.0325, "Omen of Dextral Crystallisation": 0.0325, "Omen of Sinistral Crystallisation": 0.0325,
+    "Omen of the Blessed": 0.0325, "Omen of Catalysing Exaltation": 0.0325,
+    "Omen of Chance": 0.005, "Omen of Sinistral Annulment": 0.005, "Omen of Sinistral Erasure": 0.005,
+    "Omen of Dextral Annulment": 0.005, "Omen of Dextral Erasure": 0.005, "Omen of Sanctification": 0.005,
+    "Ritualistic Reliquary Key": 0.005,
+    "Omen of Amelioration": 0.135, "Omen of Sinistral Exaltation": 0.135, "Omen of Dextral Exaltation": 0.135,
+    "Omen of the Ancients": 0.135,
+    "Omen of Bartering": 0.375, "Omen of Resurgence": 0.375, "Omen of Greater Exaltation": 0.375,
+    "Omen of Gambling": 0.375, "Omen of Refreshment": 0.375
+   },
+   "uniques": { "Ingenuity": 0.285, "From Nothing": 0.11, "The Burden of Shadows": 0.08, "Pragmatism": 0.06 }
+  },
+  {
+   "content": "Ritual", "boss": "The Bodach", "url": "https://farmofexile.com/poe2/article/the-bodach",
+   "entry": { "name": "Call of the Shadows", "qty": 5 }, "minutes": [3],
+   "drops": { "Mórrigan's Insight": 0.05, "Carved Mischief": 0.06, "Carved Majesty": 0.02, "Carved Tenacity": 0.01, "Carved Cunning": 0.005 },
+   "uniques": { "Vestige of Darkness": 0.56, "Forgotten Warden": 0.26, "Sylvan's Effigy": 0.1, "Liminal Coil": 0.05, "Periphery": 0.05 }
+  },
+  {
+   "content": "Breach", "boss": "Xesht, We That Are One", "url": "https://www.pathofkalandra.com/poe2/boss/xesht-we-that-are-one",
+   "entry": { "name": "Breachlord Sac", "qty": 1 }, "minutes": [4],
+   "drops": { "Uul-Netol's Embrace": 0.03, "Tul's Stillness": 0.03, "Xoph's Pyre": 0.02, "Esh's Radiance": 0.02, "Xesht's Reliquary Key": 0.011 },
+   "uniques": {
+    "Beyond Reach": 0.208, "Xoph's Blood": 0.176, "The Pandemonius": 0.164, "Choir of the Storm": 0.152,
+    "Controlled Metamorphosis": 0.12, "Hand of Wisdom and Action": 0.11, "Skin of the Loyal": 0.059
+   }
+  },
+  {
+   "content": "Delirium", "boss": "The Raven Trickster", "url": "https://www.pathofkalandra.com/poe2/boss/the-raven-trickster",
+   "entry": { "name": "Raven's Reflection", "qty": 1 }, "minutes": [3],
+   "drops": { "Raven-Touched Shard": 0.025, "Trickster's Shard": 0.043, "Tangmazu's Thurible": 0.035 },
+   "uniques": { "Veilpiercer": 0.35, "Sadist's Mercy": 0.3, "The Auspex": 0.17, "Horror's Flight": 0.1, "The Raven's Flock": 0.05, "Split Personality": 0.03 }
+  },
+  {
+   "content": "Delirium", "boss": "Kosis, The Revelation", "url": "https://www.pathofkalandra.com/poe2/boss/simulacrum",
+   "entry": { "name": "Simulacrum", "qty": 1 }, "minutes": [15],
+   "drops": { "Raven's Reflection": 1.2, "Tangmazu's Reliquary Key": 0.0051 },
+   "uniques": { "Assailum": 0.4308, "Perfidy": 0.3385, "Collapsing Horizon": 0.1026, "Megalomaniac": 0.0615, "Melting Maelstrom": 0.041, "Strugglescream": 0.0205 }
+  },
+  {
+   "content": "Abyss", "boss": "Vessel of Kulemak", "url": "https://www.pathofkalandra.com/poe2/boss/vessel-of-kulemak",
+   "entry": { "name": "Kulemak's Invitation", "qty": 1 }, "minutes": [3.5, 5],
+   "drops": { "Ancient Rib": 0.3333, "Ancient Jawbone": 0.3333, "Ancient Collarbone": 0.3333, "Tecrod's Revenge": 0.07 },
+   "uniques": { "Grip of Kulemak": 1, "Darkness Enthroned": 0.56, "The Unborn Lich": 0.38, "Undying Hate": 0.04, "The Master's Reach": 0.02 }
+  },
+  {
+   "content": "Expedition", "boss": "The Aberration", "url": "https://www.pathofkalandra.com/poe2/boss/the-aberration",
+   "entry": { "name": "The Triskelion Reforged", "qty": 1 }, "minutes": [2.5, 5],
+   "drops": {
+    "Warding Starlit Ore": 0.37, "Venerable Starlit Ore": 0.37, "Veridical Starlit Ore": 0.15, "Revered Starlit Ore": 0.08,
+    "Emergent Protection": 0.035, "Emergent Possibility": 0.02, "Emergent Vigour": 0.007, "Emergent Instinct": 0.03,
+    "Olroth's Hubris": 0.05, "Olroth's Conviction": 0.05
+   },
+   "uniques": { "Twisted Empyrean": 0.03 }
+  }
+ ]
+}
