@@ -7,11 +7,16 @@ export interface Catalog {
   mechanics: { name: string; url: string; bosses: string[]; items: string[] }[]
   drops: { name: string; source: string }[]
   forges: { name: string; from: string; to: string; ingredients: [string, number][] }[]
+  /** Banc de reforge : 3 « from » identiques donnent 1 « to ». */
+  reforges: { from: string; to: string }[]
   /** Note d'obtention brute de poe2db, par unique. */
   notes: Record<string, string>
 }
 
 export interface Conditions {
+  /** Jour et ligue de la dernière relecture. */
+  checkedAt: string
+  league: string
   evolutions: unknown[]
   lootNotes: Record<string, string>
   /** Emblème, objet d'entrée et butin garanti par contenu ; emblème par ligue. */
@@ -43,6 +48,7 @@ export function diffCatalog(before: Catalog, after: Catalog): string[] {
     ['provenance', (c) => c.drops.map((d) => [d.name, d.source])],
     ['forge', (c) => c.forges.map((f) =>
       [`${f.name} (${f.to})`, `${f.from}, ${f.ingredients.map(([n, q]) => `${q} ${n}`).join(', ')}`])],
+    ['reforge', (c) => (c.reforges ?? []).map((r) => [`3 ${r.from}`, r.to])],
     ['objet', (c) => c.mechanics.flatMap((m) => m.items.map((i): [string, string] => [`${m.name} / ${i}`, '']))],
     ['note', (c) => Object.entries(c.notes ?? {})],
   ]

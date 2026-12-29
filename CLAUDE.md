@@ -27,6 +27,7 @@ npm run typecheck   # client et serveur
 npm run build
 npm run backtest -- --only venues   # ou rank | spikes | recipes | loops | loot
 npm run maj         # données de jeu après un patch : suivre le skill maj-poe2
+npm run fraicheur   # dit quelles données figées sont périmées, sans rien modifier
 ```
 
 Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pour le SQL, et l'interface.
@@ -39,7 +40,8 @@ Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pou
 - `server/sql/` : le calcul. `base.sql`, puis `venues.sql`, puis `venues-live.sql` (affichage) ou
   `venues-*backtest.sql`. `venues.sql` est partagé : le modifier change l'affichage et le backtest.
 - `server/data/` : `conditions.json` et `farm-sessions.json` s'écrivent à la main ; `uniques-catalog.json`
-  et `gold-fees.json` sont générés.
+  et `gold-fees.json` sont générés. Chaque fichier porte sa date et, sauf la taxe en or, sa ligue ; l'app les
+  affiche en bas de page (`src/components/DataAge.tsx`).
 - `src/` : React, Tailwind, React Query. Alias `@/` vers `src/`.
 - `archive/2026-06/` : ancienne interface, pour mémoire. `memory/` et `docs/` datent aussi de juin
   2026 et décrivent en partie cette ancienne approche.

@@ -13,7 +13,8 @@
     "typecheck": "tsc --noEmit && tsc -p server",
     "gold": "tsx server/gold.ts",
     "poe2db": "tsx server/poe2db.ts",
-    "maj": "npm run gold && npm run poe2db"
+    "fraicheur": "tsx server/freshness.ts",
+    "maj": "npm run gold && npm run poe2db && npm run fraicheur"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.51.1",

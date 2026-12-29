@@ -30,6 +30,8 @@ if (process.argv.includes('--accept')) {
   const conditions = await readJson<Conditions>(CONDITIONS)
   const pending = pendingNotes(catalog, conditions)
   conditions.reviewed = catalog.notes
+  conditions.checkedAt = new Date().toISOString().slice(0, 10)
+  conditions.league = catalog.league
   await writeFile(CONDITIONS, JSON.stringify(conditions, null, 1) + '\n')
   console.log(`${pending.length} note(s) marquée(s) comme relue(s) : ${pending.map((n) => n.name).join(', ') || 'aucune'}`)
   process.exit(0)
@@ -102,8 +104,18 @@ const previous = await readJson<Catalog>(FILE).catch(() => null)
 // La ligue courante apparaît dans les liens de commerce ; sa page est ajoutée d'office aux mécaniques.
 const league = decodeURIComponent(/pathofexile2?\.com\/trade2?\/search\/poe2\/([^/"]+)/.exec(await page('Hiltless'))?.[1] ?? '')
 if (!league) throw new Error('Ligue courante introuvable sur poe2db')
+// Les contenus déjà au catalogue restent suivis : la ligue passée peut rester dans le jeu.
+for (const m of previous?.mechanics ?? []) {
+  if (!MECHANICS.some(([name]) => name === m.name)) MECHANICS.push([m.name, m.url.replace(BASE, '')])
+}
 const isNewLeague = !MECHANICS.some(([name]) => name === league)
-if (isNewLeague) MECHANICS.push([league, `${league.replace(/['’]/g, '').replace(/ /g, '_')}_league`])
+if (isNewLeague) {
+  const path = `${league.replace(/['’]/g, '').replace(/ /g, '_')}_league`
+  // Adresse devinée : si la page n'existe pas (encore), le reste du scan doit aboutir quand même.
+  const found = await page(path).then((html) => Object.keys(menu(html)).length > 0, () => false)
+  if (found) MECHANICS.push([league, path])
+  else console.log(`PAGE DE LIGUE INTROUVABLE : ${BASE}${path}. Chercher la bonne et l'ajouter à MECHANICS dans server/poe2db.ts\n`)
+}
 
 const paths = [...new Set(
   [...index.matchAll(/<a[^>]*class="[^"]*UniqueItem[^"]*"[^>]*href="([^"]+)"/g)]
@@ -145,11 +157,17 @@ const mechanics = await Promise.all(MECHANICS.map(async ([name, path]) => {
 // Zarokh n'est pas dans le menu de sa page (elle n'en a pas).
 mechanics.find((m) => m.name === 'Trial of the Sekhemas')!.bosses = ['Zarokh, the Temporal']
 
+// Banc de reforge : 3 objets identiques en donnent 1. src/lib/reforge.ts choisit ce qui est affiché.
+const bench = (await page('Reforging_Bench')).split('X of a Kind Recipe')[1]?.split('</table>')[0] ?? ''
+const reforges = [...bench.matchAll(/<tr><td>(.*?)<\/td><td>3x (.*?)<\/td>/gs)]
+  .map(([, to, from]) => ({ from: decode(from), to: decode(to) }))
+  .sort((a, b) => a.from.localeCompare(b.from, 'en'))
+
 const drops = uniques.flatMap((u) => (u.source ? [{ name: u.name, source: u.source }] : []))
 
 // Garde-fou : ne pas écraser un bon fichier si les pages changent de structure.
-if (drops.length < 80 || forges.length < 250 || mechanics.filter((m) => m.items.length).length < 7) {
-  throw new Error(`Catalogue inattendu (${drops.length} provenances, ${forges.length} forges), fichier conservé`)
+if (drops.length < 80 || forges.length < 250 || reforges.length < 40 || mechanics.filter((m) => m.items.length).length < 7) {
+  throw new Error(`Catalogue inattendu (${drops.length} provenances, ${forges.length} forges, ${reforges.length} reforges), fichier conservé`)
 }
 const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name, 'en')
 const catalog: Catalog = {
@@ -160,13 +178,14 @@ const catalog: Catalog = {
   mechanics,
   drops: drops.sort(byName),
   forges: forges.sort(byName),
+  reforges,
   notes: Object.fromEntries(uniques.flatMap((u) => (u.note ? [[u.name, u.note]] : []))
     .sort(([a], [b]) => a.localeCompare(b, 'en'))),
 }
 await writeFile(FILE, JSON.stringify(catalog, null, 1) + '\n')
 
 console.log(`${league} : ${uniques.length} uniques, ${drops.length} provenances, ${forges.length} recettes de forge\n`)
-if (isNewLeague) console.log(`NOUVELLE LIGUE : ajouter « ${league} » à MECHANICS dans server/poe2db.ts pour la garder ensuite\n`)
+if (isNewLeague) console.log(`NOUVELLE LIGUE : ${league}. Suivre la partie « Nouvelle ligue » du skill maj-poe2\n`)
 const changes = previous ? diffCatalog(previous, catalog) : []
 console.log(changes.length ? `Changements depuis le ${previous!.fetchedAt} :\n${changes.join('\n')}\n` : 'Aucun changement\n')
 const pending = pendingNotes(catalog, await readJson<Conditions>(CONDITIONS))
