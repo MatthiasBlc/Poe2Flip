@@ -58,6 +58,8 @@ WHERE vol_a > 0 AND vol_b > 0 AND ratio_low_a > 0 AND ratio_high_a > 0
 
 -- Or prélevé par unité REÇUE au Currency Exchange (source : poe2db.tw). NULL = inconnu.
 ALTER TABLE items ADD COLUMN IF NOT EXISTS gold_fee int;
+-- Chemin de l'image du jeu, ex. Art/2DItems/Currency/CurrencyModValues
+ALTER TABLE items ADD COLUMN IF NOT EXISTS icon text;
 
 -- Ordres réellement passés en jeu, saisis à la main : seule mesure du prix obtenu.
 CREATE TABLE IF NOT EXISTS orders (

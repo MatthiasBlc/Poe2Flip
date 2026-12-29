@@ -16,11 +16,13 @@ description: Met à jour les recettes d'évolution d'uniques, la forge runique e
    - `evolutions` : `inputs`, `output`, `condition` (carte, boss, PNJ, étapes). Le nom doit être celui
      de poe.ninja pour avoir un prix. `anyCategory` = n'importe quel unique de cette catégorie ;
    - `lootNotes` : condition courte de drop, par unique.
+   - `contents` : objet emblème, objet d'entrée (`entry`) et butin garanti (`guaranteed`) de chaque
+     contenu. Un butin garanti exige deux sources ; `leagueEmblems` : objet emblème de la ligue.
    Retirer ou corriger ce que le patch a supprimé.
 4. Les recettes du banc de reforge sont dans `src/lib/recipes.ts`. Le scan ne les couvre pas : relire
    les notes de patch.
 5. `npm run poe2db -- --accept` marque les notes comme relues. Ne le faire qu'après les étapes 2 et 3.
-6. `npm run typecheck`, puis vérifier les onglets Recettes et Butin.
+6. `npm run typecheck`, puis vérifier les onglets Recettes et Farm.
 
 Le scan refuse d'écraser le catalogue si poe2db change de structure : corriger alors les expressions
 régulières de `server/poe2db.ts`. Ne rien inventer : une condition non recoupée se signale comme telle.

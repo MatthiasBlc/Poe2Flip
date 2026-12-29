@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import type { Values } from '@/api/client'
 import { formatPct, formatQty, shortHub } from '@/lib/format'
+import { ItemIcon } from '@/lib/icons'
 import { Price } from './Price'
 
 // Monnaies courantes ; l'ordre affiché vient des échanges, jamais de cette liste.
@@ -65,7 +66,8 @@ export function Ladder({ values }: { values: Values }) {
           <ol>
             {rows.map((r, i) => (
               <li key={r.name} className="flex items-start justify-between gap-2 py-1">
-                <span className="font-medium">
+                <ItemIcon name={r.name} size={24} />
+                <span className="flex-1 font-medium">
                   {short(r.name)}
                   {rows[i + 1] && (
                     <span className="block text-xs font-normal tabular-nums text-amber-400">↓ × {formatQty(ratio(r, rows[i + 1]))}</span>

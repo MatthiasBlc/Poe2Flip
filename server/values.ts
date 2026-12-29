@@ -27,6 +27,7 @@ interface Row {
   id: number
   metadataId: string
   name: string
+  icon: string | null
   hub: string
   lastHour: Date
   div: number

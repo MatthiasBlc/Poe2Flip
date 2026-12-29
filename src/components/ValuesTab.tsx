@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { fetchUniques, type ItemValue, type Values } from '@/api/client'
 import { change, useDisplay } from '@/lib/display'
 import { formatPct, formatQty, shortHub } from '@/lib/format'
+import { ItemName } from '@/lib/icons'
 import { Price } from './Price'
 import { field, Note, Table, Td, Th } from './ui'
 
@@ -49,7 +50,7 @@ function ExchangeTable({ items, hour, steps }: { items: ItemValue[]; hour: strin
           return (
             <tr key={v.id} className="border-t border-border/50">
               <Td>
-                <span className="font-medium">{v.name}</span>
+                <ItemName name={v.name} />
                 {age >= 3 && <span className="block text-xs text-amber-400">dernier échange il y a {age} h</span>}
               </Td>
               <Td right><Price div={v.div} /></Td>
@@ -132,7 +133,7 @@ export function ValuesTab({ values, league }: { values?: Values; league: string 
           <Table head={<><Th>Unique</Th><Th>Base</Th><Th right>Prix demandé</Th><Th right>Annonces</Th></>}>
             {asked.slice(0, PAGE).map((u, i) => (
               <tr key={i} className="border-t border-border/50">
-                <Td>{u.name}{u.corrupted && <span className="text-red-400"> (corrompu)</span>}</Td>
+                <Td><ItemName name={u.name}>{u.name}{u.corrupted && <span className="text-red-400"> (corrompu)</span>}</ItemName></Td>
                 <Td>{u.base}</Td>
                 <Td right><Price div={u.price} /></Td>
                 <Td right>{formatQty(u.listings)}</Td>

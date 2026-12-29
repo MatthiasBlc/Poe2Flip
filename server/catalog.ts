@@ -14,6 +14,9 @@ export interface Catalog {
 export interface Conditions {
   evolutions: unknown[]
   lootNotes: Record<string, string>
+  /** Emblème, objet d'entrée et butin garanti par contenu ; emblème par ligue. */
+  contents: unknown
+  leagueEmblems: Record<string, string>
   /** Notes poe2db telles qu'elles étaient à la dernière relecture. */
   reviewed: Record<string, string>
 }

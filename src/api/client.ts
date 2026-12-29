@@ -61,11 +61,14 @@ export interface UniquePrice {
   price: number
   listings: number
   corrupted: boolean
+  icon: string | null
 }
 
 export interface ItemValue {
   id: number
   name: string
+  /** Chemin d'image du jeu, sans extension. */
+  icon: string | null
   category: string
   /** Devise où passent le plus d'objets : c'est elle qui donne la valeur. */
   hub: string
