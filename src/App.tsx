@@ -70,6 +70,8 @@ export default function App() {
   // Un digest couvre une heure entière : on affiche sa fin.
   const until = venues.data && new Date(new Date(venues.data.hour).getTime() + 3_600_000)
 
+  const fresh = until && Date.now() - until.getTime() < 3 * 3_600_000
+
   return (
     <IconProvider values={values.data} uniques={uniques.data}>
     <DisplayProvider values={values.data}>
@@ -87,8 +89,13 @@ export default function App() {
         </div>
         <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
           {until && (
-            <span>
-              Échanges réels jusqu’au {until.toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}
+            <span className="flex items-center gap-2" title="Heure de fin du dernier relevé de ventes réelles">
+              <span className={`h-2 w-2 rounded-full ${fresh ? 'bg-emerald-400' : 'bg-amber-400'}`} aria-hidden />
+              <span>Prix {fresh ? 'à jour,' : 'anciens,'}{' '}
+                <strong className="font-semibold text-foreground">
+                  {until.toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                </strong>
+              </span>
             </span>
           )}
           <CurrencyPicker />
@@ -105,12 +112,12 @@ export default function App() {
       </header>
       <nav className="sticky top-0 z-10 -mx-6 flex gap-1 overflow-x-auto border-b border-border bg-background/95 px-6 backdrop-blur">
         {(Object.keys(TABS) as Tab[]).map((id) => {
-          const { label, icon: Icon, tone } = TABS[id]
+          const { label, icon: Icon, tone, edge, tint } = TABS[id]
           return (
             <button
               key={id} onClick={() => setTab(id)} aria-current={tab === id ? 'page' : undefined}
-              className={`flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium ${
-                tab === id ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
+              className={`flex items-center gap-2 whitespace-nowrap rounded-t-lg border-b-2 px-4 py-3 text-sm font-semibold ${
+                tab === id ? `${edge} ${tint} text-foreground` : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               <Icon className={`h-4 w-4 ${tone}`} aria-hidden />{label}
@@ -126,7 +133,7 @@ export default function App() {
         )}
         {error && <p role="alert" className="text-sm text-red-400">{error.message}</p>}
         {values.error && <p role="alert" className="mb-4 text-sm text-red-400">Valeurs indisponibles, prix affichés en divines. {values.error.message}</p>}
-        {!error && !venues.data && <p className="text-sm text-muted-foreground">Chargement des échanges…</p>}
+        {!error && !venues.data && <p className="text-sm text-muted-foreground">Chargement des prix…</p>}
         {venues.data && league && (
           tab === 'home' ? <HomeTab venues={venues.data.items} values={values.data} league={league} go={setTab} />
           : tab === 'values' ? <ValuesTab key={league} values={values.data} league={league} />

@@ -6,6 +6,9 @@ import catalog from '../../server/data/uniques-catalog.json'
 /** En dessous, le prix demandé d'un unique repose sur trop peu d'annonces. */
 export const MIN_LISTINGS = 20
 
+/** La même pour toutes les forges : dite une fois, pas à chaque ligne. */
+export const FORGE_CONDITION = 'Verisium Anvil, « Unique Runeforging » débloqué (Acte 3), objet non corrompu'
+
 export interface Evolution {
   /** `item` : nom exact de l'objet, null s'il n'est pas connu. */
   inputs: { label: string; item: string | null }[]
@@ -17,6 +20,8 @@ export interface Evolution {
   /** Carte ou zone où se rendre ; null = aucune en particulier. */
   place: string | null
   condition: string
+  /** Ce qui rend le résultat incertain, en deux mots. */
+  risk: string | null
   /** Divines ; null = au moins un prix introuvable. */
   cost: number | null
   proceeds: number | null
@@ -31,6 +36,7 @@ interface Special {
   output: string
   place?: string
   condition: string
+  risk?: string
 }
 const SPECIALS: Special[] = conditions.evolutions
 
@@ -70,7 +76,7 @@ export function specialEvolutions(uniques: UniquePrice[]): Evolution[] {
         label: `${i.qty} × ${i.name}${i.anyCategory && i.found ? ` (ex. ${i.found.name})` : ''}`,
         item: i.anyCategory ? i.found?.name ?? null : i.item ?? i.name,
       })),
-      output: s.output, item: s.output, forge: false, place: s.place ?? null, condition: s.condition, cost, proceeds,
+      output: s.output, item: s.output, forge: false, place: s.place ?? null, condition: s.condition, risk: s.risk ?? null, cost, proceeds,
       profit: minus(proceeds, cost), listings: out?.listings ?? 0,
     }
   }).sort(byProfit)
@@ -78,7 +84,7 @@ export function specialEvolutions(uniques: UniquePrice[]): Evolution[] {
 
 export function forgeEvolutions(uniques: UniquePrice[], venues: Venue[]): Evolution[] {
   const index = priceIndex(uniques)
-  // Verisium et Crests s'échangent au Currency Exchange : prix prudent des échanges réels.
+  // Verisium et Crests se vendent au Currency Exchange : prix payé, avec marge de sécurité.
   const buy = new Map(venues.filter((v) => v.side === 'buy').map((v) =>
     [v.name, v.options.find((o) => o.hubId === v.bestHubId)!.prudent]))
   return catalog.forges.flatMap((f) => {
@@ -100,7 +106,7 @@ export function forgeEvolutions(uniques: UniquePrice[], venues: Venue[]): Evolut
       item: f.name,
       forge: true,
       place: null,
-      condition: 'Verisium Anvil, « Unique Runeforging » débloqué (Acte 3). Objet non corrompu.',
+      condition: FORGE_CONDITION, risk: null,
       cost, proceeds: out.price, profit: out.price - cost, listings: out.listings,
     }]
   }).sort(byProfit)

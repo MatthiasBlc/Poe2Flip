@@ -48,8 +48,10 @@ rattrapées, dans la limite de 14 jours.
 
 - **Les prix viennent des échanges exécutés.** Les offres affichées peuvent être fausses : elles ne
   servent qu'à estimer la file d'attente.
-- **Les uniques font exception.** Ils ne passent pas par le Currency Exchange. Leurs prix sont ceux
-  demandés sur poe.ninja : vérifie les annonces en jeu avant d'acheter.
+- **« Payé » ou « Demandé » ?** Un prix payé vient de ventes réelles, avec une petite marge de sécurité.
+  Un prix demandé vient d'annonces de vendeurs (poe.ninja), seule source pour les uniques : vérifie en
+  jeu avant d'acheter.
+- **Un cadre en pointillés signale une donnée manquante.** Les explications sont au survol des icônes ⓘ.
 - **Le gain par heure suppose que tu captes 10 % des échanges.**
 - **L'or est une taxe.** Il est indiqué à part et n'est jamais déduit des gains.
 - **Les gains par heure de l'onglet Farm viennent de joueurs**, relevés à la main et non vérifiés. GGG ne
