@@ -3,6 +3,7 @@ import { createServer, type IncomingMessage } from 'node:http'
 import { watch } from './collect'
 import { migrate, pool } from './db'
 import { queryMarket } from './market'
+import { deleteSession, listSessions, saveSession } from './sessions'
 import { uniquePrices } from './uniques'
 import { itemValues } from './values'
 
@@ -98,6 +99,31 @@ async function addOrder(b: Record<string, unknown>): Promise<unknown> {
   return { ok: true }
 }
 
+async function addSession(b: Record<string, unknown>): Promise<unknown> {
+  const { league, content, minutes, extraDiv, items } = b
+  if (typeof league !== 'string') throw new BadRequest('Ligue manquante')
+  if (typeof content !== 'string' || !content.trim() || content.length > 100) throw new BadRequest('Contenu manquant')
+  if (typeof minutes !== 'number' || !Number.isInteger(minutes) || minutes < 1 || minutes > 1440) {
+    throw new BadRequest('Durée : entre 1 et 1440 minutes')
+  }
+  if (typeof extraDiv !== 'number' || !(extraDiv >= 0 && extraDiv <= 1e6)) throw new BadRequest('Autres ventes : montant positif attendu')
+  if (!Array.isArray(items) || items.length > 100) throw new BadRequest('Liste d’objets invalide')
+  // Le prix vient du serveur : dernière valeur échangée connue, figée avec la session.
+  const { items: known } = (await values(league)) as { items: { id: number; div: number }[] }
+  const price = new Map(known.map((i) => [i.id, i.div]))
+  const lines = items.map((line: unknown) => {
+    const { itemId, qty } = (line ?? {}) as Record<string, unknown>
+    const unitDiv = typeof itemId === 'number' ? price.get(itemId) : undefined
+    if (typeof itemId !== 'number' || unitDiv === undefined) throw new BadRequest('Objet sans valeur échangée connue')
+    if (typeof qty !== 'number' || !Number.isInteger(qty) || qty === 0 || Math.abs(qty) > 1_000_000) {
+      throw new BadRequest('Quantité invalide')
+    }
+    return { itemId, qty, unitDiv }
+  })
+  await saveSession({ league, content: content.trim(), minutes, extraDiv, items: lines })
+  return { ok: true }
+}
+
 async function route(req: IncomingMessage): Promise<unknown> {
   const url = new URL(req.url ?? '/', 'http://localhost')
   const league = () => {
@@ -108,6 +134,11 @@ async function route(req: IncomingMessage): Promise<unknown> {
   const orderId = /^\/api\/orders\/(\d{1,9})$/.exec(url.pathname)?.[1]
   if (req.method === 'DELETE' && orderId) {
     await pool.query('DELETE FROM orders WHERE id = $1', [Number(orderId)])
+    return { ok: true }
+  }
+  const sessionId = /^\/api\/sessions\/(\d{1,9})$/.exec(url.pathname)?.[1]
+  if (req.method === 'DELETE' && sessionId) {
+    await deleteSession(Number(sessionId))
     return { ok: true }
   }
   switch (`${req.method} ${url.pathname}`) {
@@ -122,6 +153,8 @@ async function route(req: IncomingMessage): Promise<unknown> {
     case 'GET /api/orders':
       return (await pool.query(`${ORDERS} WHERE l.name = $1 ORDER BY o.id DESC`, [league()])).rows
     case 'POST /api/orders': return addOrder(await readJson(req))
+    case 'GET /api/sessions': return listSessions(league())
+    case 'POST /api/sessions': return addSession(await readJson(req))
     default: return undefined
   }
 }

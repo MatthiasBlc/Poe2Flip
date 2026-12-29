@@ -62,6 +62,8 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
   Elles ne restent que dans le backtest.
 - Le classement se fait en divines gagnées par heure (10 % du volume), et non en pourcentage.
 - La devise « habituelle » est celle où s'échangent le plus d'objets, pas la plus grande valeur.
+- Le gain par heure d’un contenu ne vient que des sessions notées par le joueur (`farm_sessions`), au prix
+  figé à la saisie. En dessous de 5 h notées, il s’affiche comme à confirmer.
 - Limite connue : rien ne prouve encore que les ordres du joueur soient exécutés au prix prévu.
 
 ## Pièges
