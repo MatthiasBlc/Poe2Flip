@@ -108,12 +108,14 @@
   "Voices": "Drops in the Simulacrum."
  },
  "extraLoot": {
-  "Ritual": ["Omen of Chance", "Omen of Sanctification", "Omen of the Blessed", "Omen of Catalysing Exaltation", "Omen of Dextral Crystallisation", "Omen of Sinistral Crystallisation"],
-  "Expedition": ["Perfect Flux", "Uhtred's Saga", "Olroth's Saga", "Medved's Saga"],
-  "The Trial of Chaos": ["Jiquani's Soul Core of Severing", "Jiquani's Soul Core of Malediction", "Jiquani's Soul Core of Quaking", "Opiloti's Soul Core of Assault", "Tzamoto's Soul Core of Ferocity", "Quipolatl's Soul Core of Flow"],
+  "Ritual": ["Omen of Chance", "Omen of Sanctification", "Omen of the Blessed", "Omen of Catalysing Exaltation", "Omen of Dextral Crystallisation", "Omen of Sinistral Crystallisation", "Catha's Brilliance", "Mórrigan's Insight"],
+  "Expedition": ["Perfect Flux", "Uhtred's Saga", "Olroth's Saga", "Medved's Saga", "Vorana's Siege", "Uhtred's Exodus", "Uhtred's Omen", "Uhtred's Augury", "Uhtred's Rite", "Uhtred's Constellation", "Olroth's Hubris", "Olroth's Conviction"],
+  "The Trial of Chaos": ["Jiquani's Soul Core of Severing", "Jiquani's Soul Core of Malediction", "Jiquani's Soul Core of Quaking", "Opiloti's Soul Core of Assault", "Tzamoto's Soul Core of Ferocity", "Quipolatl's Soul Core of Flow", "Ixchel's Torment"],
   "Conquerors of Wraeclast": ["Sevira's First Signet", "Sevira's Second Signet", "Sevira's Third Signet"],
-  "Delirium": ["Potent Liquid Ferocity"],
-  "Breach": ["Refined Necrotic Catalyst"]
+  "Delirium": ["Potent Liquid Ferocity", "Trickster's Shard", "Tangmazu's Thurible"],
+  "Breach": ["Refined Necrotic Catalyst", "Uul-Netol's Embrace", "Xoph's Pyre", "Esh's Radiance", "Tul's Stillness", "Esh's Prowess", "Tul's Avalanche"],
+  "Abyss": ["Tecrod's Revenge", "Kurgal's Leash", "Kulemak's Dominion", "Amanamu's Tithe"],
+  "Fate of the Vaal": ["Atziri's Communion", "Atziri's Impatience", "Zerphi's Infamy", "Guatelitzi's Ablation", "Hayoxi's Fulmination"]
  },
  "fragments": {
   "Breach Splinter": 300,
