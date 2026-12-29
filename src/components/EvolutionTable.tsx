@@ -1,6 +1,6 @@
 import { MapPin } from 'lucide-react'
 import type { Evolution } from '@/lib/evolutions'
-import { ItemIcon } from '@/lib/icons'
+import { ItemIcon, ItemLink } from '@/lib/icons'
 import { Price } from './Price'
 import { Table, Td, Th } from './ui'
 
@@ -15,12 +15,15 @@ export const EvolutionTable = ({ rows }: { rows: Evolution[] }) => {
   >
     {rows.map((r) => (
       <tr key={r.output} className="border-t border-border/50 align-top">
-        <Td>{r.inputs.map((i) => <div key={i} className="flex items-center gap-2 py-0.5"><ItemIcon name={i.replace(/^\d+ × /, '').replace(/ \(.*/, '')} size={24} />{i}</div>)}</Td>
+        <Td>{r.inputs.map((i) => (
+          <div key={i.label} className="flex items-center gap-2 py-0.5">
+            <ItemIcon name={i.item ?? ''} size={24} />
+            <span>{i.item ? <ItemLink name={i.item}>{i.label}</ItemLink> : i.label}</span>
+          </div>
+        ))}</Td>
         <Td>
-          <span className="flex items-center gap-2 font-medium"><ItemIcon name={r.output.replace(/ \(.*/, '')} size={36} />
-          <a href={r.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-primary">
-            {r.output}
-          </a></span>
+          <span className="flex items-center gap-2 font-medium"><ItemIcon name={r.item} size={36} />
+          <span><ItemLink name={r.item}>{r.output}</ItemLink></span></span>
         </Td>
         {places && (
           <Td>

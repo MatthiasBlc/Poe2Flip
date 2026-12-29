@@ -2,7 +2,7 @@ import { Fragment, useMemo, useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import type { Side, Venue } from '@/api/client'
 import { formatPct, formatQty, formatRate, shortHub } from '@/lib/format'
-import { ItemIcon } from '@/lib/icons'
+import { ItemIcon, ItemLink } from '@/lib/icons'
 import { advised, bestOf, shownGain, usualOf } from '@/lib/venues'
 import { OrderForm } from './OrderForm'
 import { OrdersTab } from './OrdersTab'
@@ -114,14 +114,17 @@ export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[
             <Fragment key={v.itemId}>
               <tr className="border-t border-border/50 hover:bg-secondary/40">
                 <Td>
-                  <button
-                    className="flex items-center gap-2 text-left font-medium" aria-expanded={expanded}
-                    onClick={() => setOpen(expanded ? null : v.itemId)}
-                  >
-                    {expanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
-                    <ItemIcon name={v.name} />
-                    {v.name}
-                  </button>
+                  <span className="flex items-center gap-2">
+                    <button
+                      className="flex items-center gap-2 text-left font-medium" aria-expanded={expanded}
+                      onClick={() => setOpen(expanded ? null : v.itemId)}
+                    >
+                      {expanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                      <ItemIcon name={v.name} />
+                      {v.name}
+                    </button>
+                    <ItemLink name={v.name} />
+                  </span>
                 </Td>
                 <Td><span className="text-amber-400">{formatRate(best.rate, best.hub)}</span></Td>
                 <Td>

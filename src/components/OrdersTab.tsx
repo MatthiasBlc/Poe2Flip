@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { deleteOrder, fetchOrders } from '@/api/client'
 import type { Order } from '@/api/client'
 import { formatPct, formatQty, formatRate } from '@/lib/format'
+import { ItemLink } from '@/lib/icons'
 import { Note, Table, Td, Th } from './ui'
 
 /** Écart entre le prix obtenu et la moyenne du marché ; positif = mieux que la moyenne. */
@@ -45,7 +46,7 @@ export function OrdersTab({ league }: { league: string }) {
               <tr key={o.id} className="border-t border-border/50">
                 <Td>{new Date(o.createdAt).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })}</Td>
                 <Td>{o.side === 'sell' ? 'Vente' : 'Achat'}</Td>
-                <Td>{o.itemQty} × {o.item}</Td>
+                <Td>{o.itemQty} × <ItemLink name={o.item}>{o.item}</ItemLink></Td>
                 <Td>{formatRate(o.hubQty / o.itemQty, o.hub)}</Td>
                 <Td right>{gap === null ? 'inconnu' : formatPct(gap)}</Td>
                 <Td right>{o.gold == null ? 'non notée' : `${formatQty(o.gold)} or`}</Td>
