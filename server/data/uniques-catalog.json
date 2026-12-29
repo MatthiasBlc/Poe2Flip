@@ -1,0 +1,5888 @@
+{
+ "source": "https://poe2db.tw/us/",
+ "fetchedAt": "2026-12-29T10:04:17.904Z",
+ "league": "Conquerors of Wraeclast",
+ "uniques": [
+  "Ab Aeterno",
+  "Abyssus",
+  "Adonia's Ego",
+  "Aegis Aurora",
+  "Against the Darkness",
+  "Agnar",
+  "Ako's Answer",
+  "Alkem Eira",
+  "Alpha's Howl",
+  "Amor Mandragora",
+  "Ancestral Arbalest",
+  "Andvarius",
+  "Anoint in Blood",
+  "Apep's Supremacy",
+  "Apron of Emiran",
+  "Arakaali's Gift",
+  "Arvil's Wheel",
+  "Ashcaller",
+  "Ashrend",
+  "Asphyxia's Wrath",
+  "Assailum",
+  "Astramentis",
+  "Atsak's Sight",
+  "Atziri's Acuity",
+  "Atziri's Contempt",
+  "Atziri's Disdain",
+  "Atziri's Rule",
+  "Atziri's Splendour",
+  "Atziri's Step",
+  "Aurseize",
+  "Beacon of Azis",
+  "Beetlebite",
+  "Beira's Anguish",
+  "Belly of the Beast",
+  "Belmund's Bandolier",
+  "Belmund's Bane",
+  "Benevolence",
+  "Berek's Grip",
+  "Berek's Pass",
+  "Berek's Respite",
+  "Beyond Reach",
+  "Bijouborne",
+  "Birth of Fury",
+  "Birthright Buckle",
+  "Bitterbloom",
+  "Black Sun Crest",
+  "Blackbraid",
+  "Blackflame",
+  "Blackgleam",
+  "Blackheart",
+  "Blistering Bond",
+  "Blood of the Warrior",
+  "Blood Price",
+  "Bloodbarrier",
+  "Blueflame Bracers",
+  "Bluetongue",
+  "Bonemeld",
+  "Bones of Ullr",
+  "Brain Rattler",
+  "Bramblejack",
+  "Breath of the Mountains",
+  "Briarpatch",
+  "Briskwrap",
+  "Bristleboar",
+  "Bronzebeard",
+  "Brutus' Lead Sprinkler",
+  "Brynhand's Mark",
+  "Bursting Decay",
+  "Bushwhack",
+  "Byrnabas",
+  "Cadiro's Gambit",
+  "Caged Mammoth",
+  "Calgyra's Arc",
+  "Call of the Brotherhood",
+  "Candlemaker",
+  "Carnage Heart",
+  "Carrion Call",
+  "Cat O' Nine Tails",
+  "Chainsting",
+  "Chernobog's Pillar",
+  "Chober Chaber",
+  "Choir of the Storm",
+  "Clear Skies",
+  "Cloak of Defiance",
+  "Cloak of Flame",
+  "Coat of Red",
+  "Collapsing Horizon",
+  "Constricting Command",
+  "Controlled Metamorphosis",
+  "Cornathaum",
+  "Corona of the Red Sun",
+  "Corpsewade",
+  "Cospri's Will",
+  "Couture of Crimson",
+  "Coward's Legacy",
+  "Cracklecreep",
+  "Cradle of Blood",
+  "Crest of Ardura",
+  "Crown of Eyes",
+  "Crown of the Pale King",
+  "Crown of the Victor",
+  "Crown of Thorns",
+  "Cruel Hegemony",
+  "Cursecarver",
+  "Daevata's Wind",
+  "Daresso's Defiance",
+  "Darkness Enthroned",
+  "Darkray Vectors",
+  "Death Articulated",
+  "Death Rush",
+  "Death's Hand",
+  "Death's Harp",
+  "Deathblow",
+  "Deathrattle",
+  "Decree of Acuity",
+  "Decree of Flight",
+  "Decree of Loyalty",
+  "Defiance of Destiny",
+  "Deidbell",
+  "Demon Stitcher",
+  "Dionadair",
+  "Doedre's Damning",
+  "Doedre's Tenure",
+  "Doomfletch",
+  "Doomgate",
+  "Doryani's Prototype",
+  "Double Vision",
+  "Dreadfist",
+  "Dreadroar",
+  "Dream Fragments",
+  "Dreamer's Benediction",
+  "Drillneck",
+  "Duality",
+  "Dunkelhalt",
+  "Dusk Vigil",
+  "Duskblight",
+  "Dustbloom",
+  "Earthbound",
+  "Echo of Kalandra",
+  "Edge of Confluence",
+  "Edyrn's Tusks",
+  "Effigy of Cruelty",
+  "Elevore",
+  "Elysium",
+  "Empire's Grasp",
+  "Enezun's Charge",
+  "Enfolding Dawn",
+  "Erian's Cobble",
+  "Ervig's Cane",
+  "Eshtera's Path",
+  "Essentia Sanguis",
+  "Eventide Petals",
+  "Evergrasping Ring",
+  "Eye of Chayula",
+  "Eyes of the Runefather",
+  "Ezomyte Peak",
+  "Facebreaker",
+  "Fairgraves' Curse",
+  "Feathered Fortress",
+  "Fellflight",
+  "Fidelio",
+  "Fireflower",
+  "Fixation of Yix",
+  "Flesh Crucible",
+  "Font of Power",
+  "For Utopia",
+  "Forgotten Warden",
+  "Forsaken Bangle",
+  "Foxshade",
+  "Freedom of Faith",
+  "From Nothing",
+  "Frostbreath",
+  "Fury of the King",
+  "Gamblesprint",
+  "Gatecrasher",
+  "Geofri's Sanctuary",
+  "Ghostmarch",
+  "Ghostwrithe",
+  "Gifts from Above",
+  "Glimpse of Chaos",
+  "Gloamgown",
+  "Gloomform",
+  "Glowswarm",
+  "Goldrim",
+  "Goldshaper",
+  "Goregirdle",
+  "Grand Spectrum",
+  "Grasp of Undeath",
+  "Gravebind",
+  "Greed's Embrace",
+  "Greentusk",
+  "Greymake",
+  "Grip of Kulemak",
+  "Grip of Winter",
+  "Guiding Palm of the Eye",
+  "Guiding Palm of the Heart",
+  "Guiding Palm of the Mind",
+  "Hand of Weeping Black",
+  "Hand of Wisdom and Action",
+  "Hateforge",
+  "Headhunter",
+  "Heart of the Well",
+  "Heartbound Loop",
+  "Heatshiver",
+  "Heroic Tragedy",
+  "Hiltless",
+  "Hinekora's Sight",
+  "Hinekora's Will",
+  "Hoghunt",
+  "Horns of Brynden",
+  "Horror's Flight",
+  "Hrimnor's Hymn",
+  "Hyrri's Ire",
+  "Hysseg's Claw",
+  "Icefang Orbit",
+  "Icetomb",
+  "Idle Hands",
+  "Idol of Uldurn",
+  "Igniferis",
+  "Immaculate Adherence",
+  "Indigon",
+  "Ingenuity",
+  "Innsmouth",
+  "Ironbound",
+  "Irongrasp",
+  "Ironride",
+  "Jarngreipr",
+  "Kalandra's Touch",
+  "Kaltenhalt",
+  "Kaom's Heart",
+  "Kaom's Roots",
+  "Keelhaul",
+  "Keeper of the Arc",
+  "Killjoy",
+  "Kitoko's Current",
+  "Lavianga's Spirits",
+  "Leer Cast",
+  "Legionstride",
+  "Leopold's Applause",
+  "Levinstone",
+  "Lifesprig",
+  "Lightning Coil",
+  "Ligurium Talisman",
+  "Liminal Coil",
+  "Lioneye's Glare",
+  "Lochtonial Caress",
+  "Loreweave",
+  "Luminous Pace",
+  "Lycosidae",
+  "Mageblood",
+  "Mahuxotl's Machination",
+  "Makoto",
+  "Maligaro's Virtuosity",
+  "Marohi Erqi",
+  "Mask of the Sanguimancer",
+  "Mask of the Stitched Demon",
+  "Mastered Domain",
+  "Matsya",
+  "Megalomaniac",
+  "Meginord's Girdle",
+  "Melting Maelstrom",
+  "Midnight Braid",
+  "Mind of the Council",
+  "Ming's Heart",
+  "Mist Whisper",
+  "Mjölner",
+  "Molten Tenet",
+  "Morior Invictus",
+  "Murkshaft",
+  "Myris Uxor",
+  "Nascent Hope",
+  "Nazir's Judgement",
+  "Nebuloch",
+  "Necromantle",
+  "Ngamahu's Chosen",
+  "Nightfall",
+  "Nighthowl",
+  "Nightscale",
+  "Nightwalker",
+  "Nocturne",
+  "Northpaw",
+  "Oaksworn",
+  "Obern's Bastion",
+  "Olroth's Resolve",
+  "Olrovasara",
+  "Opportunity",
+  "Original Sin",
+  "Oro's Sacrifice",
+  "Painter's Servant",
+  "Pale Sovereign's Demand",
+  "Palm of the Dreamer",
+  "Pariah's Embrace",
+  "Penance",
+  "Perandus Seal",
+  "Perfidy",
+  "Periphery",
+  "Pillar of the Caged God",
+  "Plaguefinger",
+  "Pledge of Absolution",
+  "Polcirkeln",
+  "Powertread",
+  "Pragmatism",
+  "Prayers for Rain",
+  "Prism Guardian",
+  "Prism of Belief",
+  "Prized Pain",
+  "Quatl's Molt",
+  "Quecholli",
+  "Queen of the Forest",
+  "Quill Rain",
+  "Radiant Grief",
+  "Rampart Raptor",
+  "Rathpith Globe",
+  "Rearguard",
+  "Redbeak",
+  "Redblade Banner",
+  "Redemption",
+  "Redflare Conduit",
+  "Reins of the Lord",
+  "Revered Resin",
+  "Reverie",
+  "Riptide",
+  "Rise of the Phoenix",
+  "Rite of Passage",
+  "Rondel de Ezo",
+  "Rondel of Fragility",
+  "Runeseeker's Call",
+  "Ryslatha's Coil",
+  "Sable Edge",
+  "Sacred Flame",
+  "Sacrosanctum",
+  "Sadist's Mercy",
+  "Saffell's Frame",
+  "Safrin's Resolve",
+  "Saitha's Spear",
+  "Sands of Silk",
+  "Sandstorm Visage",
+  "Sanguine Diviner",
+  "Sanguis Heroum",
+  "Scold's Bridle",
+  "Screamcatcher",
+  "Sculpted Suffering",
+  "Season of the Hunt",
+  "Seed of Cataclysm",
+  "Seeing Stars",
+  "Serle's Grit",
+  "Serpent's Egg",
+  "Serpent's Lesson",
+  "Seske's Spoon",
+  "Seven-League Step",
+  "Shackles of the Wretched",
+  "Shankgonne",
+  "Shattered Moon",
+  "Shavronne's Satchel",
+  "Shiversting",
+  "Shyaba",
+  "Siegebreaker",
+  "Sierran Inheritance",
+  "Silks of Veneration",
+  "Silverthorne",
+  "Sine Aequo",
+  "Sire of Shards",
+  "Skin of the Loyal",
+  "Skysliver",
+  "Slivertongue",
+  "Snakebite",
+  "Snakepit",
+  "Solerai's Radiance",
+  "Solus Ipse",
+  "Sorrowshroud",
+  "Soul Mantle",
+  "Soul Tether",
+  "Spinehail",
+  "Spire of Ire",
+  "Spiteful Floret",
+  "Splinter of Lorrata",
+  "Splinterheart",
+  "Split Personality",
+  "Stalwart Ode",
+  "Starkonja's Head",
+  "Stone of Lazhwar",
+  "Strugglescream",
+  "Sunsplinter",
+  "Surefooted Sigil",
+  "Surge of the Tide",
+  "Svalinn",
+  "Sylvan's Effigy",
+  "Tabula Rasa",
+  "Tangletongue",
+  "Taryn's Shiver",
+  "Temporalis",
+  "Tetzlapokal's Desire",
+  "The Adorned",
+  "The Anvil",
+  "The Auspex",
+  "The Barrow Dweller",
+  "The Biting Gale",
+  "The Black Cat",
+  "The Black Doubt",
+  "The Black Insignia",
+  "The Blood Thorn",
+  "The Brass Dome",
+  "The Bringer of Rain",
+  "The Burden of Leadership",
+  "The Burden of Shadows",
+  "The Burrower",
+  "The Celestial Brace",
+  "The Changing Seasons",
+  "The Coming Calamity",
+  "The Covenant",
+  "The Dark Defiler",
+  "The Desperate Alliance",
+  "The Devouring Diadem",
+  "The Empty Roar",
+  "The Eternal Spark",
+  "The Everlasting Gaze",
+  "The Fall of the Axe",
+  "The Fallen Formation",
+  "The Flame of Hope",
+  "The Flesh Poppet",
+  "The Gnashing Sash",
+  "The Grand Project",
+  "The Hallowed Monarch",
+  "The Hammer of Faith",
+  "The Hollow Mask",
+  "The Honoured Dead",
+  "The Infinite Pursuit",
+  "The Knight-errant",
+  "The Last Flame",
+  "The Last Lament",
+  "The Lethal Draw",
+  "The Leviathan",
+  "The Master's Reach",
+  "The Mutable Star",
+  "The Ordained",
+  "The Pandemonius",
+  "The Peacemaker's Draught",
+  "The Prisoner's Manacles",
+  "The Rat Cage",
+  "The Raven's Flock",
+  "The Sands of Time",
+  "The Searing Touch",
+  "The Sentry",
+  "The Smiling Knight",
+  "The Sunken Vessel",
+  "The Surrender",
+  "The Taming",
+  "The Thaumic Draw",
+  "The Three Dragons",
+  "The Unborn Lich",
+  "The Unleashed",
+  "The Vertex",
+  "The Vile Knight",
+  "The Wanderer",
+  "The Watcher in the Dark",
+  "The Whispering Ice",
+  "The Wicked Quill",
+  "Thief's Torment",
+  "Threaded Light",
+  "Thrillsteel",
+  "Thunderfist",
+  "Thunderstep",
+  "Tidebreaker",
+  "Titanrot Cataphract",
+  "Torchoak Step",
+  "Trampletoe",
+  "Treefingers",
+  "Trenchtimbre",
+  "Trephina",
+  "Twisted Empyrean",
+  "Tyranny's Grip",
+  "Uhtred's Chalice",
+  "Umbilicus Immortalis",
+  "Undying Hate",
+  "Unforeseen Consequences",
+  "Ungil's Harmony",
+  "Valako's Roar",
+  "Valako's Vice",
+  "Veil of the Night",
+  "Veilpiercer",
+  "Venopuncture",
+  "Ventor's Gamble",
+  "Vestige of Darkness",
+  "Vigilant View",
+  "Vile Communion",
+  "Viper's Pledge",
+  "Vis Mortis",
+  "Visage of Ayah",
+  "Visions of Paradise",
+  "Voices",
+  "Voll's Protector",
+  "Voltaxic Rift",
+  "Vow of Naoma",
+  "Waistgate",
+  "Wake of Destruction",
+  "Wandering Reliquary",
+  "Wanderlust",
+  "Waveshaper",
+  "Whisper of the Brotherhood",
+  "Widow's Reign",
+  "Widowhail",
+  "Window to Paradise",
+  "Windripper",
+  "Windscream",
+  "Wings of Caelyn",
+  "Winter's Bite",
+  "Wondertrap",
+  "Wraeclast Besieged",
+  "Wulfsbane",
+  "Xoph's Blood",
+  "Yoke of Suffering",
+  "Yriel's Fostering",
+  "Zaida's Longevity",
+  "Zalatl's Ire",
+  "Zerphi's Genesis",
+  "Zerphi's Serape"
+ ],
+ "mechanics": [
+  {
+   "name": "Breach",
+   "url": "https://poe2db.tw/us/Breach",
+   "bosses": [
+    "Vruun, Marshal of Xesht",
+    "It That Was Esh",
+    "It That Was Tul",
+    "Xesht, We That Are One"
+   ],
+   "items": [
+    "Breach Splinter",
+    "Flesh Catalyst",
+    "Neural Catalyst",
+    "Carapace Catalyst",
+    "Uul-Netol's Catalyst",
+    "Xoph's Catalyst",
+    "Tul's Catalyst",
+    "Esh's Catalyst",
+    "Chayula's Catalyst",
+    "Reaver Catalyst",
+    "Sibilant Catalyst",
+    "Skittering Catalyst",
+    "Adaptive Catalyst",
+    "Breach Tablet",
+    "Breach Ring",
+    "Breachstone",
+    "Breachlord Sac"
+   ]
+  },
+  {
+   "name": "Delirium",
+   "url": "https://poe2db.tw/us/Delirium",
+   "bosses": [
+    "Kosis, The Revelation",
+    "Omniphobia, Fear Manifest",
+    "The Raven Trickster"
+   ],
+   "items": [
+    "Simulacrum Splinter",
+    "Diluted Liquid Ire",
+    "Diluted Liquid Guilt",
+    "Diluted Liquid Greed",
+    "Liquid Paranoia",
+    "Liquid Envy",
+    "Liquid Disgust",
+    "Liquid Despair",
+    "Concentrated Liquid Fear",
+    "Concentrated Liquid Suffering",
+    "Concentrated Liquid Isolation",
+    "Simulacrum",
+    "Raven's Reflection",
+    "Raven-Touched Shard",
+    "Delirium Tablet"
+   ]
+  },
+  {
+   "name": "Ritual",
+   "url": "https://poe2db.tw/us/Ritual",
+   "bosses": [
+    "The King in the Mists",
+    "Queen in the Mists",
+    "The Bodach"
+   ],
+   "items": [
+    "An Audience with the King",
+    "Head of the King",
+    "Call of the Shadows",
+    "Ritual Tablet",
+    "Omen of Refreshment",
+    "Omen of Resurgence",
+    "Omen of Amelioration",
+    "Omen of Whittling",
+    "Omen of Sinistral Erasure",
+    "Omen of Dextral Erasure",
+    "Omen of Sinistral Alchemy",
+    "Omen of Dextral Alchemy",
+    "Omen of Sinistral Coronation",
+    "Omen of Dextral Coronation",
+    "Omen of Greater Exaltation",
+    "Omen of Sinistral Exaltation",
+    "Omen of Dextral Exaltation",
+    "Omen of Greater Annulment",
+    "Omen of Sinistral Annulment",
+    "Omen of Dextral Annulment"
+   ]
+  },
+  {
+   "name": "Expedition",
+   "url": "https://poe2db.tw/us/Expedition",
+   "bosses": [
+    "Medved, the Fallen Seer",
+    "Uhtred, the Stardrinker",
+    "Vorana, Last to Fall",
+    "Olroth, Origin of the Fall",
+    "The Aberration"
+   ],
+   "items": [
+    "Liquid Verisium",
+    "Serle's Triumph",
+    "Cadigan's Epiphany",
+    "Astrid's Creativity",
+    "Uhtred's Sidereus",
+    "Kolr's Hunt",
+    "Vorana's Carnage",
+    "Thrud's Might",
+    "Medved's Tending",
+    "Katla's Gloom",
+    "Aldur's Legacy",
+    "Passion of Aldur",
+    "Breath of Aldur",
+    "Ire of Aldur",
+    "Betrayal of Aldur",
+    "Expedition Tablet",
+    "Expedition Logbook"
+   ]
+  },
+  {
+   "name": "Abyss",
+   "url": "https://poe2db.tw/us/Abyss",
+   "bosses": [
+    "Vessel of Kulemak",
+    "Tasgul, Swallower of Light",
+    "Vandroth, Blackblooded Enslaver",
+    "Igrulog, the Incubator Queen"
+   ],
+   "items": [
+    "Gnawed Jawbone",
+    "Preserved Jawbone",
+    "Ancient Jawbone",
+    "Gnawed Rib",
+    "Preserved Rib",
+    "Ancient Rib",
+    "Gnawed Collarbone",
+    "Preserved Collarbone",
+    "Ancient Collarbone",
+    "Preserved Cranium",
+    "Preserved Vertebrae",
+    "Altered Collarbone",
+    "Kulemak's Invitation",
+    "Abyss Tablet",
+    "Omen of Abyssal Echoes",
+    "Omen of the Sovereign",
+    "Omen of the Liege",
+    "Omen of the Blackblooded",
+    "Omen of Putrefaction",
+    "Omen of Light",
+    "Omen of Sinistral Necromancy",
+    "Omen of Dextral Necromancy",
+    "Amanamu's Gaze",
+    "Tecrod's Gaze",
+    "Kurgal's Gaze",
+    "Ulaman's Gaze"
+   ]
+  },
+  {
+   "name": "Fate of the Vaal",
+   "url": "https://poe2db.tw/us/Fate_of_the_Vaal_league",
+   "bosses": [],
+   "items": [
+    "Core Destabiliser",
+    "Vaal Armourer's Infuser",
+    "Vaal Blacksmith's Infuser",
+    "Vaal Arcanist's Infuser",
+    "Vaal Catalysing Infuser",
+    "Kamasa's Orb of Sacrifice",
+    "Yugul's Orb of Sacrifice",
+    "Yaomac's Orb of Sacrifice",
+    "Kopec's Orb of Sacrifice",
+    "Architect's Orb",
+    "Ancient Infuser",
+    "Orb of Extraction",
+    "Crystallised Corruption",
+    "Vaal Cultivation Orb",
+    "Temple Tablet",
+    "Quipolatl's Thesis",
+    "Jiquani's Thesis",
+    "Guatelitzi's Thesis",
+    "Citaqualotl's Thesis",
+    "Vaal Siphoner",
+    "Sacrificial Regalia"
+   ]
+  },
+  {
+   "name": "Trial of the Sekhemas",
+   "url": "https://poe2db.tw/us/Trial_of_the_Sekhemas",
+   "bosses": [
+    "Zarokh, the Temporal"
+   ],
+   "items": []
+  },
+  {
+   "name": "The Trial of Chaos",
+   "url": "https://poe2db.tw/us/The_Trial_of_Chaos",
+   "bosses": [
+    "Bahlak, the Sky Seer",
+    "Uxmal, the Beastlord",
+    "Chetza, the Feathered Plague",
+    "The Trialmaster"
+   ],
+   "items": [
+    "Chimeral Inscribed Ultimatum",
+    "Inscribed Ultimatum",
+    "Cowardly Fate",
+    "Deadly Fate",
+    "Victorious Fate",
+    "Soul Core of Tacati",
+    "Soul Core of Opiloti",
+    "Soul Core of Jiquani",
+    "Soul Core of Zalatl",
+    "Soul Core of Citaqualotl",
+    "Soul Core of Puhuarte",
+    "Soul Core of Tzamoto",
+    "Soul Core of Xopec",
+    "Soul Core of Azcapa",
+    "Soul Core of Topotante",
+    "Soul Core of Quipolatl",
+    "Soul Core of Ticaba",
+    "Soul Core of Atmohua",
+    "Soul Core of Cholotl",
+    "Soul Core of Zantipi"
+   ]
+  },
+  {
+   "name": "Conquerors of Wraeclast",
+   "url": "https://poe2db.tw/us/Conquerors_of_Wraeclast_league",
+   "bosses": [
+    "Sevira, Sovereign of Silas",
+    "Eldra, Warlord of Rathmire",
+    "Rithva, Warlord of Lazarin",
+    "Laukoto, Warlord of Morukoa"
+   ],
+   "items": [
+    "Essence of the Sanguar",
+    "Bloodbound Essence",
+    "Sanguar Resin",
+    "Crimson Iron",
+    "Sanguine Iron",
+    "Sovereign Iron",
+    "Sanguar Thread",
+    "Scarlet Hide",
+    "Incurable Hide",
+    "Undying Hide",
+    "Sanguar Oil",
+    "Vermilion Gold",
+    "Auric Gold",
+    "Eternal Gold",
+    "Bloodvial of Eldra",
+    "Bloodvial of Rithva",
+    "Bloodvial of Komaki",
+    "Bloodvial of Sevira",
+    "Raw Bloodstone",
+    "Mark of Silas",
+    "Enriched Crimson Amulet",
+    "Enriched Bloodstone Amulet",
+    "Bat Idol"
+   ]
+  }
+ ],
+ "drops": [
+  {
+   "name": "Ab Aeterno",
+   "source": "The Arbiter of Ash"
+  },
+  {
+   "name": "Against the Darkness",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "Ancestral Arbalest",
+   "source": "Laukoto, Warlord of Morukoa"
+  },
+  {
+   "name": "Assailum",
+   "source": "Kosis, The Revelation"
+  },
+  {
+   "name": "Atziri's Contempt",
+   "source": "Fate of the Vaal"
+  },
+  {
+   "name": "Atziri's Rule",
+   "source": "Fate of the Vaal"
+  },
+  {
+   "name": "Atziri's Splendour",
+   "source": "Fate of the Vaal"
+  },
+  {
+   "name": "Atziri's Step",
+   "source": "Fate of the Vaal"
+  },
+  {
+   "name": "Belmund's Bandolier",
+   "source": "Sevira, Sovereign of Silas"
+  },
+  {
+   "name": "Belmund's Bane",
+   "source": "Sevira, Sovereign of Silas"
+  },
+  {
+   "name": "Beyond Reach",
+   "source": "Xesht, We That Are One"
+  },
+  {
+   "name": "Bursting Decay",
+   "source": "Corrupted Nexus"
+  },
+  {
+   "name": "Choir of the Storm",
+   "source": "Xesht, We That Are One"
+  },
+  {
+   "name": "Clear Skies",
+   "source": "Delirium"
+  },
+  {
+   "name": "Collapsing Horizon",
+   "source": "Kosis, The Revelation"
+  },
+  {
+   "name": "Controlled Metamorphosis",
+   "source": "Xesht, We That Are One"
+  },
+  {
+   "name": "Cradle of Blood",
+   "source": "Sevira, Sovereign of Silas"
+  },
+  {
+   "name": "Darkness Enthroned",
+   "source": "Abyss"
+  },
+  {
+   "name": "Death Articulated",
+   "source": "Corrupted Nexus"
+  },
+  {
+   "name": "Decree of Acuity",
+   "source": "The Arbiter of Divinity"
+  },
+  {
+   "name": "Decree of Flight",
+   "source": "The Arbiter of Divinity"
+  },
+  {
+   "name": "Decree of Loyalty",
+   "source": "The Arbiter of Divinity"
+  },
+  {
+   "name": "Drillneck",
+   "source": "Fate of the Vaal"
+  },
+  {
+   "name": "Eshtera's Path",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "Eventide Petals",
+   "source": "Expedition"
+  },
+  {
+   "name": "Eyes of the Runefather",
+   "source": "The Aberration"
+  },
+  {
+   "name": "Flesh Crucible",
+   "source": "Fate of the Vaal"
+  },
+  {
+   "name": "Forgotten Warden",
+   "source": "The Bodach"
+  },
+  {
+   "name": "Freedom of Faith",
+   "source": "Ritual"
+  },
+  {
+   "name": "From Nothing",
+   "source": "The King in the Mists"
+  },
+  {
+   "name": "Glimpse of Chaos",
+   "source": "The Trialmaster"
+  },
+  {
+   "name": "Grand Spectrum",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "Grip of Kulemak",
+   "source": "Abyss"
+  },
+  {
+   "name": "Hand of Wisdom and Action",
+   "source": "Xesht, We That Are One"
+  },
+  {
+   "name": "Hateforge",
+   "source": "The Trialmaster"
+  },
+  {
+   "name": "Heart of the Well",
+   "source": "Abyss"
+  },
+  {
+   "name": "Heroic Tragedy",
+   "source": "Olroth, Origin of the Fall"
+  },
+  {
+   "name": "Horror's Flight",
+   "source": "The Raven Trickster"
+  },
+  {
+   "name": "Ingenuity",
+   "source": "The King in the Mists"
+  },
+  {
+   "name": "Keeper of the Arc",
+   "source": "Olroth, Origin of the Fall"
+  },
+  {
+   "name": "Liminal Coil",
+   "source": "The Bodach"
+  },
+  {
+   "name": "Mahuxotl's Machination",
+   "source": "The Trialmaster"
+  },
+  {
+   "name": "Megalomaniac",
+   "source": "Kosis, The Revelation"
+  },
+  {
+   "name": "Melting Maelstrom",
+   "source": "Kosis, The Revelation"
+  },
+  {
+   "name": "Morior Invictus",
+   "source": "The Arbiter of Ash"
+  },
+  {
+   "name": "Nightfall",
+   "source": "Breach"
+  },
+  {
+   "name": "Olroth's Resolve",
+   "source": "Olroth, Origin of the Fall"
+  },
+  {
+   "name": "Olrovasara",
+   "source": "Olroth, Origin of the Fall"
+  },
+  {
+   "name": "Opportunity",
+   "source": "The Arbiter of Divinity"
+  },
+  {
+   "name": "Pale Sovereign's Demand",
+   "source": "Sevira, Sovereign of Silas"
+  },
+  {
+   "name": "Penance",
+   "source": "Sevira, Sovereign of Silas"
+  },
+  {
+   "name": "Perfidy",
+   "source": "Kosis, The Revelation"
+  },
+  {
+   "name": "Periphery",
+   "source": "The Bodach"
+  },
+  {
+   "name": "Pragmatism",
+   "source": "The King in the Mists"
+  },
+  {
+   "name": "Prism of Belief",
+   "source": "The Arbiter of Ash"
+  },
+  {
+   "name": "Reins of the Lord",
+   "source": "Sevira, Sovereign of Silas"
+  },
+  {
+   "name": "Rite of Passage",
+   "source": "Azmeri Spirit"
+  },
+  {
+   "name": "Sable Edge",
+   "source": "Sevira, Sovereign of Silas"
+  },
+  {
+   "name": "Sacred Flame",
+   "source": "The Arbiter of Ash"
+  },
+  {
+   "name": "Sadist's Mercy",
+   "source": "The Raven Trickster"
+  },
+  {
+   "name": "Safrin's Resolve",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "Sandstorm Visage",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "Sine Aequo",
+   "source": "The Arbiter of Ash"
+  },
+  {
+   "name": "Skin of the Loyal",
+   "source": "Xesht, We That Are One"
+  },
+  {
+   "name": "Solus Ipse",
+   "source": "The Arbiter of Ash"
+  },
+  {
+   "name": "Split Personality",
+   "source": "The Raven Trickster"
+  },
+  {
+   "name": "Strugglescream",
+   "source": "Kosis, The Revelation"
+  },
+  {
+   "name": "Svalinn",
+   "source": "Olroth, Origin of the Fall"
+  },
+  {
+   "name": "Sylvan's Effigy",
+   "source": "The Bodach"
+  },
+  {
+   "name": "Temporalis",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "The Adorned",
+   "source": "The Trialmaster"
+  },
+  {
+   "name": "The Auspex",
+   "source": "The Raven Trickster"
+  },
+  {
+   "name": "The Burden of Leadership",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "The Burden of Shadows",
+   "source": "The King in the Mists"
+  },
+  {
+   "name": "The Changing Seasons",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "The Desperate Alliance",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "The Fallen Formation",
+   "source": "Eldra, Warlord of Rathmire"
+  },
+  {
+   "name": "The Gnashing Sash",
+   "source": "Corrupted Nexus"
+  },
+  {
+   "name": "The Last Flame",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "The Master's Reach",
+   "source": "Vessel of Kulemak"
+  },
+  {
+   "name": "The Ordained",
+   "source": "The Arbiter of Divinity"
+  },
+  {
+   "name": "The Pandemonius",
+   "source": "Xesht, We That Are One"
+  },
+  {
+   "name": "The Peacemaker's Draught",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "The Raven's Flock",
+   "source": "The Raven Trickster"
+  },
+  {
+   "name": "The Sands of Time",
+   "source": "Rithva, Warlord of Lazarin"
+  },
+  {
+   "name": "The Unborn Lich",
+   "source": "Abyss"
+  },
+  {
+   "name": "The Unleashed",
+   "source": "The Aberration"
+  },
+  {
+   "name": "Twisted Empyrean",
+   "source": "The Aberration"
+  },
+  {
+   "name": "Uhtred's Chalice",
+   "source": "Expedition"
+  },
+  {
+   "name": "Undying Hate",
+   "source": "Abyss"
+  },
+  {
+   "name": "Unforeseen Consequences",
+   "source": "Abyss"
+  },
+  {
+   "name": "Veilpiercer",
+   "source": "The Raven Trickster"
+  },
+  {
+   "name": "Vestige of Darkness",
+   "source": "The Bodach"
+  },
+  {
+   "name": "Voices",
+   "source": "Delirium"
+  },
+  {
+   "name": "Wraeclast Besieged",
+   "source": "Breach"
+  },
+  {
+   "name": "Xoph's Blood",
+   "source": "Xesht, We That Are One"
+  },
+  {
+   "name": "Zaida's Longevity",
+   "source": "Zarokh, the Temporal"
+  },
+  {
+   "name": "Zerphi's Genesis",
+   "source": "The Trialmaster"
+  }
+ ],
+ "forges": [
+  {
+   "name": "Ab Aeterno",
+   "from": "Grand Cuisses",
+   "to": "Runemastered Grand Cuisses",
+   "ingredients": [
+    [
+     "Verisium",
+     5500
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Abyssus",
+   "from": "Goliath Greathelm",
+   "to": "Runemastered Goliath Greathelm",
+   "ingredients": [
+    [
+     "Verisium",
+     1900
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Aegis Aurora",
+   "from": "Deified Crest Shield",
+   "to": "Runemastered Deified Crest Shield",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     30
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Agnar",
+   "from": "Vampiric Longsword",
+   "to": "Runemastered Vampiric Longsword",
+   "ingredients": [
+    [
+     "Verisium",
+     4000
+    ],
+    [
+     "Exceptional Verisium",
+     30
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Alkem Eira",
+   "from": "Blazon Crest Shield",
+   "to": "Runemastered Blazon Crest Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     380
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Alpha's Howl",
+   "from": "Plumed Cap",
+   "to": "Runemastered Plumed Cap",
+   "ingredients": [
+    [
+     "Verisium",
+     3710
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Amor Mandragora",
+   "from": "Changeling Talisman",
+   "to": "Runeforged Changeling Talisman",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Ancestral Arbalest",
+   "from": "Piercing Crossbow",
+   "to": "Runeforged Piercing Crossbow",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     15
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Apep's Supremacy",
+   "from": "Voodoo Focus",
+   "to": "Runemastered Voodoo Focus",
+   "ingredients": [
+    [
+     "Verisium",
+     420
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Apron of Emiran",
+   "from": "Hermit Garb",
+   "to": "Runemastered Hermit Garb",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Arvil's Wheel",
+   "from": "Hardwood Targe",
+   "to": "Runemastered Hardwood Targe",
+   "ingredients": [
+    [
+     "Verisium",
+     220
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Ashrend",
+   "from": "Pathfinder Coat",
+   "to": "Runemastered Pathfinder Coat",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Atsak's Sight",
+   "from": "Veiled Mask",
+   "to": "Runemastered Veiled Mask",
+   "ingredients": [
+    [
+     "Verisium",
+     180
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Atziri's Acuity",
+   "from": "Moulded Mitts",
+   "to": "Runemastered Moulded Mitts",
+   "ingredients": [
+    [
+     "Verisium",
+     400
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Atziri's Disdain",
+   "from": "Gold Circlet",
+   "to": "Runemastered Gold Circlet",
+   "ingredients": [
+    [
+     "Verisium",
+     3860
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Atziri's Splendour",
+   "from": "Sacrificial Regalia",
+   "to": "Runemastered Sacrificial Regalia",
+   "ingredients": [
+    [
+     "Verisium",
+     560
+    ],
+    [
+     "Exceptional Verisium",
+     2
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Atziri's Step",
+   "from": "Cinched Boots",
+   "to": "Runemastered Cinched Boots",
+   "ingredients": [
+    [
+     "Verisium",
+     530
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Aurseize",
+   "from": "Layered Gauntlets",
+   "to": "Runemastered Layered Gauntlets",
+   "ingredients": [
+    [
+     "Verisium",
+     140
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Beetlebite",
+   "from": "Threaded Shoes",
+   "to": "Runemastered Threaded Shoes",
+   "ingredients": [
+    [
+     "Verisium",
+     520
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Belly of the Beast",
+   "from": "Explorer Armour",
+   "to": "Runemastered Explorer Armour",
+   "ingredients": [
+    [
+     "Verisium",
+     810
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Birth of Fury",
+   "from": "Stone Greaves",
+   "to": "Runemastered Stone Greaves",
+   "ingredients": [
+    [
+     "Verisium",
+     400
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bitterbloom",
+   "from": "Feathered Robe",
+   "to": "Runemastered Feathered Robe",
+   "ingredients": [
+    [
+     "Verisium",
+     430
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Black Sun Crest",
+   "from": "Wrapped Greathelm",
+   "to": "Runemastered Wrapped Greathelm",
+   "ingredients": [
+    [
+     "Verisium",
+     180
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Blackbraid",
+   "from": "Fur Plate",
+   "to": "Runeforged Fur Plate",
+   "ingredients": [
+    [
+     "Verisium",
+     400
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Blood Price",
+   "from": "Fierce Greathelm",
+   "to": "Runemastered Fierce Greathelm",
+   "ingredients": [
+    [
+     "Verisium",
+     170
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bloodbarrier",
+   "from": "Iron Buckler",
+   "to": "Runemastered Iron Buckler",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Blueflame Bracers",
+   "from": "Goldcast Cuffs",
+   "to": "Runemastered Goldcast Cuffs",
+   "ingredients": [
+    [
+     "Verisium",
+     260
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bluetongue",
+   "from": "Shortsword",
+   "to": "Runeforged Shortsword",
+   "ingredients": [
+    [
+     "Verisium",
+     310
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bones of Ullr",
+   "from": "Lattice Sandals",
+   "to": "Runemastered Lattice Sandals",
+   "ingredients": [
+    [
+     "Verisium",
+     1690
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Brain Rattler",
+   "from": "Studded Greatclub",
+   "to": "Runeforged Studded Greatclub",
+   "ingredients": [
+    [
+     "Verisium",
+     245
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Brain Rattler",
+   "from": "Runeforged Studded Greatclub",
+   "to": "Runemastered Studded Greatclub",
+   "ingredients": [
+    [
+     "Verisium",
+     1835
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bramblejack",
+   "from": "Rusted Cuirass",
+   "to": "Runemastered Rusted Cuirass",
+   "ingredients": [
+    [
+     "Verisium",
+     230
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Briarpatch",
+   "from": "Laced Boots",
+   "to": "Runemastered Laced Boots",
+   "ingredients": [
+    [
+     "Verisium",
+     710
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Briskwrap",
+   "from": "Rhoahide Coat",
+   "to": "Runemastered Rhoahide Coat",
+   "ingredients": [
+    [
+     "Verisium",
+     450
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bristleboar",
+   "from": "Leather Vest",
+   "to": "Runemastered Leather Vest",
+   "ingredients": [
+    [
+     "Verisium",
+     230
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bronzebeard",
+   "from": "Horned Crown",
+   "to": "Runemastered Horned Crown",
+   "ingredients": [
+    [
+     "Verisium",
+     180
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Brutus' Lead Sprinkler",
+   "from": "Morning Star",
+   "to": "Runeforged Morning Star",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     3
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Brynhand's Mark",
+   "from": "Wooden Club",
+   "to": "Runeforged Wooden Club",
+   "ingredients": [
+    [
+     "Verisium",
+     205
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Brynhand's Mark",
+   "from": "Runeforged Wooden Club",
+   "to": "Runemastered Wooden Club",
+   "ingredients": [
+    [
+     "Verisium",
+     460
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Bushwhack",
+   "from": "Lizardscale Boots",
+   "to": "Runemastered Lizardscale Boots",
+   "ingredients": [
+    [
+     "Verisium",
+     220
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Caged Mammoth",
+   "from": "Titan Mitts",
+   "to": "Runemastered Titan Mitts",
+   "ingredients": [
+    [
+     "Verisium",
+     450
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Calgyra's Arc",
+   "from": "Ornate Buckler",
+   "to": "Runemastered Ornate Buckler",
+   "ingredients": [
+    [
+     "Verisium",
+     1000
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Candlemaker",
+   "from": "Sombre Gloves",
+   "to": "Runemastered Sombre Gloves",
+   "ingredients": [
+    [
+     "Verisium",
+     140
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Carrion Call",
+   "from": "Engraved Focus",
+   "to": "Runemastered Engraved Focus",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Chainsting",
+   "from": "Hunting Spear",
+   "to": "Runeforged Hunting Spear",
+   "ingredients": [
+    [
+     "Verisium",
+     220
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Chernobog's Pillar",
+   "from": "Blacksteel Tower Shield",
+   "to": "Runemastered Blacksteel Tower Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     5000
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Chober Chaber",
+   "from": "Leaden Greathammer",
+   "to": "Runeforged Leaden Greathammer",
+   "ingredients": [
+    [
+     "Verisium",
+     485
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Cloak of Defiance",
+   "from": "Havoc Raiment",
+   "to": "Runemastered Havoc Raiment",
+   "ingredients": [
+    [
+     "Verisium",
+     6140
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Cloak of Flame",
+   "from": "Silk Robe",
+   "to": "Runemastered Silk Robe",
+   "ingredients": [
+    [
+     "Verisium",
+     1820
+    ],
+    [
+     "Exceptional Verisium",
+     1
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Coat of Red",
+   "from": "Chain Mail",
+   "to": "Runemastered Chain Mail",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Constricting Command",
+   "from": "Viper Cap",
+   "to": "Runemastered Viper Cap",
+   "ingredients": [
+    [
+     "Verisium",
+     3710
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Cornathaum",
+   "from": "Heavy Crown",
+   "to": "Runemastered Heavy Crown",
+   "ingredients": [
+    [
+     "Verisium",
+     440
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Corona of the Red Sun",
+   "from": "Warrior Greathelm",
+   "to": "Runemastered Warrior Greathelm",
+   "ingredients": [
+    [
+     "Verisium",
+     320
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Corpsewade",
+   "from": "Iron Greaves",
+   "to": "Runemastered Iron Greaves",
+   "ingredients": [
+    [
+     "Verisium",
+     370
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Cospri's Will",
+   "from": "Assassin Garb",
+   "to": "Runemastered Assassin Garb",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     28
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Couture of Crimson",
+   "from": "Gilded Vestments",
+   "to": "Runemastered Gilded Vestments",
+   "ingredients": [
+    [
+     "Verisium",
+     5360
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Crest of Ardura",
+   "from": "Jingling Crest Shield",
+   "to": "Runemastered Jingling Crest Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     250
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Crown of Eyes",
+   "from": "Vermeil Circlet",
+   "to": "Runemastered Vermeil Circlet",
+   "ingredients": [
+    [
+     "Verisium",
+     840
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Crown of the Pale King",
+   "from": "Cultist Crown",
+   "to": "Runemastered Cultist Crown",
+   "ingredients": [
+    [
+     "Verisium",
+     310
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Crown of the Victor",
+   "from": "Iron Crown",
+   "to": "Runemastered Iron Crown",
+   "ingredients": [
+    [
+     "Verisium",
+     330
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Crown of Thorns",
+   "from": "Twig Circlet",
+   "to": "Runemastered Twig Circlet",
+   "ingredients": [
+    [
+     "Verisium",
+     190
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Daevata's Wind",
+   "from": "War Spear",
+   "to": "Runeforged War Spear",
+   "ingredients": [
+    [
+     "Verisium",
+     295
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Daresso's Defiance",
+   "from": "Gladiator Armour",
+   "to": "Runemastered Gladiator Armour",
+   "ingredients": [
+    [
+     "Verisium",
+     1100
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Darkray Vectors",
+   "from": "Braced Sabatons",
+   "to": "Runemastered Braced Sabatons",
+   "ingredients": [
+    [
+     "Verisium",
+     370
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Death's Harp",
+   "from": "Dualstring Bow",
+   "to": "Runeforged Dualstring Bow",
+   "ingredients": [
+    [
+     "Verisium",
+     570
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Deathblow",
+   "from": "Doubled Gauntlets",
+   "to": "Runemastered Doubled Gauntlets",
+   "ingredients": [
+    [
+     "Verisium",
+     260
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Deathrattle",
+   "from": "Twig Focus",
+   "to": "Runemastered Twig Focus",
+   "ingredients": [
+    [
+     "Verisium",
+     220
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Decree of Acuity",
+   "from": "Ancient Visor",
+   "to": "Runemastered Ancient Visor",
+   "ingredients": [
+    [
+     "Verisium",
+     300
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Decree of Flight",
+   "from": "Ancient Leggings",
+   "to": "Runemastered Ancient Leggings",
+   "ingredients": [
+    [
+     "Verisium",
+     960
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Decree of Loyalty",
+   "from": "Ancient Mail",
+   "to": "Runemastered Ancient Mail",
+   "ingredients": [
+    [
+     "Verisium",
+     1300
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Deidbell",
+   "from": "Elite Greathelm",
+   "to": "Runemastered Elite Greathelm",
+   "ingredients": [
+    [
+     "Verisium",
+     330
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Demon Stitcher",
+   "from": "Intricate Gloves",
+   "to": "Runemastered Intricate Gloves",
+   "ingredients": [
+    [
+     "Verisium",
+     260
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Dionadair",
+   "from": "Splintered Tower Shield",
+   "to": "Runemastered Splintered Tower Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     220
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Doedre's Tenure",
+   "from": "Stitched Gloves",
+   "to": "Runemastered Stitched Gloves",
+   "ingredients": [
+    [
+     "Verisium",
+     150
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Doomfletch",
+   "from": "Composite Bow",
+   "to": "Runeforged Composite Bow",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     20
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Doomgate",
+   "from": "Braced Tower Shield",
+   "to": "Runemastered Braced Tower Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Doryani's Prototype",
+   "from": "Scale Mail",
+   "to": "Runemastered Scale Mail",
+   "ingredients": [
+    [
+     "Verisium",
+     830
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Double Vision",
+   "from": "Dyad Crossbow",
+   "to": "Runeforged Dyad Crossbow",
+   "ingredients": [
+    [
+     "Verisium",
+     605
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Double Vision",
+   "from": "Runeforged Dyad Crossbow",
+   "to": "Runemastered Dyad Crossbow",
+   "ingredients": [
+    [
+     "Verisium",
+     2000
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Dreadfist",
+   "from": "Bolstered Mitts",
+   "to": "Runemastered Bolstered Mitts",
+   "ingredients": [
+    [
+     "Verisium",
+     150
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Dreamer's Benediction",
+   "from": "Spiral Wraps",
+   "to": "Runemastered Spiral Wraps",
+   "ingredients": [
+    [
+     "Verisium",
+     1000
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Duality",
+   "from": "Warding Quarterstaff",
+   "to": "Runemastered Warding Quarterstaff",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     20
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Dunkelhalt",
+   "from": "Leather Buckler",
+   "to": "Runemastered Leather Buckler",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Duskblight",
+   "from": "Bold Sabatons",
+   "to": "Runemastered Bold Sabatons",
+   "ingredients": [
+    [
+     "Verisium",
+     2800
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Dustbloom",
+   "from": "Studded Vest",
+   "to": "Runemastered Studded Vest",
+   "ingredients": [
+    [
+     "Verisium",
+     260
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Edge of Confluence",
+   "from": "Arced Blade",
+   "to": "Runeforged Arced Blade",
+   "ingredients": [
+    [
+     "Verisium",
+     2500
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Edyrn's Tusks",
+   "from": "Iron Cuirass",
+   "to": "Runemastered Iron Cuirass",
+   "ingredients": [
+    [
+     "Verisium",
+     230
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Effigy of Cruelty",
+   "from": "Antler Focus",
+   "to": "Runemastered Antler Focus",
+   "ingredients": [
+    [
+     "Verisium",
+     790
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Elevore",
+   "from": "Hunter Hood",
+   "to": "Runemastered Hunter Hood",
+   "ingredients": [
+    [
+     "Verisium",
+     330
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Empire's Grasp",
+   "from": "Titan Mitts",
+   "to": "Runemastered Titan Mitts",
+   "ingredients": [
+    [
+     "Verisium",
+     400
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Enfolding Dawn",
+   "from": "Pilgrim Vestments",
+   "to": "Runemastered Pilgrim Vestments",
+   "ingredients": [
+    [
+     "Verisium",
+     230
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Erian's Cobble",
+   "from": "Guarded Helm",
+   "to": "Runemastered Guarded Helm",
+   "ingredients": [
+    [
+     "Verisium",
+     180
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Essentia Sanguis",
+   "from": "Furtive Wraps",
+   "to": "Runemastered Furtive Wraps",
+   "ingredients": [
+    [
+     "Verisium",
+     1960
+    ],
+    [
+     "Exceptional Verisium",
+     1
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Eventide Petals",
+   "from": "Veridical Chain",
+   "to": "Runemastered Veridical Chain",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     40
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Eyes of the Runefather",
+   "from": "Venerable Defender",
+   "to": "Runemastered Venerable Defender",
+   "ingredients": [
+    [
+     "Verisium",
+     1800
+    ],
+    [
+     "Exceptional Verisium",
+     1
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Ezomyte Peak",
+   "from": "Soldier Greathelm",
+   "to": "Runemastered Soldier Greathelm",
+   "ingredients": [
+    [
+     "Verisium",
+     180
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Facebreaker",
+   "from": "Stocky Mitts",
+   "to": "Runemastered Stocky Mitts",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Feathered Fortress",
+   "from": "Crescent Targe",
+   "to": "Runemastered Crescent Targe",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Fidelio",
+   "from": "Shaded Mask",
+   "to": "Runemastered Shaded Mask",
+   "ingredients": [
+    [
+     "Verisium",
+     870
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Forgotten Warden",
+   "from": "Primal Markings",
+   "to": "Runemastered Primal Markings",
+   "ingredients": [
+    [
+     "Verisium",
+     7500
+    ],
+    [
+     "Exceptional Verisium",
+     3
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Foxshade",
+   "from": "Quilted Vest",
+   "to": "Runemastered Quilted Vest",
+   "ingredients": [
+    [
+     "Verisium",
+     230
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Frostbreath",
+   "from": "Slim Mace",
+   "to": "Runeforged Slim Mace",
+   "ingredients": [
+    [
+     "Verisium",
+     430
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Gamblesprint",
+   "from": "Embossed Boots",
+   "to": "Runemastered Embossed Boots",
+   "ingredients": [
+    [
+     "Verisium",
+     720
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Gatecrasher",
+   "from": "Sturdy Crossbow",
+   "to": "Runeforged Sturdy Crossbow",
+   "ingredients": [
+    [
+     "Verisium",
+     360
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Geofri's Sanctuary",
+   "from": "Revered Vestments",
+   "to": "Runemastered Revered Vestments",
+   "ingredients": [
+    [
+     "Verisium",
+     7150
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Ghostmarch",
+   "from": "Threaded Shoes",
+   "to": "Runemastered Threaded Shoes",
+   "ingredients": [
+    [
+     "Verisium",
+     220
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Ghostwrithe",
+   "from": "Tattered Robe",
+   "to": "Runemastered Tattered Robe",
+   "ingredients": [
+    [
+     "Verisium",
+     1810
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Glimpse of Chaos",
+   "from": "Tribal Mask",
+   "to": "Runemastered Tribal Mask",
+   "ingredients": [
+    [
+     "Verisium",
+     590
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Gloamgown",
+   "from": "Elementalist Robe",
+   "to": "Runemastered Elementalist Robe",
+   "ingredients": [
+    [
+     "Verisium",
+     300
+    ],
+    [
+     "Exceptional Verisium",
+     1
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Gloomform",
+   "from": "Waxed Jacket",
+   "to": "Runemastered Waxed Jacket",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Goldrim",
+   "from": "Felt Cap",
+   "to": "Runemastered Felt Cap",
+   "ingredients": [
+    [
+     "Verisium",
+     320
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Gravebind",
+   "from": "Rope Cuffs",
+   "to": "Runemastered Rope Cuffs",
+   "ingredients": [
+    [
+     "Verisium",
+     130
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Greed's Embrace",
+   "from": "Vaal Cuirass",
+   "to": "Runemastered Vaal Cuirass",
+   "ingredients": [
+    [
+     "Verisium",
+     820
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Greentusk",
+   "from": "Sanctuary Sword",
+   "to": "Runeforged Sanctuary Sword",
+   "ingredients": [
+    [
+     "Verisium",
+     1720
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Greymake",
+   "from": "Brimmed Helm",
+   "to": "Runemastered Brimmed Helm",
+   "ingredients": [
+    [
+     "Verisium",
+     180
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Grip of Winter",
+   "from": "Firm Bracers",
+   "to": "Runemastered Firm Bracers",
+   "ingredients": [
+    [
+     "Verisium",
+     140
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Hand of Wisdom and Action",
+   "from": "Spiral Wraps",
+   "to": "Runemastered Spiral Wraps",
+   "ingredients": [
+    [
+     "Verisium",
+     500
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Hateforge",
+   "from": "Moulded Mitts",
+   "to": "Runemastered Moulded Mitts",
+   "ingredients": [
+    [
+     "Verisium",
+     400
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Heatshiver",
+   "from": "Velvet Cap",
+   "to": "Runemastered Velvet Cap",
+   "ingredients": [
+    [
+     "Verisium",
+     3860
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Hiltless",
+   "from": "Arced Blade",
+   "to": "Runeforged Arced Blade",
+   "ingredients": [
+    [
+     "Verisium",
+     1200
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Hoghunt",
+   "from": "Felled Greatclub",
+   "to": "Runeforged Felled Greatclub",
+   "ingredients": [
+    [
+     "Verisium",
+     210
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Hoghunt",
+   "from": "Runeforged Felled Greatclub",
+   "to": "Runemastered Felled Greatclub",
+   "ingredients": [
+    [
+     "Verisium",
+     805
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Horns of Brynden",
+   "from": "Rusted Greathelm",
+   "to": "Runemastered Rusted Greathelm",
+   "ingredients": [
+    [
+     "Verisium",
+     160
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Horror's Flight",
+   "from": "Engraved Bracers",
+   "to": "Runeforged Engraved Bracers",
+   "ingredients": [
+    [
+     "Verisium",
+     330
+    ],
+    [
+     "Exceptional Verisium",
+     1
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Hrimnor's Hymn",
+   "from": "Oak Greathammer",
+   "to": "Runeforged Oak Greathammer",
+   "ingredients": [
+    [
+     "Verisium",
+     215
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Hrimnor's Hymn",
+   "from": "Runeforged Oak Greathammer",
+   "to": "Runemastered Oak Greathammer",
+   "ingredients": [
+    [
+     "Verisium",
+     955
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Hyrri's Ire",
+   "from": "Adorned Coat",
+   "to": "Runemastered Adorned Coat",
+   "ingredients": [
+    [
+     "Verisium",
+     6760
+    ],
+    [
+     "Exceptional Verisium",
+     5
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Hysseg's Claw",
+   "from": "Familial Talisman",
+   "to": "Runeforged Familial Talisman",
+   "ingredients": [
+    [
+     "Verisium",
+     225
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Hysseg's Claw",
+   "from": "Runeforged Familial Talisman",
+   "to": "Runemastered Familial Talisman",
+   "ingredients": [
+    [
+     "Verisium",
+     1550
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Icetomb",
+   "from": "Mail Vestments",
+   "to": "Runemastered Mail Vestments",
+   "ingredients": [
+    [
+     "Verisium",
+     250
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Idle Hands",
+   "from": "Sectioned Bracers",
+   "to": "Runemastered Sectioned Bracers",
+   "ingredients": [
+    [
+     "Verisium",
+     150
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Indigon",
+   "from": "Magus Tiara",
+   "to": "Runemastered Magus Tiara",
+   "ingredients": [
+    [
+     "Verisium",
+     1180
+    ],
+    [
+     "Exceptional Verisium",
+     1
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Innsmouth",
+   "from": "Shabby Hood",
+   "to": "Runemastered Shabby Hood",
+   "ingredients": [
+    [
+     "Verisium",
+     180
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Ironbound",
+   "from": "Warden Bow",
+   "to": "Runeforged Warden Bow",
+   "ingredients": [
+    [
+     "Verisium",
+     245
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Irongrasp",
+   "from": "Knight Armour",
+   "to": "Runemastered Knight Armour",
+   "ingredients": [
+    [
+     "Verisium",
+     840
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Ironride",
+   "from": "Visored Helm",
+   "to": "Runemastered Visored Helm",
+   "ingredients": [
+    [
+     "Verisium",
+     320
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Jarngreipr",
+   "from": "Ringmail Gauntlets",
+   "to": "Runemastered Ringmail Gauntlets",
+   "ingredients": [
+    [
+     "Verisium",
+     140
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Kaltenhalt",
+   "from": "Ridged Buckler",
+   "to": "Runemastered Ridged Buckler",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Kaom's Heart",
+   "from": "Conqueror Plate",
+   "to": "Runeforged Conqueror Plate",
+   "ingredients": [
+    [
+     "Verisium",
+     759
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Kaom's Roots",
+   "from": "Monument Greaves",
+   "to": "Runemastered Monument Greaves",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     20
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Keeper of the Arc",
+   "from": "Spiritbone Crown",
+   "to": "Runemastered Spiritbone Crown",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     25
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Killjoy",
+   "from": "Buckled Wraps",
+   "to": "Runemastered Buckled Wraps",
+   "ingredients": [
+    [
+     "Verisium",
+     640
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Kitoko's Current",
+   "from": "Jewelled Gloves",
+   "to": "Runemastered Jewelled Gloves",
+   "ingredients": [
+    [
+     "Verisium",
+     140
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Leer Cast",
+   "from": "Hooded Mask",
+   "to": "Runemastered Hooded Mask",
+   "ingredients": [
+    [
+     "Verisium",
+     170
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Legionstride",
+   "from": "Rough Greaves",
+   "to": "Runemastered Rough Greaves",
+   "ingredients": [
+    [
+     "Verisium",
+     360
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Leopold's Applause",
+   "from": "Embroidered Gloves",
+   "to": "Runemastered Embroidered Gloves",
+   "ingredients": [
+    [
+     "Verisium",
+     1900
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Lightning Coil",
+   "from": "Ancestral Mail",
+   "to": "Runemastered Ancestral Mail",
+   "ingredients": [
+    [
+     "Verisium",
+     1140
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Lochtonial Caress",
+   "from": "Tempered Mitts",
+   "to": "Runemastered Tempered Mitts",
+   "ingredients": [
+    [
+     "Verisium",
+     150
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Loreweave",
+   "from": "Ornate Ringmail",
+   "to": "Runemastered Ornate Ringmail",
+   "ingredients": [
+    [
+     "Verisium",
+     3740
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Luminous Pace",
+   "from": "Straw Sandals",
+   "to": "Runemastered Straw Sandals",
+   "ingredients": [
+    [
+     "Verisium",
+     200
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Lycosidae",
+   "from": "Rampart Tower Shield",
+   "to": "Runemastered Rampart Tower Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Maligaro's Virtuosity",
+   "from": "Fine Bracers",
+   "to": "Runemastered Fine Bracers",
+   "ingredients": [
+    [
+     "Verisium",
+     1740
+    ],
+    [
+     "Exceptional Verisium",
+     2
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Mask of the Sanguimancer",
+   "from": "Face Mask",
+   "to": "Runemastered Face Mask",
+   "ingredients": [
+    [
+     "Verisium",
+     170
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Mask of the Stitched Demon",
+   "from": "Feathered Tiara",
+   "to": "Runemastered Feathered Tiara",
+   "ingredients": [
+    [
+     "Verisium",
+     330
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Matsya",
+   "from": "Crescent Quarterstaff",
+   "to": "Runeforged Crescent Quarterstaff",
+   "ingredients": [
+    [
+     "Verisium",
+     920
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Mind of the Council",
+   "from": "Death Mask",
+   "to": "Runemastered Death Mask",
+   "ingredients": [
+    [
+     "Verisium",
+     3370
+    ],
+    [
+     "Exceptional Verisium",
+     3
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Mist Whisper",
+   "from": "Makeshift Crossbow",
+   "to": "Runeforged Makeshift Crossbow",
+   "ingredients": [
+    [
+     "Verisium",
+     210
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Mjölner",
+   "from": "Torment Club",
+   "to": "Runemastered Torment Club",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     30
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Morior Invictus",
+   "from": "Grand Regalia",
+   "to": "Runemastered Grand Regalia",
+   "ingredients": [
+    [
+     "Verisium",
+     580
+    ],
+    [
+     "Exceptional Verisium",
+     2
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Myris Uxor",
+   "from": "Covert Hood",
+   "to": "Runemastered Covert Hood",
+   "ingredients": [
+    [
+     "Verisium",
+     600
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Nazir's Judgement",
+   "from": "Steelpoint Quarterstaff",
+   "to": "Runeforged Steelpoint Quarterstaff",
+   "ingredients": [
+    [
+     "Verisium",
+     320
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Necromantle",
+   "from": "Bone Raiment",
+   "to": "Runemastered Bone Raiment",
+   "ingredients": [
+    [
+     "Verisium",
+     260
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Nightfall",
+   "from": "Glacial Fortress",
+   "to": "Runemastered Glacial Fortress",
+   "ingredients": [
+    [
+     "Verisium",
+     5500
+    ],
+    [
+     "Exceptional Verisium",
+     2
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Nightscale",
+   "from": "Pauascale Gloves",
+   "to": "Runemastered Pauascale Gloves",
+   "ingredients": [
+    [
+     "Verisium",
+     260
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Nightwalker",
+   "from": "Frayed Shoes",
+   "to": "Runemastered Frayed Shoes",
+   "ingredients": [
+    [
+     "Verisium",
+     3500
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Nocturne",
+   "from": "Wooden Buckler",
+   "to": "Runemastered Wooden Buckler",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Northpaw",
+   "from": "Suede Bracers",
+   "to": "Runemastered Suede Bracers",
+   "ingredients": [
+    [
+     "Verisium",
+     420
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Oaksworn",
+   "from": "Sigil Crest Shield",
+   "to": "Runemastered Sigil Crest Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     230
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Obern's Bastion",
+   "from": "Stacked Sabatons",
+   "to": "Runemastered Stacked Sabatons",
+   "ingredients": [
+    [
+     "Verisium",
+     390
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Olrovasara",
+   "from": "Torment Club",
+   "to": "Runemastered Torment Club",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     15
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Painter's Servant",
+   "from": "Torn Gloves",
+   "to": "Runemastered Torn Gloves",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Pariah's Embrace",
+   "from": "Cloaked Mail",
+   "to": "Runemastered Cloaked Mail",
+   "ingredients": [
+    [
+     "Verisium",
+     250
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Perfidy",
+   "from": "Knight Armour",
+   "to": "Runemastered Knight Armour",
+   "ingredients": [
+    [
+     "Verisium",
+     750
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Pillar of the Caged God",
+   "from": "Long Quarterstaff",
+   "to": "Runeforged Long Quarterstaff",
+   "ingredients": [
+    [
+     "Verisium",
+     425
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Pillar of the Caged God",
+   "from": "Runeforged Long Quarterstaff",
+   "to": "Runemastered Long Quarterstaff",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     10
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Plaguefinger",
+   "from": "Gauze Wraps",
+   "to": "Runemastered Gauze Wraps",
+   "ingredients": [
+    [
+     "Verisium",
+     230
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Pledge of Absolution",
+   "from": "Burnished Gauntlets",
+   "to": "Runemastered Burnished Gauntlets",
+   "ingredients": [
+    [
+     "Verisium",
+     230
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Powertread",
+   "from": "Hunting Shoes",
+   "to": "Runemastered Hunting Shoes",
+   "ingredients": [
+    [
+     "Verisium",
+     220
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Pragmatism",
+   "from": "Maji Platemail",
+   "to": "Runemastered Maji Platemail",
+   "ingredients": [
+    [
+     "Verisium",
+     2500
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Prayers for Rain",
+   "from": "Keth Raiment",
+   "to": "Runemastered Keth Raiment",
+   "ingredients": [
+    [
+     "Verisium",
+     250
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Prism Guardian",
+   "from": "Intricate Crest Shield",
+   "to": "Runemastered Intricate Crest Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     3500
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Quatl's Molt",
+   "from": "Serpentscale Coat",
+   "to": "Runemastered Serpentscale Coat",
+   "ingredients": [
+    [
+     "Verisium",
+     3730
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Quecholli",
+   "from": "Crumbling Maul",
+   "to": "Runeforged Crumbling Maul",
+   "ingredients": [
+    [
+     "Verisium",
+     435
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Queen of the Forest",
+   "from": "Smuggler Coat",
+   "to": "Runemastered Smuggler Coat",
+   "ingredients": [
+    [
+     "Verisium",
+     5000
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Radiant Grief",
+   "from": "Lace Hood",
+   "to": "Runemastered Lace Hood",
+   "ingredients": [
+    [
+     "Verisium",
+     590
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Rampart Raptor",
+   "from": "Tense Crossbow",
+   "to": "Runeforged Tense Crossbow",
+   "ingredients": [
+    [
+     "Verisium",
+     285
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Rampart Raptor",
+   "from": "Runeforged Tense Crossbow",
+   "to": "Runemastered Tense Crossbow",
+   "ingredients": [
+    [
+     "Verisium",
+     1845
+    ],
+    [
+     "Exceptional Verisium",
+     5
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Rathpith Globe",
+   "from": "Plumed Focus",
+   "to": "Runemastered Plumed Focus",
+   "ingredients": [
+    [
+     "Verisium",
+     2500
+    ],
+    [
+     "Exceptional Verisium",
+     10
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Redbeak",
+   "from": "Shortsword",
+   "to": "Runeforged Shortsword",
+   "ingredients": [
+    [
+     "Verisium",
+     340
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Redblade Banner",
+   "from": "Heraldric Tower Shield",
+   "to": "Runemastered Heraldric Tower Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     2400
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Redflare Conduit",
+   "from": "Anchorite Garb",
+   "to": "Runemastered Anchorite Garb",
+   "ingredients": [
+    [
+     "Verisium",
+     460
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Reverie",
+   "from": "Shaman Mantle",
+   "to": "Runemastered Shaman Mantle",
+   "ingredients": [
+    [
+     "Verisium",
+     440
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Rise of the Phoenix",
+   "from": "Omen Crest Shield",
+   "to": "Runemastered Omen Crest Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     220
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Rondel de Ezo",
+   "from": "Plated Buckler",
+   "to": "Runemastered Plated Buckler",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Runeseeker's Call",
+   "from": "Runic Fork",
+   "to": "Runemastered Runic Fork",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     50
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sacrosanctum",
+   "from": "Corvus Mantle",
+   "to": "Runemastered Corvus Mantle",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     24
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Saffell's Frame",
+   "from": "Emblem Crest Shield",
+   "to": "Runemastered Emblem Crest Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     420
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Saitha's Spear",
+   "from": "Barbed Spear",
+   "to": "Runeforged Barbed Spear",
+   "ingredients": [
+    [
+     "Verisium",
+     1600
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sands of Silk",
+   "from": "Shrouded Vest",
+   "to": "Runemastered Shrouded Vest",
+   "ingredients": [
+    [
+     "Verisium",
+     450
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sandstorm Visage",
+   "from": "Chain Tiara",
+   "to": "Runemastered Chain Tiara",
+   "ingredients": [
+    [
+     "Verisium",
+     1450
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Scold's Bridle",
+   "from": "Jade Tiara",
+   "to": "Runemastered Jade Tiara",
+   "ingredients": [
+    [
+     "Verisium",
+     620
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sculpted Suffering",
+   "from": "Warpick",
+   "to": "Runeforged Warpick",
+   "ingredients": [
+    [
+     "Verisium",
+     250
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Seeing Stars",
+   "from": "Marching Mace",
+   "to": "Runeforged Marching Mace",
+   "ingredients": [
+    [
+     "Verisium",
+     1140
+    ],
+    [
+     "Exceptional Verisium",
+     5
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Serle's Grit",
+   "from": "Kalguuran Forgehammer",
+   "to": "Runeforged Kalguuran Forgehammer",
+   "ingredients": [
+    [
+     "Verisium",
+     1500
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Serpent's Lesson",
+   "from": "Tonal Focus",
+   "to": "Runemastered Tonal Focus",
+   "ingredients": [
+    [
+     "Verisium",
+     250
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Seske's Spoon",
+   "from": "Crone Knife",
+   "to": "Runeforged Crone Knife",
+   "ingredients": [
+    [
+     "Verisium",
+     450
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Seven-League Step",
+   "from": "Featherweight Boots",
+   "to": "Runemastered Featherweight Boots",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     40
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Shackles of the Wretched",
+   "from": "Aged Cuffs",
+   "to": "Runemastered Aged Cuffs",
+   "ingredients": [
+    [
+     "Verisium",
+     150
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Shankgonne",
+   "from": "Covered Sabatons",
+   "to": "Runemastered Covered Sabatons",
+   "ingredients": [
+    [
+     "Verisium",
+     700
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Shiversting",
+   "from": "Bastard Sword",
+   "to": "Runeforged Bastard Sword",
+   "ingredients": [
+    [
+     "Verisium",
+     330
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Shyaba",
+   "from": "Temple Maul",
+   "to": "Runeforged Temple Maul",
+   "ingredients": [
+    [
+     "Verisium",
+     1600
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sierran Inheritance",
+   "from": "Marabout Garb",
+   "to": "Runemastered Marabout Garb",
+   "ingredients": [
+    [
+     "Verisium",
+     450
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Silks of Veneration",
+   "from": "Arcane Raiment",
+   "to": "Runemastered Arcane Raiment",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     55
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Silverthorne",
+   "from": "Spiked Buckler",
+   "to": "Runemastered Spiked Buckler",
+   "ingredients": [
+    [
+     "Verisium",
+     430
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sine Aequo",
+   "from": "Grand Manchettes",
+   "to": "Runemastered Grand Manchettes",
+   "ingredients": [
+    [
+     "Verisium",
+     4420
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Skin of the Loyal",
+   "from": "Garment",
+   "to": "Runeforged Garment",
+   "ingredients": [
+    [
+     "Verisium",
+     25000
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Skysliver",
+   "from": "Winged Spear",
+   "to": "Runeforged Winged Spear",
+   "ingredients": [
+    [
+     "Verisium",
+     395
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Slivertongue",
+   "from": "Zealot Bow",
+   "to": "Runeforged Zealot Bow",
+   "ingredients": [
+    [
+     "Verisium",
+     775
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Snakebite",
+   "from": "Spined Bracers",
+   "to": "Runemastered Spined Bracers",
+   "ingredients": [
+    [
+     "Verisium",
+     490
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Solus Ipse",
+   "from": "Grand Visage",
+   "to": "Runemastered Grand Visage",
+   "ingredients": [
+    [
+     "Verisium",
+     4840
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sorrowshroud",
+   "from": "Ascetic Garb",
+   "to": "Runemastered Ascetic Garb",
+   "ingredients": [
+    [
+     "Verisium",
+     1500
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Soul Mantle",
+   "from": "Sacrificial Mantle",
+   "to": "Runemastered Sacrificial Mantle",
+   "ingredients": [
+    [
+     "Verisium",
+     460
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Spiteful Floret",
+   "from": "Nettle Talisman",
+   "to": "Runeforged Nettle Talisman",
+   "ingredients": [
+    [
+     "Verisium",
+     210
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Spiteful Floret",
+   "from": "Runeforged Nettle Talisman",
+   "to": "Runemastered Nettle Talisman",
+   "ingredients": [
+    [
+     "Verisium",
+     1960
+    ],
+    [
+     "Exceptional Verisium",
+     9
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Splinter of Lorrata",
+   "from": "Hardwood Spear",
+   "to": "Runeforged Hardwood Spear",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     35
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Splinterheart",
+   "from": "Recurve Bow",
+   "to": "Runeforged Recurve Bow",
+   "ingredients": [
+    [
+     "Verisium",
+     205
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Stalwart Ode",
+   "from": "Laminate Buckler",
+   "to": "Runemastered Laminate Buckler",
+   "ingredients": [
+    [
+     "Verisium",
+     870
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Starkonja's Head",
+   "from": "Leatherbound Hood",
+   "to": "Runemastered Leatherbound Hood",
+   "ingredients": [
+    [
+     "Verisium",
+     2760
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Sunsplinter",
+   "from": "Array Buckler",
+   "to": "Runemastered Array Buckler",
+   "ingredients": [
+    [
+     "Verisium",
+     1500
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Svalinn",
+   "from": "Crucible Tower Shield",
+   "to": "Runemastered Crucible Tower Shield",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     25
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Tabula Rasa",
+   "from": "Garment",
+   "to": "Runeforged Garment",
+   "ingredients": [
+    [
+     "Verisium",
+     50000
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Tangletongue",
+   "from": "Forked Spear",
+   "to": "Runeforged Forked Spear",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     30
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Temporalis",
+   "from": "Silk Robe",
+   "to": "Runemastered Silk Robe",
+   "ingredients": [
+    [
+     "Verisium",
+     2500
+    ],
+    [
+     "Exceptional Verisium",
+     1
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Tetzlapokal's Desire",
+   "from": "Votive Raiment",
+   "to": "Runemastered Votive Raiment",
+   "ingredients": [
+    [
+     "Verisium",
+     460
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Auspex",
+   "from": "Exquisite Vest",
+   "to": "Runemastered Exquisite Vest",
+   "ingredients": [
+    [
+     "Verisium",
+     1300
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Barrow Dweller",
+   "from": "Rogue Armour",
+   "to": "Runemastered Rogue Armour",
+   "ingredients": [
+    [
+     "Verisium",
+     250
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Biting Gale",
+   "from": "Full Plate",
+   "to": "Runemastered Full Plate",
+   "ingredients": [
+    [
+     "Verisium",
+     320
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Black Doubt",
+   "from": "Hexer's Robe",
+   "to": "Runemastered Hexer's Robe",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Black Insignia",
+   "from": "Corsair Cap",
+   "to": "Runemastered Corsair Cap",
+   "ingredients": [
+    [
+     "Verisium",
+     3760
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Blood Thorn",
+   "from": "Wrapped Quarterstaff",
+   "to": "Runeforged Wrapped Quarterstaff",
+   "ingredients": [
+    [
+     "Verisium",
+     225
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Brass Dome",
+   "from": "Champion Cuirass",
+   "to": "Runeforged Champion Cuirass",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     39
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Bringer of Rain",
+   "from": "Decorated Helm",
+   "to": "Runemastered Decorated Helm",
+   "ingredients": [
+    [
+     "Verisium",
+     4890
+    ],
+    [
+     "Exceptional Verisium",
+     10
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Celestial Brace",
+   "from": "Destroyer Mitts",
+   "to": "Runemastered Destroyer Mitts",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     20
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Coming Calamity",
+   "from": "Heroic Armour",
+   "to": "Runemastered Heroic Armour",
+   "ingredients": [
+    [
+     "Verisium",
+     4920
+    ],
+    [
+     "Exceptional Verisium",
+     1
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Covenant",
+   "from": "Altar Robe",
+   "to": "Runemastered Altar Robe",
+   "ingredients": [
+    [
+     "Verisium",
+     3830
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Devouring Diadem",
+   "from": "Wicker Tiara",
+   "to": "Runemastered Wicker Tiara",
+   "ingredients": [
+    [
+     "Verisium",
+     180
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Empty Roar",
+   "from": "Cultist Greathammer",
+   "to": "Runeforged Cultist Greathammer",
+   "ingredients": [
+    [
+     "Verisium",
+     295
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Eternal Spark",
+   "from": "Crystal Focus",
+   "to": "Runemastered Crystal Focus",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Fallen Formation",
+   "from": "Lamellar Mail",
+   "to": "Runemastered Lamellar Mail",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     40
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Flesh Poppet",
+   "from": "Vicious Talisman",
+   "to": "Runeforged Vicious Talisman",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     25
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Hallowed Monarch",
+   "from": "Lavish Crown",
+   "to": "Runemastered Lavish Crown",
+   "ingredients": [
+    [
+     "Verisium",
+     1000
+    ],
+    [
+     "Exceptional Verisium",
+     10
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Hollow Mask",
+   "from": "Hewn Mask",
+   "to": "Runemastered Hewn Mask",
+   "ingredients": [
+    [
+     "Verisium",
+     330
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Honoured Dead",
+   "from": "Closed Helm",
+   "to": "Runemastered Closed Helm",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     30
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Infinite Pursuit",
+   "from": "Bronze Greaves",
+   "to": "Runemastered Bronze Greaves",
+   "ingredients": [
+    [
+     "Verisium",
+     2000
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Knight-errant",
+   "from": "Mail Sabatons",
+   "to": "Runemastered Mail Sabatons",
+   "ingredients": [
+    [
+     "Verisium",
+     200
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Leviathan",
+   "from": "Chieftain Cuirass",
+   "to": "Runemastered Chieftain Cuirass",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     20
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Mutable Star",
+   "from": "Cleric Vestments",
+   "to": "Runemastered Cleric Vestments",
+   "ingredients": [
+    [
+     "Verisium",
+     470
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Prisoner's Manacles",
+   "from": "Verisium Cuffs",
+   "to": "Runemastered Verisium Cuffs",
+   "ingredients": [
+    [
+     "Verisium",
+     260
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Rat Cage",
+   "from": "Scout's Vest",
+   "to": "Runemastered Scout's Vest",
+   "ingredients": [
+    [
+     "Verisium",
+     460
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Sentry",
+   "from": "Gothic Quarterstaff",
+   "to": "Runeforged Gothic Quarterstaff",
+   "ingredients": [
+    [
+     "Verisium",
+     200
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Sentry",
+   "from": "Runeforged Gothic Quarterstaff",
+   "to": "Runemastered Gothic Quarterstaff",
+   "ingredients": [
+    [
+     "Verisium",
+     3500
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Smiling Knight",
+   "from": "Cowled Helm",
+   "to": "Runemastered Cowled Helm",
+   "ingredients": [
+    [
+     "Verisium",
+     530
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Sunken Vessel",
+   "from": "Knight Armour",
+   "to": "Runemastered Knight Armour",
+   "ingredients": [
+    [
+     "Verisium",
+     600
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Surrender",
+   "from": "Vaal Tower Shield",
+   "to": "Runemastered Vaal Tower Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     6500
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Three Dragons",
+   "from": "Solid Mask",
+   "to": "Runemastered Solid Mask",
+   "ingredients": [
+    [
+     "Verisium",
+     590
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Unleashed",
+   "from": "Revered Vestments",
+   "to": "Runemastered Revered Vestments",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     30
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Vertex",
+   "from": "Tribal Mask",
+   "to": "Runemastered Tribal Mask",
+   "ingredients": [
+    [
+     "Verisium",
+     590
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Vile Knight",
+   "from": "Shielded Helm",
+   "to": "Runemastered Shielded Helm",
+   "ingredients": [
+    [
+     "Verisium",
+     450
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "The Wanderer",
+   "from": "Leather Vest",
+   "to": "Runemastered Leather Vest",
+   "ingredients": [
+    [
+     "Verisium",
+     3000
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Threaded Light",
+   "from": "Woven Focus",
+   "to": "Runemastered Woven Focus",
+   "ingredients": [
+    [
+     "Verisium",
+     400
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Thrillsteel",
+   "from": "Spired Greathelm",
+   "to": "Runemastered Spired Greathelm",
+   "ingredients": [
+    [
+     "Verisium",
+     1110
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Thunderfist",
+   "from": "Utility Wraps",
+   "to": "Runemastered Utility Wraps",
+   "ingredients": [
+    [
+     "Verisium",
+     2750
+    ],
+    [
+     "Exceptional Verisium",
+     1
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Thunderstep",
+   "from": "Studded Boots",
+   "to": "Runemastered Studded Boots",
+   "ingredients": [
+    [
+     "Verisium",
+     700
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Tidebreaker",
+   "from": "Pointed Maul",
+   "to": "Runeforged Pointed Maul",
+   "ingredients": [
+    [
+     "Verisium",
+     5000
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Titanrot Cataphract",
+   "from": "Maraketh Cuirass",
+   "to": "Runemastered Maraketh Cuirass",
+   "ingredients": [
+    [
+     "Verisium",
+     250
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Torchoak Step",
+   "from": "Reefsteel Greaves",
+   "to": "Runemastered Reefsteel Greaves",
+   "ingredients": [
+    [
+     "Verisium",
+     850
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Trampletoe",
+   "from": "Trimmed Greaves",
+   "to": "Runemastered Trimmed Greaves",
+   "ingredients": [
+    [
+     "Verisium",
+     5600
+    ],
+    [
+     "Exceptional Verisium",
+     20
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Treefingers",
+   "from": "Riveted Mitts",
+   "to": "Runemastered Riveted Mitts",
+   "ingredients": [
+    [
+     "Verisium",
+     250
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Trenchtimbre",
+   "from": "Spiked Club",
+   "to": "Runeforged Spiked Club",
+   "ingredients": [
+    [
+     "Verisium",
+     550
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Trephina",
+   "from": "Forge Maul",
+   "to": "Runeforged Forge Maul",
+   "ingredients": [
+    [
+     "Verisium",
+     475
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Twisted Empyrean",
+   "from": "Aberrant Sledge",
+   "to": "Runemastered Aberrant Sledge",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     40
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Tyranny's Grip",
+   "from": "Ironhead Spear",
+   "to": "Runeforged Ironhead Spear",
+   "ingredients": [
+    [
+     "Verisium",
+     225
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Tyranny's Grip",
+   "from": "Runeforged Ironhead Spear",
+   "to": "Runemastered Ironhead Spear",
+   "ingredients": [
+    [
+     "Verisium",
+     860
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Valako's Vice",
+   "from": "Plate Gauntlets",
+   "to": "Runemastered Plate Gauntlets",
+   "ingredients": [
+    [
+     "Verisium",
+     260
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Veil of the Night",
+   "from": "Martyr Crown",
+   "to": "Runemastered Martyr Crown",
+   "ingredients": [
+    [
+     "Verisium",
+     830
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Vestige of Darkness",
+   "from": "Tenebrous Crown",
+   "to": "Runemastered Tenebrous Crown",
+   "ingredients": [
+    [
+     "Verisium",
+     300
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Viper's Pledge",
+   "from": "Bloodletting Dagger",
+   "to": "Runeforged Bloodletting Dagger",
+   "ingredients": [
+    [
+     "Verisium",
+     820
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Vis Mortis",
+   "from": "Scholar's Raiment",
+   "to": "Runemastered Scholar's Raiment",
+   "ingredients": [
+    [
+     "Verisium",
+     1150
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Visage of Ayah",
+   "from": "Beaded Circlet",
+   "to": "Runemastered Beaded Circlet",
+   "ingredients": [
+    [
+     "Verisium",
+     180
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Voll's Protector",
+   "from": "Ironclad Vestments",
+   "to": "Runemastered Ironclad Vestments",
+   "ingredients": [
+    [
+     "Verisium",
+     820
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Vow of Naoma",
+   "from": "Wayfarer Jacket",
+   "to": "Runemastered Wayfarer Jacket",
+   "ingredients": [
+    [
+     "Verisium",
+     260
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Waistgate",
+   "from": "Heavy Belt",
+   "to": "Runemastered Heavy Belt",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     25
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Wake of Destruction",
+   "from": "Secured Leggings",
+   "to": "Runemastered Secured Leggings",
+   "ingredients": [
+    [
+     "Verisium",
+     1680
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Wandering Reliquary",
+   "from": "Steel Plate",
+   "to": "Runemastered Steel Plate",
+   "ingredients": [
+    [
+     "Verisium",
+     260
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Wanderlust",
+   "from": "Wrapped Sandals",
+   "to": "Runemastered Wrapped Sandals",
+   "ingredients": [
+    [
+     "Verisium",
+     370
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Waveshaper",
+   "from": "Tideseer Mantle",
+   "to": "Runemastered Tideseer Mantle",
+   "ingredients": [
+    [
+     "Verisium",
+     1160
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Widow's Reign",
+   "from": "Knight Armour",
+   "to": "Runemastered Knight Armour",
+   "ingredients": [
+    [
+     "Verisium",
+     830
+    ],
+    [
+     "Vorana's Crest of the Scythe",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Widowhail",
+   "from": "Crude Bow",
+   "to": "Runeforged Crude Bow",
+   "ingredients": [
+    [
+     "Exceptional Verisium",
+     15
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Window to Paradise",
+   "from": "Barricade Tower Shield",
+   "to": "Runemastered Barricade Tower Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     240
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Windscream",
+   "from": "Feathered Sandals",
+   "to": "Runemastered Feathered Sandals",
+   "ingredients": [
+    [
+     "Verisium",
+     220
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Wings of Caelyn",
+   "from": "Rusted Greathelm",
+   "to": "Runemastered Rusted Greathelm",
+   "ingredients": [
+    [
+     "Verisium",
+     170
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Winter's Bite",
+   "from": "Glass Shank",
+   "to": "Runeforged Glass Shank",
+   "ingredients": [
+    [
+     "Verisium",
+     3000
+    ],
+    [
+     "Olroth's Crest of the Sun",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Wondertrap",
+   "from": "Silk Slippers",
+   "to": "Runemastered Silk Slippers",
+   "ingredients": [
+    [
+     "Verisium",
+     220
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Wulfsbane",
+   "from": "Painted Tower Shield",
+   "to": "Runemastered Painted Tower Shield",
+   "ingredients": [
+    [
+     "Verisium",
+     230
+    ],
+    [
+     "Medved's Crest of the Circle",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Yriel's Fostering",
+   "from": "Strider Vest",
+   "to": "Runemastered Strider Vest",
+   "ingredients": [
+    [
+     "Verisium",
+     9200
+    ],
+    [
+     "Exceptional Verisium",
+     12
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Zerphi's Serape",
+   "from": "Reckoner Jacket",
+   "to": "Runemastered Reckoner Jacket",
+   "ingredients": [
+    [
+     "Verisium",
+     3770
+    ],
+    [
+     "Uhtred's Crest of the Chalice",
+     1
+    ]
+   ]
+  }
+ ],
+ "notes": {
+  "Berek's Grip": "Recette : The Taming | 1x Berek's Grip 1x Berek's Pass 1x Berek's Respite | Azmerian Ranges |",
+  "Berek's Pass": "Recette : The Taming | 1x Berek's Grip 1x Berek's Pass 1x Berek's Respite | Azmerian Ranges |",
+  "Berek's Respite": "Recette : The Taming | 1x Berek's Grip 1x Berek's Pass 1x Berek's Respite | Azmerian Ranges |",
+  "From Nothing": "Drops from The King in the Mists at the Crux of Nothingness at Difficulty 4.",
+  "Grip of Kulemak": "Drops from Vessel of Kulemak.",
+  "Heart of the Well": "Drops from Lichborn exiles in Abyss encounters.",
+  "Hinekora's Will": "Carry Hinekora's Sight to Sinkhole. Find Navali at end of map, exchange Hinekora's Sight to Hinekora's Will.",
+  "Loreweave": "Obtain Journey to the East from Expedition and complete the quest in Act4. Put 60x Unique rings and reward a Loreweave.",
+  "Makoto": "Carry Hiltless to Hushed Sanctuary. Use Hiltless to attack the statue. Get to shove it in and there you have Makoto.",
+  "Megalomaniac": "Megalomaniac has restrictions on where or how it can drop. It cannot be chanced. Drops in the Simulacrum.",
+  "Pale Sovereign's Demand": "Drops from Sevira, Sovereign of Silas.",
+  "Palm of the Dreamer": "Use Vaal Orb on Guiding Palm variants.",
+  "Runeseeker's Call": "In Secluded Temple Defeat Uhtred, the Stardrinker get Depleted Mana Rune Undying Hate+Kurgal = Sacrifice of Mind+6667 Mana = 10000 Mana",
+  "Split Personality": "Drop by The Raven Trickster",
+  "The Taming": "Recette : The Taming | 1x Berek's Grip 1x Berek's Pass 1x Berek's Respite | Azmerian Ranges | Go to the Azmerian Ranges map, find the passage to the secret altar and put Berek's Grip, Berek's Pass, Berek's Respite in it.",
+  "The Unborn Lich": "Drops from Vessel of Kulemak.",
+  "The Vertex": "This item has 2 variants which are determined when it drops: Equipment has no Attribute Requirements or Skill Gems have no Attribute Requirements. It is not possible to reroll the variant. These apply globally to all equipment and all skill gems respectively.",
+  "Voices": "Drops in the Simulacrum."
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "evolutions": [
+  {
+   "inputs": [
+    {
+     "name": "Hiltless",
+     "qty": 1
+    }
+   ],
+   "output": "Makoto",
+   "place": "Hushed Sanctuary",
+   "condition": "Carte unique de l’Atlas. Équiper Hiltless dans le 1er set d’armes, frapper la statue avec, puis y déposer l’épée et choisir « Exchange »."
+  },
+  {
+   "inputs": [
+    {
+     "name": "Berek's Grip",
+     "qty": 1
+    },
+    {
+     "name": "Berek's Pass",
+     "qty": 1
+    },
+    {
+     "name": "Berek's Respite",
+     "qty": 1
+    }
+   ],
+   "output": "The Taming",
+   "place": "Azmerian Ranges",
+   "condition": "Trouver le passage caché vers l’autel secret et y déposer les trois anneaux."
+  },
+  {
+   "inputs": [
+    {
+     "name": "Hinekora's Sight",
+     "qty": 1
+    }
+   ],
+   "output": "Hinekora's Will",
+   "place": "Sinkhole",
+   "condition": "Battre Yama The White, prendre le portail derrière son arène, puis échanger l’amulette auprès de Navali."
+  },
+  {
+   "inputs": [
+    {
+     "name": "Anneau unique",
+     "qty": 60,
+     "anyCategory": "Ring"
+    }
+   ],
+   "output": "Loreweave",
+   "condition": "Recette à débloquer : objet de quête Journey to the East (Expedition), à remettre à Dannig. Doublons acceptés. Trois mods tirés au hasard : le prix obtenu varie beaucoup."
+  },
+  {
+   "inputs": [
+    {
+     "name": "Guiding Palm (Eye, Heart ou Mind)",
+     "qty": 1
+    }
+   ],
+   "output": "Palm of the Dreamer",
+   "condition": "Vaal Orb sur une Guiding Palm. Résultat de corruption, donc non garanti : aucun taux publié."
+  },
+  {
+   "inputs": [
+    {
+     "name": "Depleted Mana Rune (non échangeable)",
+     "qty": 1
+    }
+   ],
+   "output": "Runeseeker's Call",
+   "place": "Secluded Temple",
+   "condition": "Zone d’Expedition. Battre Uhtred, the Stardrinker (drop rare, une fois par personnage). Utiliser la rune avec 10 000 de mana actuel, puis la donner à Farrow."
+  }
+ ],
+ "lootNotes": {
+  "From Nothing": "Difficulté 4",
+  "Voices": "Simulacrum",
+  "Megalomaniac": "Simulacrum",
+  "Heart of the Well": "Exilés liés aux Liches, dans les abysses",
+  "Grip of Kulemak": "Jusqu’à 4 mods selon les Liches activées",
+  "The Master's Reach": "Boss renforcé par toutes les Liches",
+  "Temporalis": "Relique The Last Flame",
+  "Sandstorm Visage": "Relique The Changing Seasons",
+  "Against the Darkness": "Relique The Desperate Alliance"
+ },
+ "reviewed": {
+  "Berek's Grip": "Recette : The Taming | 1x Berek's Grip 1x Berek's Pass 1x Berek's Respite | Azmerian Ranges |",
+  "Berek's Pass": "Recette : The Taming | 1x Berek's Grip 1x Berek's Pass 1x Berek's Respite | Azmerian Ranges |",
+  "Berek's Respite": "Recette : The Taming | 1x Berek's Grip 1x Berek's Pass 1x Berek's Respite | Azmerian Ranges |",
+  "From Nothing": "Drops from The King in the Mists at the Crux of Nothingness at Difficulty 4.",
+  "Grip of Kulemak": "Drops from Vessel of Kulemak.",
+  "Heart of the Well": "Drops from Lichborn exiles in Abyss encounters.",
+  "Hinekora's Will": "Carry Hinekora's Sight to Sinkhole. Find Navali at end of map, exchange Hinekora's Sight to Hinekora's Will.",
+  "Loreweave": "Obtain Journey to the East from Expedition and complete the quest in Act4. Put 60x Unique rings and reward a Loreweave.",
+  "Makoto": "Carry Hiltless to Hushed Sanctuary. Use Hiltless to attack the statue. Get to shove it in and there you have Makoto.",
+  "Megalomaniac": "Megalomaniac has restrictions on where or how it can drop. It cannot be chanced. Drops in the Simulacrum.",
+  "Pale Sovereign's Demand": "Drops from Sevira, Sovereign of Silas.",
+  "Palm of the Dreamer": "Use Vaal Orb on Guiding Palm variants.",
+  "Runeseeker's Call": "In Secluded Temple Defeat Uhtred, the Stardrinker get Depleted Mana Rune Undying Hate+Kurgal = Sacrifice of Mind+6667 Mana = 10000 Mana",
+  "Split Personality": "Drop by The Raven Trickster",
+  "The Taming": "Recette : The Taming | 1x Berek's Grip 1x Berek's Pass 1x Berek's Respite | Azmerian Ranges | Go to the Azmerian Ranges map, find the passage to the secret altar and put Berek's Grip, Berek's Pass, Berek's Respite in it.",
+  "The Unborn Lich": "Drops from Vessel of Kulemak.",
+  "The Vertex": "This item has 2 variants which are determined when it drops: Equipment has no Attribute Requirements or Skill Gems have no Attribute Requirements. It is not possible to reroll the variant. These apply globally to all equipment and all skill gems respectively.",
+  "Voices": "Drops in the Simulacrum."
+ }
+}

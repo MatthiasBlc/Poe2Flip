@@ -1,0 +1,82 @@
+import { useState } from 'react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
+import type { Values } from '@/api/client'
+import { formatPct, formatQty, shortHub } from '@/lib/format'
+import { Price } from './Price'
+
+// Monnaies courantes ; l'ordre affiché vient des échanges, jamais de cette liste.
+const COMMON = new Set([
+  'Mirror of Kalandra', 'Hinekora\'s Lock', 'Fracturing Orb', 'Divine Orb', 'Orb of Annulment', 'Chaos Orb',
+  'Orb of Chance', 'Vaal Orb', 'Orb of Alchemy', 'Exalted Orb', 'Regal Orb', 'Orb of Transmutation',
+  'Orb of Augmentation', 'Scroll of Wisdom',
+])
+const KEY = 'poeflip.echelle'
+
+const short = (name: string) => shortHub(name).replace('Orb of ', '').replace('Scroll of ', '').replace(' of Kalandra', '')
+
+/** Échelle des monnaies, toujours visible dans le coin de l'écran. */
+export function Ladder({ values }: { values: Values }) {
+  const [open, setOpen] = useState(() => {
+    const saved = localStorage.getItem(KEY)
+    // Sans choix enregistré : ouverte seulement s'il y a la place à côté du tableau.
+    return saved ? saved === 'ouverte' : window.innerWidth >= 1800
+  })
+  const rows = values.items.filter((i) => COMMON.has(i.name)).sort((a, b) => b.div - a.div)
+  // Taux de troc direct quand il existe, sinon rapport des valeurs.
+  const ratio = (from: { name: string; div: number }, to: { name: string; div: number }) =>
+    values.direct.find((d) => d.from === from.name && d.to === to.name)?.rate ?? from.div / to.div
+  const hubs = rows.filter((r) => ['Divine Orb', 'Chaos Orb', 'Exalted Orb'].includes(r.name))
+
+  // Du haut au bas de l'échelle : troc direct, et détour par la devise du milieu.
+  const [top, mid, low] = hubs
+  const chain = low && ratio(top, mid) * ratio(mid, low)
+  const direct = low && values.direct.find((d) => d.from === top.name && d.to === low.name)?.rate
+
+  return (
+    <aside aria-label="Échelle des monnaies" className="fixed bottom-4 right-4 z-10 w-60 rounded-lg border border-border bg-card text-sm shadow-lg">
+      <button
+        type="button" aria-expanded={open} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left"
+        onClick={() => { localStorage.setItem(KEY, open ? 'fermee' : 'ouverte'); setOpen(!open) }}
+      >
+        <span>
+          {hubs.slice(1).map((h, i) => (
+            <span key={h.name} className="block tabular-nums">
+              1 {short(hubs[i].name)} = {formatQty(ratio(hubs[i], h))} {short(h.name)}
+            </span>
+          ))}
+          {low && (
+            <span className="mt-1 block border-t border-border pt-1 tabular-nums">
+              1 {short(top.name)} = {formatQty(direct ?? chain)} {short(low.name)}
+              <span className="block text-xs text-muted-foreground">
+                {direct ? `en direct ; ${formatQty(chain)} via ${short(mid.name)} (${formatPct(chain / direct - 1)})` : `via ${short(mid.name)}, pas de troc direct`}
+              </span>
+            </span>
+          )}
+          {hubs.length < 2 && 'Échelle des monnaies'}
+        </span>
+        {open ? <ChevronDown className="h-4 w-4 shrink-0" /> : <ChevronUp className="h-4 w-4 shrink-0" />}
+      </button>
+      {open && (
+        <div className="max-h-[70vh] overflow-y-auto border-t border-border px-3 py-2">
+          <p className="mb-2 text-xs text-muted-foreground">
+            Divine, chaos et exalted entre elles : taux de troc direct. Le reste est converti via la divine, d’où de
+            petits écarts.
+          </p>
+          <ol>
+            {rows.map((r, i) => (
+              <li key={r.name} className="flex items-start justify-between gap-2 py-1">
+                <span className="font-medium">
+                  {short(r.name)}
+                  {rows[i + 1] && (
+                    <span className="block text-xs font-normal tabular-nums text-amber-400">↓ × {formatQty(ratio(r, rows[i + 1]))}</span>
+                  )}
+                </span>
+                <span className="text-right tabular-nums"><Price div={r.div} /></span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </aside>
+  )
+}
