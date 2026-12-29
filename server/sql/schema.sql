@@ -74,3 +74,23 @@ CREATE TABLE IF NOT EXISTS orders (
   gold       int CHECK (gold >= 0),        -- taxe payée, jamais convertie en prix
   ref_rate   float8                        -- devise par objet, moyenne exécutée à la saisie
 );
+
+-- Sessions de farm saisies à la main : seule mesure du gain par heure, faute de taux de drop publiés.
+CREATE TABLE IF NOT EXISTS farm_sessions (
+  id         int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  league_id  int NOT NULL REFERENCES leagues,
+  content    text NOT NULL,
+  minutes    int NOT NULL CHECK (minutes > 0),
+  extra_div  float8 NOT NULL DEFAULT 0 CHECK (extra_div >= 0)   -- ventes hors Currency Exchange (uniques)
+);
+
+-- qty > 0 : butin ; qty < 0 : consommé (entrées, tablettes…).
+-- unit_div est figé à la saisie : un prix qui bouge plus tard ne réécrit pas le gain passé.
+CREATE TABLE IF NOT EXISTS farm_session_items (
+  session_id int NOT NULL REFERENCES farm_sessions ON DELETE CASCADE,
+  item_id    int NOT NULL REFERENCES items,
+  qty        int NOT NULL CHECK (qty <> 0),
+  unit_div   float8 NOT NULL
+);
+CREATE INDEX IF NOT EXISTS farm_session_items_session ON farm_session_items (session_id);
