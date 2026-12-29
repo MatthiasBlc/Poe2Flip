@@ -4,10 +4,12 @@ import { parseArgs } from 'node:util'
 import { pool } from './db'
 import { queryMarket } from './market'
 import { nextTier } from '../src/lib/reforge'
+import { lootIndex, type LootDay } from '../src/lib/lootIndex'
+import catalog from './data/uniques-catalog.json'
 
 const { values } = parseArgs({
   options: {
-    only: { type: 'string' }, // venues | rank | spikes | recipes | loops : ne lance qu'un des calculs
+    only: { type: 'string' }, // venues | rank | spikes | recipes | loops | loot : ne lance qu'un des calculs
     league: { type: 'string', default: 'Conquerors of Wraeclast' },
     share: { type: 'string', default: '0.1' },
   },
@@ -28,13 +30,14 @@ const opts = { league: values.league, share, recipes }
 type Row = Record<string, unknown>
 const run = (name: string, files: string[]) =>
   values.only && values.only !== name ? null : queryMarket<Row>(files, opts)
-const [venues, rank, spikes, bands, detail, loops] = await Promise.all([
+const [venues, rank, spikes, bands, detail, loops, loot] = await Promise.all([
   run('venues', ['venues.sql', 'venues-backtest.sql']),
   run('rank', ['venues.sql', 'venues-rank-backtest.sql']),
   run('spikes', ['venues.sql', 'venues-spike-backtest.sql']),
   run('recipes', ['venues.sql', 'reforge.sql', 'reforge-bands.sql']),
   run('recipes', ['venues.sql', 'reforge.sql', 'reforge-detail.sql']),
   run('loops', ['loops.sql', 'backtest.sql']),
+  run('loot', ['loot.sql']) as Promise<unknown> as Promise<LootDay[] | null>,
 ])
 await pool.end()
 
@@ -69,4 +72,31 @@ if (bands && detail) {
 if (loops) {
   console.log("\n5. Boucles complètes (rendement en % ; gliss.N = N % du chemin entre prix moyen et pire prix)")
   show(loops)
+}
+if (loot) {
+  console.log('\n6. Butin des contenus : la valeur moyenne par objet sur 7 jours, contre le jour suivant')
+  const contents = catalog.mechanics.filter((m) => m.items.length > 0)
+  const last = Math.max(...loot.map((r) => r.day))
+  const out: Row[] = []
+  // Les jours comptent à rebours ; le plus ancien peut être incomplet.
+  for (let day = 0; day + 7 < last; day++) {
+    const pairs = contents.flatMap((m) => {
+      const before = lootIndex(m.items, loot.filter((r) => r.day > day && r.day <= day + 7))
+      const after = lootIndex(m.items, loot.filter((r) => r.day === day))
+      return before && after ? [{ name: m.name, before, after }] : []
+    })
+    const order = (key: 'before' | 'after') => [...pairs].sort((a, b) => b[key].value - a[key].value).map((p) => p.name)
+    const [then, next] = [order('before'), order('after')]
+    const n = pairs.length
+    const gaps = pairs.map((p) => Math.abs(p.after.value / p.before.value - 1)).sort((a, b) => a - b)
+    out.push({
+      'il y a (jours)': day, contenus: n,
+      // Corrélation de rang de Spearman : 1 = même ordre, 0 = aucun rapport.
+      'même ordre': 1 - (6 * then.reduce((s, name, i) => s + (i - next.indexOf(name)) ** 2, 0)) / (n * (n * n - 1)),
+      'écart médian %': 100 * gaps[Math.floor(n / 2)],
+      'dans la fourchette': `${pairs.filter((p) => p.after.value >= p.before.low && p.after.value <= p.before.high).length}/${n}`,
+      '1er': then[0], '1er le lendemain': next[0],
+    })
+  }
+  show(out)
 }

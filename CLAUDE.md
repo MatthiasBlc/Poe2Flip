@@ -25,7 +25,7 @@ npm run db:up       # Postgres 17 dans Docker, 127.0.0.1:5433
 npm run dev         # web sur 5173, API sur 8787, import horaire inclus
 npm run typecheck   # client et serveur
 npm run build
-npm run backtest -- --only venues   # ou rank | spikes | recipes | loops
+npm run backtest -- --only venues   # ou rank | spikes | recipes | loops | loot
 npm run maj         # données de jeu après un patch : suivre le skill maj-poe2
 ```
 
@@ -62,6 +62,8 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
   Elles ne restent que dans le backtest.
 - Le classement se fait en divines gagnées par heure (10 % du volume), et non en pourcentage.
 - La devise « habituelle » est celle où s'échangent le plus d'objets, pas la plus grande valeur.
+- Le classement Farm se fait par valeur moyenne d'un objet de butin (`src/lib/lootIndex.ts`) : la part de
+  chaque objet dans les quantités échangées remplace le taux de drop. Le volume total ne classe plus.
 - Limite connue : rien ne prouve encore que les ordres du joueur soient exécutés au prix prévu.
 
 ## Pièges

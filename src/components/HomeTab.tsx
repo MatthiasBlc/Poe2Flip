@@ -1,12 +1,12 @@
 import { useMemo, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowRight } from 'lucide-react'
-import { fetchUniques, type Values, type Venue } from '@/api/client'
+import { fetchLoot, fetchUniques, type Values, type Venue } from '@/api/client'
 import { TABS, type Tab } from '@/lib/tabs'
 import { computeContents } from '@/lib/contents'
 import { change, useDisplay } from '@/lib/display'
 import { MIN_LISTINGS, forgeEvolutions, specialEvolutions } from '@/lib/evolutions'
-import { formatBig, formatPct, formatQty, formatRate, shortHub } from '@/lib/format'
+import { formatPct, formatQty, formatRate, shortHub } from '@/lib/format'
 import { ItemIcon, ItemLink } from '@/lib/icons'
 import { computeRecipes } from '@/lib/recipes'
 import { advised, bestOf, shownGain, usualOf } from '@/lib/venues'
@@ -60,6 +60,7 @@ export function HomeTab({ venues, values, league, go }: {
   venues: Venue[]; values?: Values; league: string; go: (tab: Tab) => void
 }) {
   const uniques = useQuery({ queryKey: ['uniques', league], queryFn: () => fetchUniques(league) })
+  const loot = useQuery({ queryKey: ['loot', league], queryFn: () => fetchLoot(league) })
   const unit = useDisplay().shown[0]
   const sells = useMemo(() => advised(venues, 'sell').slice(0, TOP), [venues])
   const buys = useMemo(() => advised(venues, 'buy').slice(0, TOP), [venues])
@@ -67,8 +68,8 @@ export function HomeTab({ venues, values, league, go }: {
   const evolutions = useMemo(() => [...specialEvolutions(uniques.data ?? []), ...forgeEvolutions(uniques.data ?? [], venues)]
     .filter((e) => e.profit! > 0 && e.listings >= MIN_LISTINGS)
     .sort((a, b) => b.profit! - a.profit!).slice(0, TOP - bench.length), [uniques.data, venues, bench])
-  const contents = useMemo(() => (values ? computeContents(venues, uniques.data ?? [], values) : [])
-    .filter((c) => c.perDay > 0).slice(0, TOP), [venues, uniques.data, values])
+  const contents = useMemo(() => (values && loot.data ? computeContents(venues, uniques.data ?? [], values, loot.data.items) : [])
+    .filter((c) => c.index).slice(0, TOP), [venues, uniques.data, values, loot.data])
   const rising = useMemo(() => (values?.items ?? [])
     .map((i) => ({ ...i, up: change(i, unit, 'div1d') ?? 0 }))
     .filter((i) => i.up > 0.05 && i.div * i.unitsDay >= MIN_DIV_DAY)
@@ -90,11 +91,11 @@ export function HomeTab({ venues, values, league, go }: {
             value={<span className="font-semibold text-sky-400">{formatPct(-shownGain(v))}</span>} />
         ))}
       </Card>
-      <Card tab="loot" title="Où farmer" hint="Contenus dont le butin propre s’échange le plus" go={go} empty="Chargement des valeurs…">
+      <Card tab="loot" title="Où farmer" hint="Contenus dont chaque objet de butin vaut le plus, en moyenne" go={go} empty={loot.error ? 'Butin indisponible.' : 'Chargement des valeurs…'}>
         {contents.map((c) => (
-          <Line key={c.name} icon={c.emblem ?? ''} name={c.name} url={c.url} unit="de butin échangé / jour"
-            detail={<>Vise {c.top.slice(0, 2).map((t) => t.name).join(' et ')}</>}
-            value={<>{formatBig(c.perDay)} div</>} />
+          <Line key={c.name} icon={c.emblem ?? ''} name={c.name} url={c.url} unit="par objet, en moyenne"
+            detail={<>Confiance {c.index!.confidence} ; vise {c.index!.items.slice(0, 2).map((t) => t.name).join(' et ')}</>}
+            value={<>{formatQty(c.index!.value)} div</>} />
         ))}
       </Card>
       <Card tab="recipes" title="À fabriquer" hint="Banc de reforge, puis uniques (prix demandés, à vérifier)" go={go} empty="Aucune recette rentable en ce moment.">

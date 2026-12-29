@@ -7,6 +7,10 @@ export const formatBig = (n: number) =>
   n.toLocaleString('fr-FR', { notation: 'compact', maximumSignificantDigits: 2 })
 export const formatPct = (x: number) =>
   `${Math.round(x * 100) >= 0 ? '+' : '−'}${Math.abs(x * 100).toLocaleString('fr-FR', { maximumFractionDigits: 0 })} %`
+/** Part d'un tout, sans signe : « 27 % », « 0,4 % ». */
+export const formatShare = (x: number) => `${(x * 100).toLocaleString('fr-FR', { maximumSignificantDigits: 2 })} %`
+/** Fréquence lisible : « 1 sur 320 ». */
+export const oneIn = (share: number) => `1 sur ${(1 / share).toLocaleString('fr-FR', { maximumSignificantDigits: 2 })}`
 
 export const shortHub = (hub: string) => hub.replace(' Orb', '')
 
