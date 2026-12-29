@@ -1,0 +1,50 @@
+{
+ "source": "https://farmofexile.com/poe2/strategies",
+ "checkedAt": "2026-12-29",
+ "league": "Conquerors of Wraeclast",
+ "raw": ["Divine Orb", "Chaos Orb", "Exalted Orb", "Greater Chaos Orb", "Perfect Chaos Orb", "Greater Exalted Orb", "Perfect Exalted Orb", "Orb of Annulment", "Fracturing Orb", "Orb of Chance", "Greater Jeweller's Orb", "Perfect Jeweller's Orb", "Perfect Orb of Transmutation", "Perfect Orb of Augmentation"],
+ "sessions": [
+  {
+   "content": "Expedition", "title": "Juiced Grand Expedition", "author": "efrything",
+   "url": "https://farmofexile.com/poe2/article/juiced-grand-expedition-farm",
+   "runs": 67, "divPerHour": 53.7, "rawNoted": true,
+   "loot": { "Divine Orb": 162, "Chaos Orb": 485, "Greater Chaos Orb": 60, "Perfect Chaos Orb": 4, "Perfect Exalted Orb": 27, "Orb of Annulment": 29, "Fracturing Orb": 3, "Perfect Orb of Augmentation": 6, "Astrid's Creativity": 4, "Perfect Flux": 1 }
+  },
+  {
+   "content": "Ritual", "title": "Omens et Head of the King", "author": "Warlug",
+   "url": "https://farmofexile.com/poe2/article/ritual-omen-farming-with-head-of-the-king-chains",
+   "runs": 10, "divPerHour": 50.2, "rawNoted": false,
+   "loot": { "Omen of Whittling": 3, "Omen of Sinistral Annulment": 1, "Omen of Dextral Annulment": 1, "Omen of Sanctification": 2, "Omen of Dextral Crystallisation": 1, "Omen of Sinistral Crystallisation": 1, "Omen of the Blessed": 1, "Omen of Catalysing Exaltation": 5 }
+  },
+  {
+   "content": "Ritual", "title": "Rituels en ville", "author": "FGKorbyn21",
+   "url": "https://farmofexile.com/poe2/article/ritual-farming-in-cities",
+   "runs": 6, "divPerHour": 39.8, "rawNoted": true,
+   "loot": { "Omen of Whittling": 2, "Omen of Dextral Erasure": 1, "Omen of Dextral Crystallisation": 3, "Omen of Sinistral Crystallisation": 1, "Call of the Shadows": 6, "Perfect Jeweller's Orb": 1, "Greater Jeweller's Orb": 1, "Divine Orb": 3, "Cryptic Key": 2 }
+  },
+  {
+   "content": "Breach", "title": "Breach Hive", "author": "ImSidVicious",
+   "url": "https://farmofexile.com/poe2/article/breach-hive-farm",
+   "runs": 50, "divPerHour": 29.7, "rawNoted": true,
+   "loot": { "Breachlord Sac": 8, "Exalted Orb": 438, "Chaos Orb": 228, "Divine Orb": 38, "Greater Exalted Orb": 23, "Orb of Chance": 13, "Perfect Jeweller's Orb": 9, "Perfect Orb of Transmutation": 9, "Perfect Orb of Augmentation": 8, "Greater Chaos Orb": 5, "Orb of Annulment": 4, "Perfect Exalted Orb": 3, "Essence of the Breach": 12, "Perfect Essence of Battle": 6 }
+  },
+  {
+   "content": "Abyss", "title": "Omens et invitations (Amanamu)", "author": "MisoxShiru",
+   "url": "https://farmofexile.com/poe2/article/amanamu-abyss-farming-for-omens-and-invitations",
+   "runs": 20, "divPerHour": 26.1, "rawNoted": false,
+   "loot": { "Omen of Light": 1, "Omen of Abyssal Echoes": 4, "Kulemak's Invitation": 6 }
+  },
+  {
+   "content": "Abyss", "title": "Abysses en ville (Ulaman)", "author": "Redviles",
+   "url": "https://farmofexile.com/poe2/article/abyss-city-farm-with-ulaman",
+   "runs": 30, "divPerHour": 18.4, "rawNoted": true,
+   "loot": { "Divine Orb": 60, "Omen of Light": 2.5, "Omen of Abyssal Echoes": 0.5 }
+  },
+  {
+   "content": "The Trial of Chaos", "title": "Épreuves de 30 salles", "author": null,
+   "url": "https://farmofexile.com/poe2/article/trial-of-chaos-30-round-farm",
+   "runs": 10, "divPerHour": 20.2, "rawNoted": true,
+   "loot": { "Divine Orb": 13, "Chaos Orb": 229, "Perfect Exalted Orb": 2, "Orb of Annulment": 6, "Greater Chaos Orb": 3, "Jiquani's Soul Core of Severing": 1, "Opiloti's Soul Core of Assault": 2, "Tzamoto's Soul Core of Ferocity": 2, "Jiquani's Soul Core of Malediction": 1, "Soul Core of Azcapa": 3 }
+  }
+ ]
+}

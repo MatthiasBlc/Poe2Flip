@@ -1,6 +1,7 @@
 import type { UniquePrice, Venue } from '@/api/client'
 import conditions from '../../server/data/conditions.json'
 import catalog from '../../server/data/uniques-catalog.json'
+import { MECHANICS } from './mechanics'
 
 export interface LootRow {
   name: string
@@ -36,7 +37,7 @@ export function lootGroups(venues: Venue[], uniques: UniquePrice[]): LootGroup[]
     ({ name: d.name, boss, note: NOTES[d.name] ?? null, unique: true, price: asked.get(d.name) ?? null })
 
   const placed = new Set<string>()
-  const groups = catalog.mechanics.map((m) => {
+  const groups = MECHANICS.map((m) => {
     const sources = new Set<string>([m.name, ...m.bosses])
     const drops = catalog.drops.filter((d) => sources.has(d.source))
     drops.forEach((d) => placed.add(d.name))

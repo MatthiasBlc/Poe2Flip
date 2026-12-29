@@ -16,7 +16,7 @@ Elle tourne sur ta machine, et son interface est en français.
 | **Vendre** | La devise qui paie le mieux un objet, comparée à celle où il s'échange le plus. |
 | **Acheter** | La devise avec laquelle un objet coûte le moins cher. |
 | **Recettes** | Les fabrications rentables : banc de reforge, évolutions d'uniques, forge runique. |
-| **Farm** | Les contenus du jeu, classés par valeur moyenne de leur butin, avec un indice de confiance. |
+| **Farm** | Les contenus du jeu, classés par gain mesuré par des joueurs, sinon par valeur moyenne du butin. |
 | **Valeurs** | La valeur de chaque objet et son évolution sur 24 h et 7 jours. |
 
 Dans Vendre et Acheter, déplie un objet pour comparer toutes les devises et noter les ordres que tu
@@ -52,8 +52,8 @@ rattrapées, dans la limite de 14 jours.
   demandés sur poe.ninja : vérifie les annonces en jeu avant d'acheter.
 - **Le gain par heure suppose que tu captes 10 % des échanges.**
 - **L'or est une taxe.** Il est indiqué à part et n'est jamais déduit des gains.
-- **Le classement Farm n'est pas un gain par heure.** GGG ne publie pas les taux de drop : la
-  rareté est estimée d'après les quantités échangées.
+- **Les gains par heure de l'onglet Farm viennent de joueurs**, relevés à la main et non vérifiés. GGG ne
+  publie pas les taux de drop : la rareté est estimée d'après les quantités échangées.
 - **Rien ne garantit que ton ordre sera exécuté au prix prévu.** Les écarts sont vérifiés sur
   l'historique, pas encore sur de vrais ordres.
 
@@ -87,7 +87,7 @@ Si tu changes `PORT`, change aussi l'adresse de l'API dans `vite.config.ts`.
 - `src/` : l'interface, en React et Tailwind.
 - `server/` : l'API, l'import des échanges et le backtest, en TypeScript.
 - `server/sql/` : le calcul des prix et des gains.
-- `server/data/` : les données de jeu. Seul `conditions.json` s'écrit à la main.
+- `server/data/` : les données de jeu. `conditions.json` et `farm-sessions.json` s'écrivent à la main.
 - `archive/` : l'ancienne version de juin 2026, gardée pour mémoire.
 
 Les règles du domaine et les décisions prises sont dans [CLAUDE.md](CLAUDE.md).

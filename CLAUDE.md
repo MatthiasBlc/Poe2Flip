@@ -38,8 +38,8 @@ Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pou
   `market.ts` (exécute les fichiers SQL), `backtest.ts`.
 - `server/sql/` : le calcul. `base.sql`, puis `venues.sql`, puis `venues-live.sql` (affichage) ou
   `venues-*backtest.sql`. `venues.sql` est partagé : le modifier change l'affichage et le backtest.
-- `server/data/` : `conditions.json` est le seul fichier écrit à la main ; `uniques-catalog.json` et
-  `gold-fees.json` sont générés.
+- `server/data/` : `conditions.json` et `farm-sessions.json` s'écrivent à la main ; `uniques-catalog.json`
+  et `gold-fees.json` sont générés.
 - `src/` : React, Tailwind, React Query. Alias `@/` vers `src/`.
 - `archive/2026-06/` : ancienne interface, pour mémoire. `memory/` et `docs/` datent aussi de juin
   2026 et décrivent en partie cette ancienne approche.
@@ -62,8 +62,10 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
   Elles ne restent que dans le backtest.
 - Le classement se fait en divines gagnées par heure (10 % du volume), et non en pourcentage.
 - La devise « habituelle » est celle où s'échangent le plus d'objets, pas la plus grande valeur.
-- Le classement Farm se fait par valeur moyenne d'un objet de butin (`src/lib/lootIndex.ts`) : la part de
-  chaque objet dans les quantités échangées remplace le taux de drop. Le volume total ne classe plus.
+- Le classement Farm suit d'abord le gain par heure publié par des joueurs (`farm-sessions.json`, relevé à la
+  main, une seule ligue), puis la valeur moyenne d'un objet de butin (`src/lib/lootIndex.ts`), où la part de
+  chaque objet dans les quantités échangées remplace le taux de drop. Cette valeur ignore la monnaie brute et
+  ne prédit pas le gain par heure.
 - Limite connue : rien ne prouve encore que les ordres du joueur soient exécutés au prix prévu.
 
 ## Pièges

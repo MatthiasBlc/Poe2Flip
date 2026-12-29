@@ -68,8 +68,8 @@ export function HomeTab({ venues, values, league, go }: {
   const evolutions = useMemo(() => [...specialEvolutions(uniques.data ?? []), ...forgeEvolutions(uniques.data ?? [], venues)]
     .filter((e) => e.profit! > 0 && e.listings >= MIN_LISTINGS)
     .sort((a, b) => b.profit! - a.profit!).slice(0, TOP - bench.length), [uniques.data, venues, bench])
-  const contents = useMemo(() => (values && loot.data ? computeContents(venues, uniques.data ?? [], values, loot.data.items) : [])
-    .filter((c) => c.index).slice(0, TOP), [venues, uniques.data, values, loot.data])
+  const contents = useMemo(() => (values && loot.data ? computeContents(venues, uniques.data ?? [], values, loot.data.items, league) : [])
+    .filter((c) => c.index).slice(0, TOP), [venues, uniques.data, values, loot.data, league])
   const rising = useMemo(() => (values?.items ?? [])
     .map((i) => ({ ...i, up: change(i, unit, 'div1d') ?? 0 }))
     .filter((i) => i.up > 0.05 && i.div * i.unitsDay >= MIN_DIV_DAY)
@@ -91,11 +91,11 @@ export function HomeTab({ venues, values, league, go }: {
             value={<span className="font-semibold text-sky-400">{formatPct(-shownGain(v))}</span>} />
         ))}
       </Card>
-      <Card tab="loot" title="Où farmer" hint="Contenus dont chaque objet de butin vaut le plus, en moyenne" go={go} empty={loot.error ? 'Butin indisponible.' : 'Chargement des valeurs…'}>
+      <Card tab="loot" title="Où farmer" hint="Gain mesuré par des joueurs, sinon valeur moyenne du butin" go={go} empty={loot.error ? 'Butin indisponible.' : 'Chargement des valeurs…'}>
         {contents.map((c) => (
-          <Line key={c.name} icon={c.emblem ?? ''} name={c.name} url={c.url} unit="par objet, en moyenne"
-            detail={<>Confiance {c.index!.confidence} ; vise {c.index!.items.slice(0, 2).map((t) => t.name).join(' et ')}</>}
-            value={<>{formatQty(c.index!.value)} div</>} />
+          <Line key={c.name} icon={c.emblem ?? ''} name={c.name} url={c.url} unit={c.perHour ? 'mesuré par des joueurs' : 'par objet, en moyenne'}
+            detail={<>{(c.rawShare ?? 0) >= 0.5 ? 'Surtout de la monnaie brute, puis ' : 'Vise '}{c.index!.items.slice(0, 2).map((t) => t.name).join(' et ')}</>}
+            value={c.perHour ? <>{Math.round(c.perHour)} div / h</> : <>{formatQty(c.index!.value)} div</>} />
         ))}
       </Card>
       <Card tab="recipes" title="À fabriquer" hint="Banc de reforge, puis uniques (prix demandés, à vérifier)" go={go} empty="Aucune recette rentable en ce moment.">

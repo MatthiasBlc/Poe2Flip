@@ -5,7 +5,7 @@ import { pool } from './db'
 import { queryMarket } from './market'
 import { nextTier } from '../src/lib/reforge'
 import { lootIndex, type LootDay } from '../src/lib/lootIndex'
-import catalog from './data/uniques-catalog.json'
+import { MECHANICS } from '../src/lib/mechanics'
 
 const { values } = parseArgs({
   options: {
@@ -75,7 +75,7 @@ if (loops) {
 }
 if (loot) {
   console.log('\n6. Butin des contenus : la valeur moyenne par objet sur 7 jours, contre le jour suivant')
-  const contents = catalog.mechanics.filter((m) => m.items.length > 0)
+  const contents = MECHANICS.filter((m) => m.items.length > 0)
   const last = Math.max(...loot.map((r) => r.day))
   const out: Row[] = []
   // Les jours comptent à rebours ; le plus ancien peut être incomplet.
