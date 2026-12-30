@@ -139,7 +139,7 @@ export default function App() {
           : tab === 'values' ? <ValuesTab key={league} values={values.data} league={league} />
           : tab === 'recipes' ? <RecipesTab venues={venues.data.items} league={league} />
           : tab === 'loot' ? <LootTab venues={venues.data.items} values={values.data} league={league} />
-          : <VenuesTab key={`${tab}-${league}`} side={tab} venues={venues.data.items} league={league} />
+          : <VenuesTab key={`${tab}-${league}`} side={tab} venues={venues.data.items} />
         )}
       </main>
       <DataAge current={leagues.data?.[0]} />

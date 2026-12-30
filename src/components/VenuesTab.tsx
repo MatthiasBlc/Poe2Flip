@@ -4,8 +4,6 @@ import type { Side, Venue } from '@/api/client'
 import { formatPct, formatQty, shortHub } from '@/lib/format'
 import { ItemIcon, ItemLink } from '@/lib/icons'
 import { advised, bestOf, shownGain, usualOf } from '@/lib/venues'
-import { OrderForm } from './OrderForm'
-import { OrdersTab } from './OrdersTab'
 import { Price, Rate } from './Price'
 import { Lead, Missing, Pill, Table, Td, Th, field } from './ui'
 
@@ -21,7 +19,7 @@ const Queue = ({ hours }: { hours: number }) => (
 )
 const Tax = ({ gold }: { gold: number | null }) => (gold == null ? <Missing>inconnue</Missing> : <>{formatQty(gold)} or</>)
 
-function Details({ venue, league }: { venue: Venue; league: string }) {
+function Details({ venue }: { venue: Venue }) {
   return (
     <div className="flex flex-col gap-4">
       <table className="w-full max-w-4xl">
@@ -57,11 +55,6 @@ function Details({ venue, league }: { venue: Venue; league: string }) {
           ))}
         </tbody>
       </table>
-      <OrderForm venue={venue} league={league} />
-      <details className="text-sm">
-        <summary className="cursor-pointer text-muted-foreground">Mes ordres notés</summary>
-        <div className="mt-3"><OrdersTab league={league} /></div>
-      </details>
     </div>
   )
 }
@@ -73,7 +66,7 @@ function Gain({ venue }: { venue: Venue }) {
   return venue.side === 'sell' ? <Pill tone="up">{formatPct(gain)}</Pill> : <Pill tone="save">{formatPct(-gain)}</Pill>
 }
 
-export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[]; league: string }) {
+export function VenuesTab({ side, venues }: { side: Side; venues: Venue[] }) {
   const [search, setSearch] = useState('')
   const [minPerHour, setMinPerHour] = useState(10)
   const [open, setOpen] = useState<number | null>(null)
@@ -156,7 +149,7 @@ export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[
               </tr>
               {expanded && (
                 <tr className="bg-secondary/20">
-                  <td colSpan={8} className="px-6 py-4"><Details venue={v} league={league} /></td>
+                  <td colSpan={8} className="px-6 py-4"><Details venue={v} /></td>
                 </tr>
               )}
             </Fragment>

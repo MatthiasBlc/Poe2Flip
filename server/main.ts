@@ -64,61 +64,12 @@ async function leagues(): Promise<unknown> {
   return rows.map((r) => r.name)
 }
 
-const ORDERS = `
-  SELECT o.id, o.created_at AS "createdAt", o.side, i.name AS item, h.name AS hub,
-         o.item_qty AS "itemQty", o.hub_qty AS "hubQty", o.gold, o.ref_rate AS "refRate"
-  FROM orders o JOIN items i ON i.id = o.item_id JOIN items h ON h.id = o.hub_id
-  JOIN leagues l ON l.id = o.league_id`
-
-async function readJson(req: IncomingMessage): Promise<Record<string, unknown>> {
-  // Exiger du JSON empêche un autre site web de poster ici depuis le navigateur.
-  if (!req.headers['content-type']?.startsWith('application/json')) throw new BadRequest('JSON attendu')
-  let text = ''
-  for await (const chunk of req) {
-    text += chunk
-    if (text.length > 10_000) throw new BadRequest('Requête trop longue')
-  }
-  try {
-    const body: unknown = JSON.parse(text)
-    if (body && typeof body === 'object') return body as Record<string, unknown>
-  } catch { /* même erreur que ci-dessous */ }
-  throw new BadRequest('JSON invalide')
-}
-
-async function addOrder(b: Record<string, unknown>): Promise<unknown> {
-  const int = (key: string, min: number) => {
-    const v = b[key]
-    if (typeof v !== 'number' || !Number.isInteger(v) || v < min || v > 2_000_000_000) {
-      throw new BadRequest(`${key} : entier ≥ ${min} attendu`)
-    }
-    return v
-  }
-  if (b.side !== 'sell' && b.side !== 'buy') throw new BadRequest('side : sell ou buy')
-  const { rowCount } = await pool.query(
-    `INSERT INTO orders (league_id, side, item_id, hub_id, item_qty, hub_qty, gold, ref_rate)
-     SELECT l.id, $2, i.id, h.id, $5, $6, $7, $8 FROM leagues l, items i, items h
-     WHERE l.name = $1 AND i.id = $3 AND h.id = $4`,
-    [
-      b.league, b.side, int('itemId', 1), int('hubId', 1), int('itemQty', 1), int('hubQty', 1),
-      b.gold == null ? null : int('gold', 0),
-      typeof b.refRate === 'number' && b.refRate > 0 ? b.refRate : null,
-    ],
-  )
-  if (rowCount !== 1) throw new BadRequest('Ligue ou objet inconnu')
-  return { ok: true }
-}
-
 async function route(req: IncomingMessage): Promise<unknown> {
   const url = new URL(req.url ?? '/', 'http://localhost')
   const league = () => {
     const name = url.searchParams.get('league')
     if (!name) throw new BadRequest('Paramètre league manquant')
     return name
-  }
-  const orderId = /^\/api\/orders\/(\d{1,9})$/.exec(url.pathname)?.[1]
-  if (req.method === 'DELETE' && orderId) {
-    await pool.query('DELETE FROM orders WHERE id = $1', [Number(orderId)])
-    return { ok: true }
   }
   switch (`${req.method} ${url.pathname}`) {
     case 'GET /api/leagues': return leagues()
@@ -130,9 +81,6 @@ async function route(req: IncomingMessage): Promise<unknown> {
       await lastHour(name) // refuse une ligue inconnue avant d'appeler poe.ninja
       return uniquePrices(name)
     }
-    case 'GET /api/orders':
-      return (await pool.query(`${ORDERS} WHERE l.name = $1 ORDER BY o.id DESC`, [league()])).rows
-    case 'POST /api/orders': return addOrder(await readJson(req))
     default: return undefined
   }
 }

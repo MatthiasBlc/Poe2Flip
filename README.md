@@ -19,8 +19,7 @@ Elle tourne sur ta machine, et son interface est en français.
 | **Farm** | Les contenus du jeu, classés par gain mesuré par des joueurs, sinon par valeur moyenne du butin. |
 | **Valeurs** | La valeur de chaque objet et son évolution sur 24 h et 7 jours. |
 
-Dans Vendre et Acheter, déplie un objet pour comparer toutes les devises et noter les ordres que tu
-as passés en jeu.
+Dans Vendre et Acheter, déplie un objet pour comparer toutes les devises.
 
 ## Installation
 

@@ -32,29 +32,6 @@ export interface Venue {
   options: VenueOption[]
 }
 
-export interface Order {
-  id: number
-  createdAt: string
-  side: Side
-  item: string
-  hub: string
-  itemQty: number
-  hubQty: number
-  gold: number | null
-  refRate: number | null
-}
-
-export interface NewOrder {
-  league: string
-  side: Side
-  itemId: number
-  hubId: number
-  itemQty: number
-  hubQty: number
-  gold: number | null
-  refRate: number | null
-}
-
 export interface UniquePrice {
   name: string
   base: string
@@ -107,11 +84,3 @@ export const fetchVenues = (league: string) =>
 export const fetchValues = (league: string) => request<Values>(`/values${q(league)}`)
 export const fetchLoot = (league: string) => request<{ hour: string; items: LootDay[] }>(`/loot${q(league)}`)
 export const fetchUniques = (league: string) => request<UniquePrice[]>(`/uniques${q(league)}`)
-export const fetchOrders = (league: string) => request<Order[]>(`/orders${q(league)}`)
-export const deleteOrder = (id: number) => request(`/orders/${id}`, { method: 'DELETE' })
-export const addOrder = (order: NewOrder) =>
-  request('/orders', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(order),
-  })
