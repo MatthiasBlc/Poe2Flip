@@ -12,7 +12,7 @@ import { MECHANICS } from '../src/lib/mechanics'
 
 const { values } = parseArgs({
   options: {
-    only: { type: 'string' }, // venues | rank | spikes | recipes | loops | loot : ne lance qu'un des calculs
+    only: { type: 'string' }, // venues | rank | spikes | recipes | loops | flips | loot : ne lance qu'un des calculs
     league: { type: 'string', default: catalog.league },
     share: { type: 'string', default: '0.1' },
   },
@@ -33,13 +33,14 @@ const opts = { league: values.league, share, recipes }
 type Row = Record<string, unknown>
 const run = (name: string, files: string[]) =>
   values.only && values.only !== name ? null : queryMarket<Row>(files, opts)
-const [venues, rank, spikes, bands, detail, loops, loot] = await Promise.all([
+const [venues, rank, spikes, bands, detail, loops, flips, loot] = await Promise.all([
   run('venues', ['venues.sql', 'venues-backtest.sql']),
   run('rank', ['venues.sql', 'venues-rank-backtest.sql']),
   run('spikes', ['venues.sql', 'venues-spike-backtest.sql']),
   run('recipes', ['venues.sql', 'reforge.sql', 'reforge-bands.sql']),
   run('recipes', ['venues.sql', 'reforge.sql', 'reforge-detail.sql']),
   run('loops', ['loops.sql', 'backtest.sql']),
+  run('flips', ['flips.sql', 'flips-backtest.sql']),
   run('loot', ['loot.sql']) as Promise<unknown> as Promise<LootDay[] | null>,
 ])
 await pool.end()
@@ -144,4 +145,8 @@ if (loot) {
       'même signe': same((x) => x > 0), 'même choix': content === null ? '—' : same((x) => pickSide(x, content)),
     }
   }))
+}
+if (flips) {
+  console.log('\n8. Flips : acheter dans une devise, revendre dans une autre (retour à la devise de départ compris)')
+  show(flips)
 }

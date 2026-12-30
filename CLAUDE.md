@@ -25,7 +25,7 @@ npm run db:up       # Postgres 17 dans Docker, 127.0.0.1:5433
 npm run dev         # web sur 5173, API sur 8787, import horaire inclus
 npm run typecheck   # client et serveur
 npm run build
-npm run backtest -- --only venues   # ou rank | spikes | recipes | loops | loot
+npm run backtest -- --only venues   # ou rank | spikes | recipes | loops | flips | loot
 npm run maj         # données de jeu après un patch : suivre le skill maj-poe2
 npm run fraicheur   # dit quelles données figées sont périmées, sans rien modifier
 ```
@@ -61,6 +61,9 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
 - Le cœur est le choix de la bonne devise pour **un seul ordre** (vendre ou acheter). Les boucles
   d'arbitrage ont été écartées : trop coûteuses en or, ou fondées sur des pics qui disparaissent.
   Elles ne restent que dans le backtest.
+- L'onglet Flip (demandé par Matthias) montre l'achat-revente d'un **objet** entre deux devises, seulement au-delà de 10 % de
+  gain aux prix prudents, retour à la devise de départ compris, et hors pics de prix (`server/sql/flips.sql`). Entre
+  devises seules, le backtest perd : l'onglet n'affiche que le résultat du meilleur tour, pour information.
 - Le classement se fait en divines gagnées par heure (10 % du volume), et non en pourcentage.
 - Le gain en % oppose le prix retenu au prix **moyen** de la devise habituelle, jamais deux prix prudents. Les gros
   pourcentages viennent d'objets valant moins d'un chaos : vrais échanges, mais environ 0,1 div par heure. Toujours

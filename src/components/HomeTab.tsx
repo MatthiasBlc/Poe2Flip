@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowRight } from 'lucide-react'
-import { fetchLoot, fetchUniques, type Values, type Venue } from '@/api/client'
+import { fetchFlips, fetchLoot, fetchUniques, type Values, type Venue } from '@/api/client'
 import { TABS, type Tab } from '@/lib/tabs'
 import { computeContents } from '@/lib/contents'
 import { change, useDisplay } from '@/lib/display'
@@ -67,6 +67,7 @@ export function HomeTab({ venues, values, league, go }: {
 }) {
   const uniques = useQuery({ queryKey: ['uniques', league], queryFn: () => fetchUniques(league) })
   const loot = useQuery({ queryKey: ['loot', league], queryFn: () => fetchLoot(league) })
+  const flips = useQuery({ queryKey: ['flips', league], queryFn: () => fetchFlips(league) })
   const unit = useDisplay().shown[0]
   const sells = useMemo(() => advised(venues, 'sell').slice(0, TOP), [venues])
   const buys = useMemo(() => advised(venues, 'buy').slice(0, TOP), [venues])
@@ -83,24 +84,6 @@ export function HomeTab({ venues, values, league, go }: {
 
   return (
     <div className="grid gap-5 lg:grid-cols-2">
-      <Card
-        tab="sell" title="Vends plus cher" heads={['Si tu as', 'Vends contre', 'Tu gagnes']} go={go} empty="Aucun écart intéressant cette heure-ci."
-        info="La devise qui paie mieux que celle où cet objet se vend d’habitude. En tête : ce qui rapporte le plus à l’heure, pas le plus gros pourcentage."
-      >
-        {sells.map((v) => (
-          <Line key={v.itemId} icon={v.name} name={v.name} detail={`plutôt que ${shortHub(usualOf(v).hub)}`}
-            mark={<Rate rate={bestOf(v).rate} hub={bestOf(v).hub} />} value={<Pill tone="up">{formatPct(shownGain(v))}</Pill>} />
-        ))}
-      </Card>
-      <Card
-        tab="buy" title="Achète moins cher" heads={['S’il te faut', 'Paie avec', 'Tu paies']} go={go} empty="Aucun écart intéressant cette heure-ci."
-        info="La devise qui coûte moins que celle où cet objet s’achète d’habitude. En tête : ce qui fait économiser le plus à l’heure, pas le plus gros pourcentage."
-      >
-        {buys.map((v) => (
-          <Line key={v.itemId} icon={v.name} name={v.name} detail={`plutôt que ${shortHub(usualOf(v).hub)}`}
-            mark={<Rate rate={bestOf(v).rate} hub={bestOf(v).hub} />} value={<Pill tone="save">{formatPct(-shownGain(v))}</Pill>} />
-        ))}
-      </Card>
       <Card
         tab="loot" title="Où farmer" heads={['Contenu', 'Gain par heure', 'Un objet vaut']} go={go} empty={loot.error ? 'Butin indisponible.' : 'Chargement des prix…'}
         info="Gain par heure : publié par des joueurs bien équipés, attends-toi à moins. « Un objet vaut » : valeur moyenne d’un objet de butin, sans la monnaie brute."
@@ -127,6 +110,34 @@ export function HomeTab({ venues, values, league, go }: {
               value={<Price div={e.profit} />} />
           )),
         ]}
+      </Card>
+      <Card
+        tab="flip" title="Achète et revends" heads={['Objet', 'Revends contre', 'Tu gagnes']} go={go}
+        empty={flips.error ? 'Flips indisponibles.' : flips.data ? 'Aucun flip rentable cette heure-ci.' : 'Chargement des prix…'}
+        info="Acheter avec une monnaie, revendre contre une autre. Le gain compte le retour à ta monnaie de départ, pas la taxe en or. En tête : ce qui rapporte le plus à l’heure."
+      >
+        {(flips.data?.items ?? []).filter((f) => !f.pure).slice(0, TOP).map((f) => (
+          <Line key={f.itemId} icon={f.name} name={f.name} detail={`acheté en ${shortHub(f.buyHub)}`}
+            mark={<Rate rate={f.sellRate} hub={f.sellHub} />} value={<Pill tone="up">{formatPct(f.gain)}</Pill>} />
+        ))}
+      </Card>
+      <Card
+        tab="sell" title="Vends plus cher" heads={['Si tu as', 'Vends contre', 'Tu gagnes']} go={go} empty="Aucun écart intéressant cette heure-ci."
+        info="La devise qui paie mieux que celle où cet objet se vend d’habitude. En tête : ce qui rapporte le plus à l’heure, pas le plus gros pourcentage."
+      >
+        {sells.map((v) => (
+          <Line key={v.itemId} icon={v.name} name={v.name} detail={`plutôt que ${shortHub(usualOf(v).hub)}`}
+            mark={<Rate rate={bestOf(v).rate} hub={bestOf(v).hub} />} value={<Pill tone="up">{formatPct(shownGain(v))}</Pill>} />
+        ))}
+      </Card>
+      <Card
+        tab="buy" title="Achète moins cher" heads={['S’il te faut', 'Paie avec', 'Tu paies']} go={go} empty="Aucun écart intéressant cette heure-ci."
+        info="La devise qui coûte moins que celle où cet objet s’achète d’habitude. En tête : ce qui fait économiser le plus à l’heure, pas le plus gros pourcentage."
+      >
+        {buys.map((v) => (
+          <Line key={v.itemId} icon={v.name} name={v.name} detail={`plutôt que ${shortHub(usualOf(v).hub)}`}
+            mark={<Rate rate={bestOf(v).rate} hub={bestOf(v).hub} />} value={<Pill tone="save">{formatPct(-shownGain(v))}</Pill>} />
+        ))}
       </Card>
       <Card
         tab="values" title="Ce qui monte" heads={['Objet', 'Ventes / jour', 'En 24 h']} go={go} empty="Aucune hausse nette en ce moment."
