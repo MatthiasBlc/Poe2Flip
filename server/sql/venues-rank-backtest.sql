@@ -4,6 +4,9 @@
 WITH res AS (
   SELECT s.side, s.hour, s.item, s.expected, s.div_h,
          CASE s.side WHEN 'sell' THEN a.price_prudent - b.price_avg ELSE b.price_avg - a.price_prudent END AS per_item,
+         CASE s.side WHEN 'sell' THEN a.price_prudent / b.price_avg ELSE b.price_avg / a.price_prudent END - 1 AS g,
+         -- Valeur, au prix habituel, de ce qu'il faut vendre ou acheter en une heure.
+         b.price_avg * a.units * current_setting('bt.share')::float8 AS goods,
          a.units * current_setting('bt.share')::float8 AS qty
   FROM signals s
   LEFT JOIN venues a ON a.side = s.side AND a.item = s.item AND a.hub = s.best AND a.hour = s.hour + interval '1 hour'
@@ -22,6 +25,9 @@ SELECT CASE side WHEN 'sell' THEN 'vendre' ELSE 'acheter' END AS sens, label AS 
        CASE WHEN hour < (SELECT min(hour) + (max(hour) - min(hour)) / 2 FROM venues) THEN '1re' ELSE '2e' END AS moitié,
        count(*)::int AS cas, count(DISTINCT item)::int AS objets,
        100 * avg((per_item IS NULL)::int)::float8 AS "sans échange%",
+       100 * percentile_cont(0.5) WITHIN GROUP (ORDER BY expected) AS "gain prévu%",
+       100 * percentile_cont(0.5) WITHIN GROUP (ORDER BY g) AS "gain constaté%",
+       percentile_cont(0.5) WITHIN GROUP (ORDER BY goods) AS "marchandise div/h",
        percentile_cont(0.5) WITHIN GROUP (ORDER BY div_h) AS "div/h prévu (médian)",
        percentile_cont(0.5) WITHIN GROUP (ORDER BY coalesce(per_item * qty, 0)) AS "div/h constaté (médian)",
        percentile_cont(0.25) WITHIN GROUP (ORDER BY coalesce(per_item * qty, 0)) AS "div/h constaté (1er quart)",

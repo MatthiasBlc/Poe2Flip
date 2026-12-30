@@ -1,6 +1,7 @@
 import { Fragment, useMemo, useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import type { Side, Venue } from '@/api/client'
+import { neededPerHour } from '@/lib/venues'
 import { formatPct, formatQty, shortHub } from '@/lib/format'
 import { ItemIcon, ItemLink } from '@/lib/icons'
 import { advised, bestOf, shownGain, usualOf } from '@/lib/venues'
@@ -104,12 +105,12 @@ export function VenuesTab({ side, venues }: { side: Side; venues: Venue[] }) {
       <Table
         head={<>
           <Th>Objet</Th>
-          <Th right info={sell ? 'Ce que tu touches en plus par rapport à la devise habituelle.' : 'Ce que tu paies en moins par rapport à la devise habituelle.'}>
+          <Th right info={sell ? 'Ce que tu touches en plus par rapport au prix moyen de la devise habituelle, marge de sécurité déduite.' : 'Ce que tu paies en moins par rapport au prix moyen de la devise habituelle, marge de sécurité déduite.'}>
             {sell ? 'Tu gagnes' : 'Tu paies'}
           </Th>
-          <Th>{sell ? 'Vends contre' : 'Paie avec'}</Th>
+          <Th info={sell ? undefined : 'Si tu n’as pas cette devise, il faut l’obtenir au taux moyen pour garder tout le gain.'}>{sell ? 'Vends contre' : 'Paie avec'}</Th>
           <Th info="Devise où cet objet se vend le plus souvent.">Plutôt que</Th>
-          <Th right info="Si tu prends 10 % des ventes.">{sell ? 'Gain / h' : 'Économie / h'}</Th>
+          <Th right info={`Si tu prends 10 % des ventes. Dessous : combien d’objets il faut ${sell ? 'vendre' : 'acheter'} en une heure.`}>{sell ? 'Gain / h' : 'Économie / h'}</Th>
           <Th right>Ventes / h</Th>
           <Th right info={QUEUE_INFO}>Attente</Th>
           <Th right info="Taxe en or par objet, non déduite du gain.">Taxe</Th>
@@ -142,7 +143,14 @@ export function VenuesTab({ side, venues }: { side: Side; venues: Venue[] }) {
                     ? <span className="text-xs font-semibold text-primary">déjà la meilleure</span>
                     : <Rate rate={usual.rate} hub={usual.hub} muted />}
                 </Td>
-                <Td right>{v.divPerHour > 0 ? <Price div={v.divPerHour} single /> : <Missing>aucun gain</Missing>}</Td>
+                <Td right>
+                  {v.divPerHour > 0 ? (
+                    <>
+                      <Price div={v.divPerHour} single />
+                      <span className="whitespace-nowrap text-xs text-muted-foreground">pour {formatQty(neededPerHour(v))} objet{neededPerHour(v) > 1 && 's'}</span>
+                    </>
+                  ) : <Missing>aucun gain</Missing>}
+                </Td>
                 <Td right>{formatQty(best.unitsPerHour)}</Td>
                 <Td right><Queue hours={best.queueHours} /></Td>
                 <Td right><Tax gold={best.goldPerItem} /></Td>

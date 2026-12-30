@@ -62,6 +62,9 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
   d'arbitrage ont été écartées : trop coûteuses en or, ou fondées sur des pics qui disparaissent.
   Elles ne restent que dans le backtest.
 - Le classement se fait en divines gagnées par heure (10 % du volume), et non en pourcentage.
+- Le gain en % oppose le prix retenu au prix **moyen** de la devise habituelle, jamais deux prix prudents. Les gros
+  pourcentages viennent d'objets valant moins d'un chaos : vrais échanges, mais environ 0,1 div par heure. Toujours
+  montrer à côté le gain en divines et la quantité à vendre.
 - La devise « habituelle » est celle où s'échangent le plus d'objets, pas la plus grande valeur.
 - Le classement Farm suit d'abord le gain par heure publié par des joueurs (`farm-sessions.json`, relevé à la
   main, une seule ligue), puis la valeur moyenne d'un objet de butin (`src/lib/lootIndex.ts`), où la part de

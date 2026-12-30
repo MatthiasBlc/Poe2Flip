@@ -46,12 +46,13 @@ FROM venues3 ORDER BY side, hour, item, units3 DESC;
 ANALYZE choice; ANALYZE ref;
 
 -- Gain attendu, partagé par l'affichage et le backtest : en proportion, et en divines
--- par heure si l'on capte bt.share des échanges de la devise conseillée. Ce second gain
--- oppose le prix prudent au prix MOYEN de la devise habituelle : avec deux prix prudents,
--- les objets très échangés à faible écart passaient en tête et un quart y perdait.
+-- par heure si l'on capte bt.share des échanges de la devise conseillée. Les deux
+-- opposent le prix prudent au prix MOYEN de la devise habituelle : avec deux prix prudents,
+-- le pire prix d'un marché habituel agité gonflait le gain (20 % annoncés pour 8 % constatés
+-- dans les 20 premières ventes).
 CREATE TEMP TABLE signals ON COMMIT DROP AS
 SELECT c.side, c.hour, c.item, c.hub AS best, r.hub AS usual, c.units3::float8 / 3 AS units_h,
-       CASE c.side WHEN 'sell' THEN c.prudent3 / r.prudent3 ELSE r.prudent3 / c.prudent3 END - 1 AS expected,
+       CASE c.side WHEN 'sell' THEN c.prudent3 / r.avg3 ELSE r.avg3 / c.prudent3 END - 1 AS expected,
        CASE c.side WHEN 'sell' THEN c.prudent3 - r.avg3 ELSE r.avg3 - c.prudent3 END
          * c.units3 / 3 * current_setting('bt.share')::float8 AS div_h
 FROM choice c JOIN ref r USING (side, hour, item);

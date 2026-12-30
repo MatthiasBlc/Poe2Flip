@@ -26,6 +26,7 @@ export interface Venue {
   name: string
   bestHubId: number
   usualHubId: number
+  /** Prix prudent de la devise conseillée contre prix moyen de l'habituelle. */
   gain: number
   /** Divines gagnées par heure en captant 10 % des échanges, estimation sévère ; peut être négatif. */
   divPerHour: number

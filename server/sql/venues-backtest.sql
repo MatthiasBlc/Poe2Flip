@@ -1,16 +1,15 @@
 -- Choix fait à l'heure h, prix constaté à h+1.
 WITH cmp AS (
-  SELECT c.side, c.hour, c.item, c.hub <> r.hub AS switched,
-         CASE c.side WHEN 'sell' THEN c.prudent3 / r.prudent3 ELSE r.prudent3 / c.prudent3 END - 1 AS expected,
+  SELECT s.side, s.hour, s.item, s.best <> s.usual AS switched, s.expected,
          -- gain à prix comparables, puis choix au prix prudent contre référence au prix moyen
-         CASE c.side WHEN 'sell' THEN a.price_avg / b.price_avg ELSE b.price_avg / a.price_avg END - 1 AS g_avg,
-         CASE c.side WHEN 'sell' THEN a.price_prudent / b.price_prudent ELSE b.price_prudent / a.price_prudent END - 1 AS g_prudent,
-         CASE c.side WHEN 'sell' THEN a.price_prudent / b.price_avg ELSE b.price_avg / a.price_prudent END - 1 AS g_severe,
+         CASE s.side WHEN 'sell' THEN a.price_avg / b.price_avg ELSE b.price_avg / a.price_avg END - 1 AS g_avg,
+         CASE s.side WHEN 'sell' THEN a.price_prudent / b.price_prudent ELSE b.price_prudent / a.price_prudent END - 1 AS g_prudent,
+         CASE s.side WHEN 'sell' THEN a.price_prudent / b.price_avg ELSE b.price_avg / a.price_prudent END - 1 AS g_severe,
          (a.item IS NULL) AS missing
-  FROM choice c JOIN ref r USING (side, hour, item)
-  LEFT JOIN venues a ON a.side = c.side AND a.item = c.item AND a.hub = c.hub AND a.hour = c.hour + interval '1 hour'
-  LEFT JOIN venues b ON b.side = r.side AND b.item = r.item AND b.hub = r.hub AND b.hour = r.hour + interval '1 hour'
-  WHERE c.hour < (SELECT max(hour) FROM venues)
+  FROM signals s
+  LEFT JOIN venues a ON a.side = s.side AND a.item = s.item AND a.hub = s.best AND a.hour = s.hour + interval '1 hour'
+  LEFT JOIN venues b ON b.side = s.side AND b.item = s.item AND b.hub = s.usual AND b.hour = s.hour + interval '1 hour'
+  WHERE s.hour < (SELECT max(hour) FROM venues)
 ),
 bands(lo, label) AS (VALUES (0.05, 'écart prévu > 5 %'), (0.2, 'écart prévu > 20 %'), (0.5, 'écart prévu > 50 %'))
 SELECT CASE side WHEN 'sell' THEN 'vendre' ELSE 'acheter' END AS sens, label AS signal,
