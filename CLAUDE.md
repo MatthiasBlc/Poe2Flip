@@ -37,7 +37,8 @@ Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pou
 
 - `server/` : TypeScript lancé par tsx. `main.ts` (API HTTP et import), `collect.ts` (relevés GGG),
   `cleanup.ts` (efface les relevés d'une ligue terminée, 48 relevés après sa disparition et une fois la suivante lancée),
-  `market.ts` (exécute les fichiers SQL), `web.ts` (mot de passe et interface compilée), `backtest.ts`.
+  `views.ts` (calcule toutes les vues dès l'arrivée d'un relevé), `market.ts` (exécute les fichiers SQL),
+  `web.ts` (mot de passe et interface compilée), `backtest.ts`.
 - `server/sql/` : le calcul. `base.sql`, puis `venues.sql`, puis `venues-live.sql` (affichage) ou
   `venues-*backtest.sql`. `venues.sql` est partagé : le modifier change l'affichage et le backtest.
 - `server/data/` : `conditions.json`, `farm-sessions.json` et `boss-runs.json` s'écrivent à la main ; `uniques-catalog.json`
@@ -91,6 +92,7 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
 
 - Tout fichier de `server/data/` porte sa date (`checkedAt` ou `fetchedAt`) et, s'il en dépend, sa `league` : l'app les
   affiche en bas de page (`src/components/DataAge.tsx`) et `npm run fraicheur` les contrôle.
-- L'API garde chaque vue en cache par heure. `npm run dev` redémarre quand le SQL change ; sinon,
-  relancer l'API à la main.
+- L'API sert des vues calculées d'avance (`server/views.ts`) : une nouvelle vue s'ajoute à `VIEWS`, sinon l'app attend
+  son calcul à l'ouverture. L'heure précédente reste servie jusqu'à ce que tout soit prêt.
+  `npm run dev` redémarre quand le SQL change ; sinon, relancer l'API à la main.
 - GGG ne publie aucun taux de drop : ne pas présenter le classement Farm comme un gain par heure.

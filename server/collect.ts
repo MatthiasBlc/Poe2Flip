@@ -154,14 +154,16 @@ export async function sync(days: number): Promise<void> {
   await cleanLeagues()
 }
 
-/** Synchronise tout de suite, puis après chaque heure pile. Ne rend jamais la main. */
-export async function watch(days: number): Promise<never> {
+/** Synchronise tout de suite, puis après chaque heure pile, et appelle `then` à chaque fois. Ne rend jamais la main. */
+export async function watch(days: number, then: () => Promise<void>): Promise<never> {
   for (;;) {
     try {
       await sync(days)
     } catch (err) {
       console.error('Import en échec, nouvel essai à la prochaine heure :', err)
     }
+    // Même après un échec : des heures ont pu être importées avant l'erreur.
+    await then().catch((err) => console.error('Calcul des vues en échec :', err))
     // Deux minutes après l'heure pile, le temps que le CDN publie.
     await sleep(HOUR * 1000 - (Date.now() % (HOUR * 1000)) + 120_000)
   }
