@@ -77,6 +77,8 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
   main, une seule ligue), puis la valeur moyenne d'un objet de butin (`src/lib/lootIndex.ts`), où la part de
   chaque objet dans les quantités échangées remplace le taux de drop. Cette valeur ignore la monnaie brute et
   ne prédit pas le gain par heure.
+- L'interrupteur « Avec les données non fiables » de Farm retire du classement les gains publiés par des joueurs et les
+  estimations de fiabilité faible : il ne reste que la valeur d'un objet, d'après les ventes réelles. Allumé par défaut.
 - À l'écran, l'essentiel se lit d'un coup d'œil : peu de texte, détail dans `Info`, avertissement qui change une
   décision dans `Warn`, mêmes colonnes d'un bloc à l'autre, donnée absente marquée par `Missing` (`src/components/ui.tsx`).
   Dire « Payé » / « Demandé » et « ventes », jamais « prudent » ni « échangé ».

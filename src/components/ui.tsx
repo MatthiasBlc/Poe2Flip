@@ -134,5 +134,18 @@ export const ShareBar = ({ share, label }: { share: number; label: string }) => 
   </span>
 )
 
+/** Interrupteur à deux positions, avec son explication. */
+export const Switch = ({ on, set, label, info }: { on: boolean; set: (on: boolean) => void; label: string; info: ReactNode }) => (
+  <span className="flex items-center gap-2 text-sm font-semibold">
+    <button type="button" role="switch" aria-checked={on} onClick={() => set(!on)} className="flex items-center gap-2">
+      <span className={`flex h-6 w-11 items-center rounded-full p-0.5 ${on ? 'bg-primary' : 'bg-border'}`} aria-hidden>
+        <span className={`h-5 w-5 rounded-full bg-background transition-transform ${on ? 'translate-x-5' : ''}`} />
+      </span>
+      {label}
+    </button>
+    <Info>{info}</Info>
+  </span>
+)
+
 export const field =
   'rounded-md border border-border bg-secondary px-3 py-1.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring'
