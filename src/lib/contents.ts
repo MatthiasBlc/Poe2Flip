@@ -62,3 +62,10 @@ export function computeContents(venues: Venue[], uniques: UniquePrice[], values:
     }
   }).sort((a, b) => (b.perHour ?? -1) - (a.perHour ?? -1) || (b.index?.value ?? -1) - (a.index?.value ?? -1))
 }
+
+/** L'estimation tirée des ventes tient assez bien pour classer le contenu. */
+export const isReliable = (c: Content) => c.index !== null && c.index.confidence !== 'faible'
+
+/** Sans les données non fiables : ni gains publiés par des joueurs, ni estimation faible. Ces contenus passent à la fin. */
+export const rankBySales = (contents: Content[]) =>
+  [...contents].sort((a, b) => Number(isReliable(b)) - Number(isReliable(a)) || (b.index?.value ?? -1) - (a.index?.value ?? -1))
