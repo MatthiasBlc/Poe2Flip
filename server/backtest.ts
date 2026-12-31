@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util'
 import { pool } from './db'
 import { queryMarket } from './market'
 import catalog from './data/uniques-catalog.json'
+import { withinBudget, type FlipSize } from '../src/lib/budget'
 import { nextTier } from '../src/lib/reforge'
 import { BOSS_CONTENTS, bossLoot, dailyPrices, minutes, perKill, pickSide, RUNS } from '../src/lib/bossRuns'
 import sessions from './data/farm-sessions.json'
@@ -33,7 +34,8 @@ const opts = { league: values.league, share, recipes }
 type Row = Record<string, unknown>
 const run = (name: string, files: string[]) =>
   values.only && values.only !== name ? null : queryMarket<Row>(files, opts)
-const [venues, rank, spikes, bands, detail, loops, flips, hubs, loot] = await Promise.all([
+type BudgetRow = FlipSize & { hour: number; realBuy: number | null; realSell: number | null; realBack: number | null }
+const [venues, rank, spikes, bands, detail, loops, flips, budgets, hubs, loot] = await Promise.all([
   run('venues', ['venues.sql', 'venues-backtest.sql']),
   run('rank', ['venues.sql', 'venues-rank-backtest.sql']),
   run('spikes', ['venues.sql', 'venues-spike-backtest.sql']),
@@ -41,6 +43,7 @@ const [venues, rank, spikes, bands, detail, loops, flips, hubs, loot] = await Pr
   run('recipes', ['venues.sql', 'reforge.sql', 'reforge-detail.sql']),
   run('loops', ['loops.sql', 'backtest.sql']),
   run('flips', ['flips.sql', 'flips-backtest.sql']),
+  run('flips', ['flips.sql', 'flips-budget-backtest.sql']) as Promise<unknown> as Promise<BudgetRow[] | null>,
   run('hubs', ['hubs-backtest.sql']),
   run('loot', ['loot.sql']) as Promise<unknown> as Promise<LootDay[] | null>,
 ])
@@ -150,6 +153,29 @@ if (loot) {
 if (flips) {
   console.log('\n8. Flips : acheter dans une devise, revendre dans une autre (retour à la devise de départ compris)')
   show(flips)
+}
+if (budgets) {
+  console.log('\n8 bis. Flips réduits à un budget : les 20 premiers de chaque heure, en unités entières')
+  const hours = new Map<number, BudgetRow[]>()
+  for (const r of budgets) hours.set(r.hour, [...(hours.get(r.hour) ?? []), r])
+  const median = (xs: number[]) => xs.sort((a, b) => a - b)[Math.floor(xs.length / 2)]
+  show([0.5, 1, 5, 10, 25, 50, Infinity].map((budget) => {
+    const picks = [...hours.values()].map((rows) => withinBudget(rows, budget).slice(0, 20))
+    const all = picks.flat()
+    // Même quantité qu'annoncé, aux prix constatés ; sans échange, le flip est perdu.
+    const real = all.map((f) => {
+      if (f.realBuy === null || f.realSell === null || f.realBack === null) return null
+      return (Math.floor(f.qty * f.realSell) * f.realBack) / Math.ceil(f.qty * f.realBuy) - 1
+    })
+    const done = real.filter((g): g is number => g !== null)
+    return {
+      'budget div': budget, cas: all.length, 'flips par heure': all.length / hours.size,
+      'prévu%': 100 * median(all.map((f) => f.gain)), 'constaté%': 100 * median(done),
+      'gagnants%': (100 * done.filter((g) => g > 0).length) / all.length,
+      'mise div': median(all.map((f) => f.stake)), 'div/h prévu': median(all.map((f) => f.divPerHour)),
+      'div/h constaté': median(all.map((f, i) => (real[i] ?? 0) * f.stake)),
+    }
+  }))
 }
 if (hubs) {
   console.log('\n9. Changer une devise : passer par la troisième plutôt que le troc direct')
