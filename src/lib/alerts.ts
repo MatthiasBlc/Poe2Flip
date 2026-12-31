@@ -9,8 +9,8 @@ const HOUR_MS = 3_600_000
 /** Au-delà, les prix sont dits « anciens ». */
 export const STALE_MS = 3 * HOUR_MS
 /**
- * Divines par heure à partir desquelles une affaire mérite une alerte. Sur 14 jours : 10 nouveaux flips
- * et 13 nouvelles ventes par jour environ, dont 87 % et 91 % encore gagnants aux heures suivantes.
+ * Divines par heure à partir desquelles une affaire mérite une alerte. Sur 14 jours : 16 nouveaux flips
+ * et 25 nouvelles ventes par jour environ, dont 87 % et 91 % encore gagnants aux heures suivantes.
  */
 export const ALERT_DIV_H = 5
 /** Une affaire déjà vue n'est annoncée de nouveau qu'après ce délai sans elle. */
