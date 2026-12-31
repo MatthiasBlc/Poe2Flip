@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { fetchFlips, type Flip, type Values } from '@/api/client'
+import { withinBudget } from '@/lib/budget'
 import { formatBig, formatPct, formatQty, shortHub } from '@/lib/format'
 import { ItemIcon, ItemName } from '@/lib/icons'
 import { Price, Rate } from './Price'
@@ -8,6 +9,13 @@ import { Track } from './Track'
 import { field, Info, Lead, Missing, Pill, Table, Td, Th, Warn } from './ui'
 
 const PAGE = 50
+const BUDGET_KEY = 'poeflip.budget'
+
+/** Budget en divines, tel que tapé. Vide, nul ou illisible : sans limite. */
+function readBudget(text: string): number | null {
+  const n = Number(text.trim().replace(',', '.'))
+  return Number.isFinite(n) && n > 0 ? n : null
+}
 
 function CoinsOnly({ flip }: { flip: Flip }) {
   const path = [flip.buyHub, flip.name, flip.sellHub, flip.buyHub]
@@ -27,12 +35,19 @@ function CoinsOnly({ flip }: { flip: Flip }) {
 
 export function FlipTab({ values, league }: { values?: Values; league: string }) {
   const [picked, setPicked] = useState('')
+  const [typed, setTyped] = useState(() => localStorage.getItem(BUDGET_KEY) ?? '')
+  const budget = readBudget(typed)
   const flips = useQuery({ queryKey: ['flips', league], queryFn: () => fetchFlips(league) })
   const category = useMemo(() => new Map((values?.items ?? []).map((i) => [i.id, i.category])), [values])
+  const every = useMemo(() => (flips.data?.items ?? []).filter((f) => !f.pure), [flips.data])
+  const all = useMemo(() => (budget === null ? every : withinBudget(every, budget)), [every, budget])
   if (flips.error) return <p role="alert" className="text-sm text-red-400">Flips indisponibles. {flips.error.message}</p>
   if (!flips.data) return <p className="text-sm text-muted-foreground">Chargement des flips…</p>
 
-  const all = flips.data.items.filter((f) => !f.pure)
+  const type = (text: string) => {
+    setTyped(text)
+    localStorage.setItem(BUDGET_KEY, text)
+  }
   const coins = flips.data.items.find((f) => f.pure)
   const kind = (f: Flip) => category.get(f.itemId) ?? 'Autres'
   const kinds = [...new Set(all.map(kind))].sort((a, b) => a.localeCompare(b))
@@ -52,17 +67,34 @@ export function FlipTab({ values, league }: { values?: Values; league: string })
         N’accepte pas moins bien que ces prix : le gain disparaît vite.
       </Warn>
       {coins && <CoinsOnly flip={coins} />}
-      {all.length > 0 && (
-        <label className="flex items-center gap-2 text-sm text-muted-foreground">
-          Type d’objet
-          <select className={field} value={shown} onChange={(e) => setPicked(e.target.value)}>
-            <option value="">Tous ({all.length})</option>
-            {kinds.map((k) => <option key={k} value={k}>{k} ({all.filter((f) => kind(f) === k).length})</option>)}
-          </select>
-        </label>
+      {every.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+          <span className="flex items-center gap-2">
+            <label className="flex items-center gap-2">
+              <strong className="font-semibold text-foreground">Mon budget</strong>
+              <input
+                className={`${field} w-28 tabular-nums`} inputMode="decimal" placeholder="sans limite"
+                value={typed} onChange={(e) => type(e.target.value)}
+              />
+              <ItemIcon name="Divine Orb" size={18} /><span className="sr-only">en divines</span>
+            </label>
+            <Info>Ta plus grosse mise pour un flip. Les quantités s’y adaptent, en unités entières comme en jeu. Sur 14 jours, environ 8 flips sur 10 étaient gagnants, mais ils rapportaient 30 à 40 % de moins qu’annoncé.</Info>
+          </span>
+          {all.length > 0 && (
+            <label className="flex items-center gap-2">
+              Type d’objet
+              <select className={field} value={shown} onChange={(e) => setPicked(e.target.value)}>
+                <option value="">Tous ({all.length})</option>
+                {kinds.map((k) => <option key={k} value={k}>{k} ({all.filter((f) => kind(f) === k).length})</option>)}
+              </select>
+            </label>
+          )}
+        </div>
       )}
       {all.length === 0 ? (
-        <p className="rounded-xl border border-border bg-card px-5 py-6">Aucun flip rentable cette heure-ci. Reviens après le prochain relevé.</p>
+        <p className="rounded-xl border border-border bg-card px-5 py-6">
+          {every.length > 0 ? 'Aucun flip rentable avec ce budget cette heure-ci.' : 'Aucun flip rentable cette heure-ci. Reviens après le prochain relevé.'}
+        </p>
       ) : (
         <Table
           head={<>
@@ -70,7 +102,7 @@ export function FlipTab({ values, league }: { values?: Values; league: string })
             <Th right info="Ce qu’il te reste en plus une fois revenu à ta monnaie de départ.">Tu gagnes</Th>
             <Th info="Le plus que tu devrais payer.">Achète avec</Th>
             <Th info="Le moins que tu devrais accepter.">Revends contre</Th>
-            <Th right info="Si tu prends 10 % des ventes. Dessous : combien d’objets il faut acheter et revendre en une heure.">Gain / h</Th>
+            <Th right info="Si tu prends au plus 10 % des ventes.Dessous : combien d’objets il faut acheter et revendre en une heure.">Gain / h</Th>
             <Th right info="Valeur des objets à acheter pour obtenir ce gain.">Mise</Th>
             <Th right info="Du côté le moins actif, achat ou revente.">Ventes / h</Th>
             <Th right info="Temps estimé avant que tes deux ordres passent, d’après les offres affichées. Certaines peuvent être fausses.">Attente</Th>
