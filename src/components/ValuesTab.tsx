@@ -3,8 +3,9 @@ import { useQuery } from '@tanstack/react-query'
 import { fetchUniques, type ItemValue, type Values } from '@/api/client'
 import { change, useDisplay } from '@/lib/display'
 import { formatPct, formatQty, shortHub } from '@/lib/format'
+import { hubChange, type Better } from '@/lib/hubs'
 import { ItemIcon, ItemName } from '@/lib/icons'
-import { Price } from './Price'
+import { BetterHub, Price } from './Price'
 import { field, Info, Lead, Missing, Pill, PriceKind, Table, Td, Th } from './ui'
 
 const PAGE = 200
@@ -22,7 +23,7 @@ const Hub = ({ name }: { name: string }) => (
   <span className="inline-flex items-center gap-1.5 whitespace-nowrap"><ItemIcon name={name} size={18} />{shortHub(name)}</span>
 )
 
-function ExchangeTable({ items, hour, steps }: { items: ItemValue[]; hour: string; steps: boolean }) {
+function ExchangeTable({ items, hour, steps, coins }: { items: ItemValue[]; hour: string; steps: boolean; coins: Map<string, Better> }) {
   const [sort, setSort] = useState<Sort>('value')
   const unit = useDisplay().shown[0]
   const rows = useMemo(() => items
@@ -45,12 +46,13 @@ function ExchangeTable({ items, hour, steps }: { items: ItemValue[]; hour: strin
           ))}
           {showSteps && <Th info="Rapport avec l’objet juste en dessous dans la liste.">En vaut</Th>}
           <Th info="Devise où cet objet se vend le plus : c’est elle qui donne la valeur.">Vendu en</Th>
-          <Th info="Devise qui paie au moins 10 % de plus, sur 24 h.">Mieux payé en</Th>
+          <Th info="Devise qui paie au moins 10 % de plus, sur 24 h. Pour divine, chaos et exalted : au moins 5 %, sur 3 h.">Mieux payé en</Th>
         </>}
       >
         {rows.slice(0, PAGE).map((v, i) => {
           const age = Math.round((new Date(hour).getTime() - new Date(v.lastHour).getTime()) / 3_600_000)
           const next = rows[i + 1]
+          const better = coins.get(v.name) ?? (v.topHub && v.topRatio! >= 1.1 ? { hub: v.topHub, gain: v.topRatio! - 1 } : null)
           return (
             <tr key={v.id} className="border-t border-border/50">
               <Td>
@@ -64,8 +66,8 @@ function ExchangeTable({ items, hour, steps }: { items: ItemValue[]; hour: strin
               {showSteps && <Td>{next && <span className="flex items-center gap-1.5 whitespace-nowrap"><strong className="font-semibold tabular-nums">{formatQty(v.div / next.div)} ×</strong><ItemIcon name={next.name} size={20} />{next.name}</span>}</Td>}
               <Td><Hub name={v.hub} /></Td>
               <Td>
-                {v.topHub && v.topRatio! >= 1.1
-                  ? <span className="flex items-center gap-2"><Hub name={v.topHub} /><strong className="font-semibold text-emerald-300">{formatPct(v.topRatio! - 1)}</strong></span>
+                {better
+                  ? <BetterHub better={better} />
                   : <span className="text-xs text-muted-foreground">pas mieux ailleurs</span>}
               </Td>
             </tr>
@@ -88,6 +90,7 @@ export function ValuesTab({ values, league }: { values?: Values; league: string 
     return by
   }, [values])
   const uniqueCategories = useMemo(() => [...new Set((uniques.data ?? []).map((u) => u.category))].sort((a, b) => uniqueLabel(a).localeCompare(uniqueLabel(b))), [uniques.data])
+  const coins = useMemo(() => new Map(values && hubChange(values)?.rows.map((r) => [r.name, r.sell])), [values])
   if (!values) return <p className="text-sm text-muted-foreground">Chargement des prix…</p>
 
   const needle = search.trim().toLowerCase()
@@ -129,7 +132,7 @@ export function ValuesTab({ values, league }: { values?: Values; league: string 
         )}
       </div>
       {uniques.error && <p role="alert" className="text-sm text-red-400">Prix des uniques indisponibles. {uniques.error.message}</p>}
-      {items.length > 0 && <ExchangeTable items={items} hour={values.hour} steps={!needle && picked === COINS} />}
+      {items.length > 0 && <ExchangeTable items={items} hour={values.hour} steps={!needle && picked === COINS} coins={coins} />}
       {asked.length > 0 && (
         <>
           <h2 className="flex items-center gap-2.5 text-xl font-bold">Uniques <PriceKind asked /><Info>Prix demandés dans les annonces (poe.ninja), pas des ventes réelles.</Info></h2>

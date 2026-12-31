@@ -7,10 +7,11 @@ import { computeContents } from '@/lib/contents'
 import { change, useDisplay } from '@/lib/display'
 import { MIN_LISTINGS, forgeEvolutions, specialEvolutions } from '@/lib/evolutions'
 import { formatPct, formatQty, shortHub } from '@/lib/format'
+import { betterHubs } from '@/lib/hubs'
 import { ItemIcon, ItemLink } from '@/lib/icons'
 import { computeRecipes } from '@/lib/recipes'
 import { advised, bestOf, shownGain, usualOf } from '@/lib/venues'
-import { Price, Rate } from './Price'
+import { BetterHub, Price, Rate } from './Price'
 import { Info, Missing, Pill, PriceKind } from './ui'
 
 const TOP = 5
@@ -70,6 +71,7 @@ export function HomeTab({ venues, values, league, go }: {
   const flips = useQuery({ queryKey: ['flips', league], queryFn: () => fetchFlips(league) })
   const unit = useDisplay().shown[0]
   const sells = useMemo(() => advised(venues, 'sell').slice(0, TOP), [venues])
+  const better = useMemo(() => betterHubs(venues, 'sell'), [venues])
   const buys = useMemo(() => advised(venues, 'buy').slice(0, TOP), [venues])
   const bench = useMemo(() => computeRecipes(venues).filter((r) => r.profit > 0).slice(0, 2), [venues])
   const evolutions = useMemo(() => [...specialEvolutions(uniques.data ?? []), ...forgeEvolutions(uniques.data ?? [], venues)]
@@ -144,7 +146,7 @@ export function HomeTab({ venues, values, league, go }: {
         info={`Plus fortes hausses sur 24 h, mesurées en ${shortHub(unit.name)}, parmi les objets qui se vendent beaucoup.`}
       >
         {rising.map((i) => (
-          <Line key={i.id} icon={i.name} name={i.name} detail={<>vaut <Price div={i.div} inline /></>}
+          <Line key={i.id} icon={i.name} name={i.name} detail={<>vaut <Price div={i.div} inline />{better.has(i.name) && <> · <BetterHub better={better.get(i.name)!} /></>}</>}
             mark={<span className="tabular-nums">{formatQty(i.unitsDay)}</span>} value={<Pill tone="up">{formatPct(i.up)}</Pill>} />
         ))}
       </Card>

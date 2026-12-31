@@ -1,5 +1,6 @@
 import type { UniquePrice, Venue } from '@/api/client'
 import { pendingNotes, type Catalog } from '../../server/catalog'
+import { betterHubs, type Better } from './hubs'
 import conditions from '../../server/data/conditions.json'
 import catalog from '../../server/data/uniques-catalog.json'
 
@@ -11,7 +12,7 @@ export const FORGE_CONDITION = 'Verisium Anvil, « Unique Runeforging » débloq
 
 export interface Evolution {
   /** `item` : nom exact de l'objet, null s'il n'est pas connu. */
-  inputs: { label: string; item: string | null }[]
+  inputs: { label: string; item: string | null; better?: Better }[]
   output: string
   /** Nom exact de l'unique obtenu, sans sa base. */
   item: string
@@ -87,6 +88,7 @@ export function forgeEvolutions(uniques: UniquePrice[], venues: Venue[]): Evolut
   // Verisium et Crests se vendent au Currency Exchange : prix payé, avec marge de sécurité.
   const buy = new Map(venues.filter((v) => v.side === 'buy').map((v) =>
     [v.name, v.options.find((o) => o.hubId === v.bestHubId)!.prudent]))
+  const better = betterHubs(venues, 'buy')
   return catalog.forges.flatMap((f) => {
     const input = index.get(`${f.name}|${f.from}`)
     const out = index.get(`${f.name}|${f.to}`)
@@ -100,7 +102,7 @@ export function forgeEvolutions(uniques: UniquePrice[], venues: Venue[]): Evolut
     return [{
       inputs: [
         { label: `1 × ${f.name} (${f.from})`, item: f.name },
-        ...(f.ingredients as [string, number][]).map(([name, qty]) => ({ label: `${qty} × ${name}`, item: name })),
+        ...(f.ingredients as [string, number][]).map(([name, qty]) => ({ label: `${qty} × ${name}`, item: name, better: better.get(name) })),
       ],
       output: `${f.name} (${f.to})`,
       item: f.name,

@@ -25,7 +25,7 @@ npm run db:up       # Postgres 17 dans Docker, 127.0.0.1:5433
 npm run dev         # web sur 5173, API sur 8787, import horaire inclus
 npm run typecheck   # client et serveur
 npm run build
-npm run backtest -- --only venues   # ou rank | spikes | recipes | loops | flips | loot
+npm run backtest -- --only venues   # ou rank | spikes | recipes | loops | flips | hubs | loot
 npm run maj         # données de jeu après un patch : suivre le skill maj-poe2
 npm run fraicheur   # dit quelles données figées sont périmées, sans rien modifier
 ```
@@ -83,6 +83,9 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
 - « Contenu ou boss ? » (`src/lib/bossRuns.ts`) compare d'abord les gains par heure : sessions publiées contre taux de
   drop de boss estimés par des joueurs × prix échangés. À défaut, il compare l'espérance de butin (rareté × prix) des
   objets de boss et du butin général, toujours en confiance faible car elle ignore le temps passé.
+- Partout où une monnaie est plus avantageuse qu'une autre, le montrer avec `BetterHub` (`src/components/Price.tsx`) : vert
+  pour vendre, bleu pour acheter. Objets : mêmes filtres que Vendre et Acheter (`betterHubs`). Entre divine, chaos et
+  exalted : à partir de 5 % d'écart entre prix moyens (`hubChange`, vérifié par `--only hubs`) ; au prix prudent, l'écart disparaît.
 - L'app fournit des données, elle n'en demande pas : pas de saisie à la main des ordres ou du stock du joueur, tant
   qu'aucune API ne permet de les lire.
 - Limite connue : rien ne prouve encore que les ordres du joueur soient exécutés au prix prévu.

@@ -5,9 +5,10 @@ import { fetchLoot, fetchUniques, type Values, type Venue } from '@/api/client'
 import { computeContents, type Content } from '@/lib/contents'
 import { SESSIONS_DATE, SESSIONS_SOURCE } from '@/lib/farmSessions'
 import { formatBig, formatQty, formatShare, oneIn } from '@/lib/format'
+import { betterHubs } from '@/lib/hubs'
 import { ItemIcon, ItemName } from '@/lib/icons'
 import { BossAnswer, BossTable } from './BossVerdict'
-import { Price } from './Price'
+import { BetterHub, Price } from './Price'
 import { field, Info, Lead, Missing, PriceKind, Reliability, ShareBar, Table, Td, Th, Warn } from './ui'
 
 const TOP = 3
@@ -88,6 +89,7 @@ export function LootTab({ venues, values, league }: { venues: Venue[]; values?: 
   const loot = useQuery({ queryKey: ['loot', league], queryFn: () => fetchLoot(league) })
   const contents = useMemo(() => (values && loot.data ? computeContents(venues, uniques.data ?? [], values, loot.data.items, league) : []),
     [venues, uniques.data, values, loot.data, league])
+  const better = useMemo(() => betterHubs(venues, 'sell'), [venues])
   if (loot.error) return <p role="alert" className="text-sm text-red-400">{loot.error.message}</p>
   if (contents.length === 0) return <p className="text-sm text-muted-foreground">Chargement des prix…</p>
 
@@ -143,6 +145,7 @@ export function LootTab({ venues, values, league }: { venues: Venue[]; values?: 
         head={<>
           <Th>Objet</Th>{needle && <Th>Contenu</Th>}<Th right>Prix</Th>
           <Th info="« Payé » : ventes réelles, avec une marge de sécurité. « Demandé » : prix affiché par des vendeurs, à vérifier en jeu.">Type de prix</Th>
+          <Th info="Monnaie qui paie nettement plus que celle où l’objet se vend d’habitude, comme dans l’onglet Vendre.">Mieux payé en</Th>
           <Th right info="Estimée d’après les quantités vendues : GGG ne publie pas les taux de drop. Les uniques ne sont pas estimés.">Rareté estimée</Th>
           <Th right>Part de la valeur</Th><Th>Boss</Th>{noted && <Th>Condition</Th>}
         </>}
@@ -153,6 +156,7 @@ export function LootTab({ venues, values, league }: { venues: Venue[]; values?: 
             {needle && <Td>{r.group}</Td>}
             <Td right>{r.price == null ? <Missing>pas de prix</Missing> : <Price div={r.price} />}</Td>
             <Td>{r.price == null ? <Missing>aucun</Missing> : <PriceKind asked={r.unique} />}</Td>
+            <Td>{!r.unique && better.has(r.name) ? <BetterHub better={better.get(r.name)!} /> : <span className="text-xs text-muted-foreground">{r.unique || r.price == null ? '—' : 'pas mieux ailleurs'}</span>}</Td>
             <Td right>{r.sold ? oneIn(r.sold.unitShare) : <Missing>non estimée</Missing>}</Td>
             <Td right>{r.sold ? <ShareBar share={r.sold.valueShare} label={formatShare(r.sold.valueShare)} /> : <Missing>non comptée</Missing>}</Td>
             <Td>{r.boss ?? <span className="text-muted-foreground">tous</span>}</Td>
