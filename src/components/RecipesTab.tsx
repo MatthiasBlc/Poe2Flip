@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { fetchUniques, type Venue } from '@/api/client'
 import { FORGE_CONDITION, forgeEvolutions, MIN_LISTINGS, NOTES_TO_REVIEW, specialEvolutions } from '@/lib/evolutions'
 import { formatPct, formatQty } from '@/lib/format'
+import { betterHubs } from '@/lib/hubs'
 import { computeRecipes } from '@/lib/recipes'
 import { ItemName } from '@/lib/icons'
 import { EvolutionTable } from './EvolutionTable'
@@ -71,6 +72,7 @@ function UniqueEvolutions({ venues, league }: { venues: Venue[]; league: string 
 function BenchRecipes({ venues }: { venues: Venue[] }) {
   const all = useMemo(() => computeRecipes(venues), [venues])
   const rows = all.filter((r) => r.profit > 0)
+  const [buys, sells] = useMemo(() => [betterHubs(venues, 'buy'), betterHubs(venues, 'sell')], [venues])
   return (
     <Section
       title="Banc de reforge" asked={false}
@@ -80,7 +82,7 @@ function BenchRecipes({ venues }: { venues: Venue[] }) {
       <Warn info="Vérifié sur l’historique de Conquerors of Wraeclast en SC, du 11 au 29 décembre.">Environ 3 recettes sur 4 ont gagné, mais presque toutes très peu.</Warn>
       <Table
         head={<>
-          <Th>Achète 3 ×</Th><Th>Paie avec</Th><Th>Revends 1 ×</Th><Th>Vends contre</Th>
+          <Th>Achète 3 ×</Th><Th info="En bleu : ce que tu paies en moins qu’avec la monnaie habituelle.">Paie avec</Th><Th>Revends 1 ×</Th><Th info="En vert : ce que tu touches en plus qu’avec la monnaie habituelle.">Vends contre</Th>
           <Th right>Marge</Th><Th right>Profit / craft</Th>
           <Th right info="Si tu prends 10 % des ventes.">Profit / h</Th>
           <Th right info="Nombre de crafts que le marché peut absorber en une heure.">Crafts / h</Th>
@@ -89,8 +91,8 @@ function BenchRecipes({ venues }: { venues: Venue[] }) {
       >
         {rows.map((r) => (
           <tr key={r.input} className="border-t border-border/50">
-            <Td><ItemName name={r.input} /></Td><Td><Rate rate={r.buy.rate} hub={r.buy.hub} /></Td>
-            <Td><ItemName name={r.output} /></Td><Td><Rate rate={r.sell.rate} hub={r.sell.hub} /></Td>
+            <Td><ItemName name={r.input} /></Td><Td><Rate rate={r.buy.rate} hub={r.buy.hub} better={buys.get(r.input)} /></Td>
+            <Td><ItemName name={r.output} /></Td><Td><Rate rate={r.sell.rate} hub={r.sell.hub} better={sells.get(r.output)} /></Td>
             <Td right><Pill tone="up">{formatPct(r.margin)}</Pill></Td>
             <Td right><Price div={r.profit} /></Td>
             <Td right><Price div={r.divPerHour} single /></Td>

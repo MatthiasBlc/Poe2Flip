@@ -1,5 +1,6 @@
 import { useDisplay } from '@/lib/display'
-import { formatQty, shortHub } from '@/lib/format'
+import { formatPct, formatQty, shortHub } from '@/lib/format'
+import type { Better } from '@/lib/hubs'
 import { ItemIcon } from '@/lib/icons'
 import { Missing } from './ui'
 
@@ -35,8 +36,20 @@ export function Price({ div, inline, single }: { div: number | null; inline?: bo
   )
 }
 
+/** Monnaie plus avantageuse que les autres : même repère partout, vert pour vendre, bleu pour acheter. */
+export const BetterHub = ({ better: { hub, gain }, only, tight }: { better: Better; only?: 'gain'; tight?: boolean }) => (
+  <span
+    title={gain > 0 ? `Vends contre ${shortHub(hub)} : tu touches plus` : `Paie avec ${shortHub(hub)} : tu dépenses moins`}
+    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-1.5 py-0.5 text-xs font-bold tabular-nums ${
+      gain > 0 ? 'border-emerald-400/40 bg-emerald-400/15 text-emerald-300' : 'border-sky-400/40 bg-sky-400/15 text-sky-300'}`}
+  >
+    {!only && <><ItemIcon name={hub} size={16} /><span className={tight ? 'sr-only sm:not-sr-only' : ''}>{shortHub(hub)}</span></>}
+    <span>{formatPct(gain)}</span>
+  </span>
+)
+
 /** Prix de troc, toujours dans le même ordre : ce qu'on reçoit ou paie, puis pour combien d'objets. */
-export function Rate({ rate, hub, muted }: { rate: number; hub: string; muted?: boolean }) {
+export function Rate({ rate, hub, muted, better }: { rate: number; hub: string; muted?: boolean; better?: Better }) {
   const items = rate >= 1 ? 1 : 1 / rate
   return (
     <span className={`inline-flex flex-col whitespace-nowrap tabular-nums ${muted ? 'text-muted-foreground' : ''}`}>
@@ -45,6 +58,7 @@ export function Rate({ rate, hub, muted }: { rate: number; hub: string; muted?: 
         <ItemIcon name={hub} size={18} />{shortHub(hub)}
       </span>
       <span className="pl-[3.125rem] text-xs text-muted-foreground">pour {formatQty(items)} objet{items >= 2 && 's'}</span>
+      {better && <span className="mt-0.5 pl-[3.125rem]"><BetterHub better={better} only="gain" /></span>}
     </span>
   )
 }

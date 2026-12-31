@@ -1,7 +1,7 @@
 import { MapPin } from 'lucide-react'
 import type { Evolution } from '@/lib/evolutions'
 import { ItemIcon, ItemLink } from '@/lib/icons'
-import { Price } from './Price'
+import { BetterHub, Price } from './Price'
 import { Missing, Table, Td, Th } from './ui'
 
 /** `steps` : montre carte et marche à suivre, inutiles quand elles sont les mêmes partout. */
@@ -34,6 +34,7 @@ export const EvolutionTable = ({ rows, steps }: { rows: Evolution[]; steps?: boo
           <div key={i.label} className="flex items-center gap-2 py-0.5">
             <ItemIcon name={i.item ?? ''} size={24} />
             <span>{i.item ? <ItemLink name={i.item}>{i.label}</ItemLink> : i.label}</span>
+            {i.better && <BetterHub better={i.better} />}
           </div>
         ))}</Td>
         {steps && <>
