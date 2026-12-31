@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util'
 import { pool } from './db'
 import { queryMarket } from './market'
 import catalog from './data/uniques-catalog.json'
-import { withinBudget, type FlipSize } from '../src/lib/budget'
+import { withinBudget, type FlipSize, type HubRate, type Wallet } from '../src/lib/budget'
 import { nextTier } from '../src/lib/reforge'
 import { BOSS_CONTENTS, bossLoot, dailyPrices, minutes, perKill, pickSide, RUNS } from '../src/lib/bossRuns'
 import sessions from './data/farm-sessions.json'
@@ -34,8 +34,10 @@ const opts = { league: values.league, share, recipes }
 type Row = Record<string, unknown>
 const run = (name: string, files: string[]) =>
   values.only && values.only !== name ? null : queryMarket<Row>(files, opts)
-type BudgetRow = FlipSize & { hour: number; realBuy: number | null; realSell: number | null; realBack: number | null }
-const [venues, rank, spikes, bands, detail, loops, flips, budgets, hubs, loot] = await Promise.all([
+type Legs = [buy: number | null, sell: number | null, back: number | null]
+type BudgetRow = FlipSize & { hour: number; real: Legs; late: Legs }
+type RateRow = HubRate & { hour: number; next: number | null }
+const [venues, rank, spikes, bands, detail, loops, flips, budgets, rates, hubs, loot] = await Promise.all([
   run('venues', ['venues.sql', 'venues-backtest.sql']),
   run('rank', ['venues.sql', 'venues-rank-backtest.sql']),
   run('spikes', ['venues.sql', 'venues-spike-backtest.sql']),
@@ -44,6 +46,7 @@ const [venues, rank, spikes, bands, detail, loops, flips, budgets, hubs, loot] =
   run('loops', ['loops.sql', 'backtest.sql']),
   run('flips', ['flips.sql', 'flips-backtest.sql']),
   run('flips', ['flips.sql', 'flips-budget-backtest.sql']) as Promise<unknown> as Promise<BudgetRow[] | null>,
+  run('flips', ['hub-rates-backtest.sql']) as Promise<unknown> as Promise<RateRow[] | null>,
   run('hubs', ['hubs-backtest.sql']),
   run('loot', ['loot.sql']) as Promise<unknown> as Promise<LootDay[] | null>,
 ])
@@ -154,22 +157,37 @@ if (flips) {
   console.log('\n8. Flips : acheter dans une devise, revendre dans une autre (retour à la devise de départ compris)')
   show(flips)
 }
-if (budgets) {
-  console.log('\n8 bis. Flips réduits à un budget : les 20 premiers de chaque heure, en unités entières')
-  const hours = new Map<number, BudgetRow[]>()
-  for (const r of budgets) hours.set(r.hour, [...(hours.get(r.hour) ?? []), r])
+if (budgets && rates) {
+  console.log('\n8 bis. Flips réduits à un budget : les 20 premiers de chaque heure, en unités entières, change préalable compris')
+  const byHour = <T extends { hour: number }>(rows: T[]) => {
+    const map = new Map<number, T[]>()
+    for (const r of rows) map.set(r.hour, [...(map.get(r.hour) ?? []), r])
+    return map
+  }
+  const [hours, changes] = [byHour(budgets), byHour(rates)]
   const median = (xs: number[]) => xs.sort((a, b) => a - b)[Math.floor(xs.length / 2)]
-  show([0.5, 1, 5, 10, 25, 50, Infinity].map((budget) => {
-    const picks = [...hours.values()].map((rows) => withinBudget(rows, budget).slice(0, 20))
-    const all = picks.flat()
+  const wallets: [div: number, chaos: number, exa: number][] =
+    [[0, 5, 50], [0, 10, 0], [0, 0, 150], [0, 8, 80], [1, 0, 0], [5, 0, 0], [10, 0, 0], [10, 50, 500], [Infinity, Infinity, Infinity]]
+  show(wallets.map(([div, chaos, exa]) => {
+    const wallet: Wallet = { 'Divine Orb': div, 'Chaos Orb': chaos, 'Exalted Orb': exa }
+    const all = [...hours].flatMap(([hour, rows]) => withinBudget(rows, wallet, changes.get(hour) ?? []).slice(0, 20))
     // Même quantité qu'annoncé, aux prix constatés ; sans échange, le flip est perdu.
     const real = all.map((f) => {
-      if (f.realBuy === null || f.realSell === null || f.realBack === null) return null
-      return (Math.floor(f.qty * f.realSell) * f.realBack) / Math.ceil(f.qty * f.realBuy) - 1
+      const [buy, sell, back] = f.changes.length > 0 ? f.late : f.real
+      if (buy === null || sell === null || back === null) return null
+      const pay = Math.ceil(f.qty * f.buyRate - 1e-9)
+      let loss = 0
+      for (const c of f.changes) {
+        const r = changes.get(f.hour)!.find((x) => x.from === c.hub && x.to === f.buyHub)!
+        if (r.next === null) return null
+        loss += c.qty * r.rate - Math.floor(c.qty * r.next)
+      }
+      return (Math.floor(f.qty * sell) * back) / Math.ceil(f.qty * buy) - 1 - loss / pay
     })
     const done = real.filter((g): g is number => g !== null)
     return {
-      'budget div': budget, cas: all.length, 'flips par heure': all.length / hours.size,
+      'div + chaos + exa': `${div} + ${chaos} + ${exa}`, 'flips par heure': all.length / hours.size,
+      'avec change%': (100 * all.filter((f) => f.changes.length > 0).length) / all.length,
       'prévu%': 100 * median(all.map((f) => f.gain)), 'constaté%': 100 * median(done),
       'gagnants%': (100 * done.filter((g) => g > 0).length) / all.length,
       'mise div': median(all.map((f) => f.stake)), 'div/h prévu': median(all.map((f) => f.divPerHour)),
