@@ -37,7 +37,8 @@ Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pou
 
 - `server/` : TypeScript lancé par tsx. `main.ts` (API HTTP et import), `collect.ts` (relevés GGG),
   `cleanup.ts` (efface les relevés d'une ligue terminée, 48 relevés après sa disparition et une fois la suivante lancée),
-  `market.ts` (exécute les fichiers SQL), `web.ts` (mot de passe et interface compilée), `backtest.ts`.
+  `views.ts` (calcule toutes les vues dès l'arrivée d'un relevé), `market.ts` (exécute les fichiers SQL),
+  `web.ts` (mot de passe et interface compilée), `backtest.ts`.
 - `server/sql/` : le calcul. `base.sql`, puis `venues.sql`, puis `venues-live.sql` (affichage) ou
   `venues-*backtest.sql`. `venues.sql` est partagé : le modifier change l'affichage et le backtest.
 - `server/data/` : `conditions.json`, `farm-sessions.json` et `boss-runs.json` s'écrivent à la main ; `uniques-catalog.json`
@@ -77,12 +78,16 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
   main, une seule ligue), puis la valeur moyenne d'un objet de butin (`src/lib/lootIndex.ts`), où la part de
   chaque objet dans les quantités échangées remplace le taux de drop. Cette valeur ignore la monnaie brute et
   ne prédit pas le gain par heure.
+- L'interrupteur « Avec les données non fiables » de Farm retire du classement les gains publiés par des joueurs et les
+  estimations de fiabilité faible : il ne reste que la valeur d'un objet, d'après les ventes réelles. Allumé par défaut.
 - À l'écran, l'essentiel se lit d'un coup d'œil : peu de texte, détail dans `Info`, avertissement qui change une
   décision dans `Warn`, mêmes colonnes d'un bloc à l'autre, donnée absente marquée par `Missing` (`src/components/ui.tsx`).
   Dire « Payé » / « Demandé » et « ventes », jamais « prudent » ni « échangé ».
 - « Contenu ou boss ? » (`src/lib/bossRuns.ts`) compare d'abord les gains par heure : sessions publiées contre taux de
   drop de boss estimés par des joueurs × prix échangés. À défaut, il compare l'espérance de butin (rareté × prix) des
   objets de boss et du butin général, toujours en confiance faible car elle ignore le temps passé.
+- Alertes (`src/lib/alerts.ts`) : notifications du navigateur, app ouverte dans un onglet. Seuil de 5 div par heure,
+  une affaire n'est annoncée qu'à son apparition (12 h sans elle). Discord reporté par Matthias.
 - Partout où une monnaie est plus avantageuse qu'une autre, le montrer avec `BetterHub` (`src/components/Price.tsx`) : vert
   pour vendre, bleu pour acheter. Objets : mêmes filtres que Vendre et Acheter (`betterHubs`). Entre divine, chaos et
   exalted : à partir de 5 % d'écart entre prix moyens (`hubChange`, vérifié par `--only hubs`) ; au prix prudent, l'écart disparaît.
@@ -94,6 +99,7 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
 
 - Tout fichier de `server/data/` porte sa date (`checkedAt` ou `fetchedAt`) et, s'il en dépend, sa `league` : l'app les
   affiche en bas de page (`src/components/DataAge.tsx`) et `npm run fraicheur` les contrôle.
-- L'API garde chaque vue en cache par heure. `npm run dev` redémarre quand le SQL change ; sinon,
-  relancer l'API à la main.
+- L'API sert des vues calculées d'avance (`server/views.ts`) : une nouvelle vue s'ajoute à `VIEWS`, sinon l'app attend
+  son calcul à l'ouverture. L'heure précédente reste servie jusqu'à ce que tout soit prêt.
+  `npm run dev` redémarre quand le SQL change ; sinon, relancer l'API à la main.
 - GGG ne publie aucun taux de drop : ne pas présenter le classement Farm comme un gain par heure.

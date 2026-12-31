@@ -3,15 +3,27 @@ import { BOSS_DATE, BOSS_SOURCES, type BossChoice } from '@/lib/bossRuns'
 import { formatQty, formatShare } from '@/lib/format'
 import { ItemName } from '@/lib/icons'
 import { Price } from './Price'
-import { Info, Missing, Reliability, ShareBar, Table, Td, Th } from './ui'
+import { Info, Missing, ShareBar, Table, Td, Th } from './ui'
 
-const ANSWER = { contenu: 'Le contenu', boss: 'Le boss', serré: 'Trop serré' }
+const NAME = { contenu: 'Le contenu', boss: 'Le boss' }
+const WHY = {
+  sure: 'Gains par heure connus des deux côtés : le même gagne aussi avec des hypothèses défavorables.',
+  heure: 'Gains par heure connus des deux côtés, mais le résultat peut basculer.',
+  butin: 'Il manque des gains par heure : seule la valeur du butin est comparée, sans le temps passé.',
+}
 
 /** Réponse courte, pour la fiche d'un contenu et le tableau de détail. */
 export function BossAnswer({ bosses: b }: { bosses: BossChoice }) {
   if (b.included) return <span title={`${b.included} termine le contenu : les deux se font ensemble.`}>Boss compris</span>
   if (b.side === null) return <Missing>impossible à dire</Missing>
-  return <span className="inline-flex items-center gap-1.5 whitespace-nowrap">{ANSWER[b.side]}{b.side !== 'serré' && <Reliability level={b.confidence!} />}</span>
+  if (b.side === 'serré') return <span>Trop serré</span>
+  const sure = b.confidence !== 'faible'
+  return (
+    <span className="whitespace-nowrap" title={WHY[sure ? 'sure' : b.basis!]}>
+      {sure ? NAME[b.side] : `Plutôt ${NAME[b.side].toLowerCase()}`},{' '}
+      <span className={sure ? 'text-emerald-300' : 'text-amber-300'}>{sure ? 'assez sûr' : 'à confirmer'}</span>
+    </span>
+  )
 }
 
 const PerHour = ({ div }: { div: number }) => (
@@ -26,7 +38,7 @@ export function BossTable({ contents }: { contents: Content[] }) {
     <section className="mt-4 flex flex-col gap-3">
       <h2 className="flex items-center gap-2 text-xl font-bold">
         Contenu ou boss ?
-        <Info>Les gains par heure décident quand ils sont connus des deux côtés. Sinon, c’est la part des boss dans le butin, qui ignore le temps passé : fiabilité toujours faible.</Info>
+        <Info>Les gains par heure décident quand ils sont connus des deux côtés. Sinon, c’est la part des boss dans le butin, qui ignore le temps passé : la réponse reste toujours « à confirmer ».</Info>
       </h2>
       <Table
         head={<>

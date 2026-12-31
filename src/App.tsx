@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Skull } from 'lucide-react'
 import { fetchLeagues, fetchUniques, fetchValues, fetchVenues } from './api/client'
+import { AlertButton } from './components/AlertButton'
 import { CurrencyPicker } from './components/CurrencyPicker'
 import { DataAge } from './components/DataAge'
 import { FlipTab } from './components/FlipTab'
@@ -12,6 +13,7 @@ import { RecipesTab } from './components/RecipesTab'
 import { ValuesTab } from './components/ValuesTab'
 import { VenuesTab } from './components/VenuesTab'
 import { field } from './components/ui'
+import { STALE_MS } from './lib/alerts'
 import { DisplayProvider } from './lib/display'
 import { IconProvider, ItemIcon } from './lib/icons'
 import { TABS, type Tab } from './lib/tabs'
@@ -66,7 +68,7 @@ export default function App() {
   // Un digest couvre une heure entière : on affiche sa fin.
   const until = venues.data && new Date(new Date(venues.data.hour).getTime() + 3_600_000)
 
-  const fresh = until && Date.now() - until.getTime() < 3 * 3_600_000
+  const fresh = until && Date.now() - until.getTime() < STALE_MS
 
   return (
     <IconProvider values={values.data} uniques={uniques.data}>
@@ -94,6 +96,7 @@ export default function App() {
               </span>
             </span>
           )}
+          <AlertButton league={league} />
           <CurrencyPicker />
           <select aria-label="Ligue" className={field} value={league ?? ''} onChange={(e) => pickLeague(e.target.value)}>
             {leagues.data?.map((name) => (
