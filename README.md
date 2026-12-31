@@ -41,6 +41,10 @@ Au premier lancement, l'application importe les 14 derniers jours d'échanges, c
 minutes. Recharge la page une fois l'import terminé. Tant que `npm run dev` tourne, chaque nouvelle
 heure est importée automatiquement.
 
+Quand une nouvelle ligue est lancée, les relevés de la précédente sont effacés de la base, environ deux
+jours après sa disparition des données de GGG. Les ligues permanentes
+(Standard, Hardcore, Early Access) ne sont pas importées.
+
 Les fois suivantes, `npm run db:up` puis `npm run dev` suffisent. Les heures manquantes sont
 rattrapées, dans la limite de 14 jours.
 

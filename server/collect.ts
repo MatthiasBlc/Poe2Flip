@@ -4,6 +4,7 @@
 // « npm run dev » lance aussi l'import automatique de chaque nouvelle heure.
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { cleanLeagues, PERMANENT } from './cleanup'
 import { migrate, pool } from './db'
 import { loadGoldFees } from './gold'
 
@@ -51,8 +52,8 @@ async function fetchHour(id: number): Promise<Digest | null> {
 }
 
 async function saveHour(id: number, digest: Digest): Promise<void> {
-  // Les ligues privées portent un suffixe « (PL12345) ».
-  const markets = digest.markets.filter((m) => !/\(PL\d+\)$/.test(m.league))
+  // Seules comptent les ligues temporaires. Les privées portent un suffixe « (PL12345) ».
+  const markets = digest.markets.filter((m) => !/\(PL\d+\)$/.test(m.league) && !PERMANENT.test(m.league))
   const col = (field: keyof Market, side: 0 | 1) =>
     markets.map((m) => (m[field] as Pair)[m.market_pair[side]] ?? 0)
 
@@ -145,11 +146,12 @@ async function fillNames(): Promise<void> {
   console.log(`${known.length}/${rows.length} nom(s) d'objet résolu(s)`)
 }
 
-/** Importe les heures manquantes, puis complète noms et taxes. */
+/** Importe les heures manquantes, complète noms et taxes, puis efface les ligues inutiles. */
 export async function sync(days: number): Promise<void> {
   await catchUp(days)
   await fillNames()
   await loadGoldFees()
+  await cleanLeagues()
 }
 
 /** Synchronise tout de suite, puis après chaque heure pile. Ne rend jamais la main. */

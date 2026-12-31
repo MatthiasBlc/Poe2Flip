@@ -18,12 +18,7 @@ import { TABS, type Tab } from './lib/tabs'
 import conditions from '../server/data/conditions.json'
 import catalog from '../server/data/uniques-catalog.json'
 
-const PERMANENT = ['Standard', 'Hardcore', 'Early Access', 'HC Early Access']
-const isHardcore = (league: string) => league === 'Hardcore' || league.startsWith('HC ')
-const LEAGUE_GROUPS = [
-  ['Ligue en cours', (l: string) => !PERMANENT.includes(l)],
-  ['Permanentes', (l: string) => PERMANENT.includes(l)],
-] as const
+const isHardcore = (league: string) => league.startsWith('HC ')
 const LEAGUE_KEY = 'poeflip.ligue'
 const EMBLEMS: Record<string, string> = conditions.leagueEmblems
 
@@ -101,12 +96,8 @@ export default function App() {
           )}
           <CurrencyPicker />
           <select aria-label="Ligue" className={field} value={league ?? ''} onChange={(e) => pickLeague(e.target.value)}>
-            {LEAGUE_GROUPS.map(([label, match]) => (
-              <optgroup key={label} label={label}>
-                {leagues.data?.filter(match).map((name) => (
-                  <option key={name} value={name}>{isHardcore(name) ? 'HC' : 'SC'} · {name.replace(/^HC /, '')}</option>
-                ))}
-              </optgroup>
+            {leagues.data?.map((name) => (
+              <option key={name} value={name}>{isHardcore(name) ? 'HC' : 'SC'} · {name.replace(/^HC /, '')}</option>
             ))}
           </select>
         </div>

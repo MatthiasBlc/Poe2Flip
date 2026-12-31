@@ -36,6 +36,7 @@ Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pou
 ## Architecture
 
 - `server/` : TypeScript lancé par tsx. `main.ts` (API HTTP et import), `collect.ts` (relevés GGG),
+  `cleanup.ts` (efface les relevés d'une ligue terminée, 48 relevés après sa disparition et une fois la suivante lancée),
   `market.ts` (exécute les fichiers SQL), `web.ts` (mot de passe et interface compilée), `backtest.ts`.
 - `server/sql/` : le calcul. `base.sql`, puis `venues.sql`, puis `venues-live.sql` (affichage) ou
   `venues-*backtest.sql`. `venues.sql` est partagé : le modifier change l'affichage et le backtest.
@@ -60,6 +61,7 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
 ## Décisions prises
 
 - Postgres plutôt que SQLite.
+- Matthias ne joue que dans les ligues temporaires : Standard, Hardcore et Early Access ne sont ni importées ni gardées.
 - Le cœur est le choix de la bonne devise pour **un seul ordre** (vendre ou acheter). Les boucles
   d'arbitrage ont été écartées : trop coûteuses en or, ou fondées sur des pics qui disparaissent.
   Elles ne restent que dans le backtest.
