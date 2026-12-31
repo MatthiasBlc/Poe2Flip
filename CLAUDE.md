@@ -83,6 +83,8 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
 - « Contenu ou boss ? » (`src/lib/bossRuns.ts`) compare d'abord les gains par heure : sessions publiées contre taux de
   drop de boss estimés par des joueurs × prix échangés. À défaut, il compare l'espérance de butin (rareté × prix) des
   objets de boss et du butin général, toujours en confiance faible car elle ignore le temps passé.
+- Alertes (`src/lib/alerts.ts`) : notifications du navigateur, app ouverte dans un onglet. Seuil de 5 div par heure,
+  une affaire n'est annoncée qu'à son apparition (12 h sans elle). Discord reporté par Matthias.
 - L'app fournit des données, elle n'en demande pas : pas de saisie à la main des ordres ou du stock du joueur, tant
   qu'aucune API ne permet de les lire.
 - Limite connue : rien ne prouve encore que les ordres du joueur soient exécutés au prix prévu.
