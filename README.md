@@ -22,6 +22,10 @@ Elle tourne sur ta machine ou sur un serveur, et son interface est en français.
 
 Dans Vendre et Acheter, déplie un objet pour comparer toutes les devises.
 
+Le bouton « Activer les alertes » envoie une notification du navigateur quand un nouveau flip ou une nouvelle
+vente rapporte au moins 5 divines par heure, ou quand les prix ne se mettent plus à jour. L'app doit rester
+ouverte dans un onglet.
+
 ## Installation
 
 Il faut [Node.js](https://nodejs.org) (testé avec la version 22) et
