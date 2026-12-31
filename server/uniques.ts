@@ -39,11 +39,19 @@ async function fetchType(league: string, type: string): Promise<UniquePrice[]> {
 
 const cache = new Map<string, { at: number; body: Promise<UniquePrice[]> }>()
 
+/** Au-delà de 30 min, rend encore les anciens prix pendant que les nouveaux arrivent. */
 export function uniquePrices(league: string): Promise<UniquePrice[]> {
   const hit = cache.get(league)
   if (hit && Date.now() - hit.at < TTL_MS) return hit.body
   const body = Promise.all(TYPES.map((t) => fetchType(league, t))).then((all) => all.flat())
-  body.catch(() => cache.delete(league))
-  cache.set(league, { at: Date.now(), body })
-  return body
+  const at = Date.now()
+  if (!hit) {
+    body.catch(() => cache.delete(league))
+    cache.set(league, { at, body })
+    return body
+  }
+  hit.at = at // un seul appel à la fois
+  // En échec, les anciens prix restent et la demande suivante réessaie.
+  body.then(() => cache.set(league, { at, body }), () => { hit.at = 0 })
+  return hit.body
 }
