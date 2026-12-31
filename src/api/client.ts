@@ -1,4 +1,5 @@
 import type { LootDay } from '@/lib/lootIndex'
+import type { HubRate } from '@/lib/budget'
 
 export type Side = 'sell' | 'buy'
 
@@ -104,8 +105,8 @@ export interface Track {
 export interface Values {
   hour: string
   items: ItemValue[]
-  /** Taux de troc direct entre divine, chaos et exalted. */
-  direct: { from: string; to: string; rate: number }[]
+  /** Troc direct entre divine, chaos et exalted : taux moyen, puis avec marge de sécurité. */
+  direct: HubRate[]
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {

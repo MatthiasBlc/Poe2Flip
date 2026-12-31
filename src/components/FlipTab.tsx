@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { fetchFlips, type Flip, type Values } from '@/api/client'
-import { withinBudget } from '@/lib/budget'
+import { withinBudget, type Change, type Wallet } from '@/lib/budget'
 import { formatBig, formatPct, formatQty, shortHub } from '@/lib/format'
 import { ItemIcon, ItemName } from '@/lib/icons'
 import { Price, Rate } from './Price'
@@ -11,11 +11,30 @@ import { field, Info, Lead, Missing, Pill, Table, Td, Th, Warn } from './ui'
 const PAGE = 50
 const BUDGET_KEY = 'poeflip.budget'
 
-/** Budget en divines, tel que tapé. Vide, nul ou illisible : sans limite. */
-function readBudget(text: string): number | null {
-  const n = Number(text.trim().replace(',', '.'))
-  return Number.isFinite(n) && n > 0 ? n : null
+const COINS = [['Divine Orb', 'divines'], ['Chaos Orb', 'chaos'], ['Exalted Orb', 'exalted']] as const
+
+/** Unités de chaque monnaie. Une première version gardait un seul nombre, en divines. */
+function readWallet(): Wallet {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(BUDGET_KEY) ?? 'null')
+    if (typeof saved === 'number') return { 'Divine Orb': Math.floor(saved) }
+    if (saved && typeof saved === 'object') {
+      return Object.fromEntries(Object.entries(saved).filter(([, n]) => Number.isSafeInteger(n) && n > 0))
+    }
+  } catch { /* réglage illisible : sans limite */ }
+  return {}
 }
+
+const ChangeFirst = ({ changes }: { changes: Change[] }) => (
+  <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 pl-[3.125rem] text-xs font-semibold text-amber-300">
+    Change d’abord
+    {changes.map((c) => (
+      <span key={c.hub} className="flex items-center gap-1 whitespace-nowrap">
+        {formatQty(c.qty)}<ItemIcon name={c.hub} size={14} /><span className="sr-only">{shortHub(c.hub)}</span>
+      </span>
+    ))}
+  </span>
+)
 
 function CoinsOnly({ flip }: { flip: Flip }) {
   const path = [flip.buyHub, flip.name, flip.sellHub, flip.buyHub]
@@ -35,18 +54,20 @@ function CoinsOnly({ flip }: { flip: Flip }) {
 
 export function FlipTab({ values, league }: { values?: Values; league: string }) {
   const [picked, setPicked] = useState('')
-  const [typed, setTyped] = useState(() => localStorage.getItem(BUDGET_KEY) ?? '')
-  const budget = readBudget(typed)
+  const [wallet, setWallet] = useState(readWallet)
+  const limited = Object.values(wallet).some((n) => n > 0)
   const flips = useQuery({ queryKey: ['flips', league], queryFn: () => fetchFlips(league) })
   const category = useMemo(() => new Map((values?.items ?? []).map((i) => [i.id, i.category])), [values])
   const every = useMemo(() => (flips.data?.items ?? []).filter((f) => !f.pure), [flips.data])
-  const all = useMemo(() => (budget === null ? every : withinBudget(every, budget)), [every, budget])
+  const all = useMemo<(Flip & { changes?: Change[] })[]>(
+    () => (limited ? withinBudget(every, wallet, values?.direct ?? []) : every), [every, wallet, limited, values])
   if (flips.error) return <p role="alert" className="text-sm text-red-400">Flips indisponibles. {flips.error.message}</p>
   if (!flips.data) return <p className="text-sm text-muted-foreground">Chargement des flips…</p>
 
-  const type = (text: string) => {
-    setTyped(text)
-    localStorage.setItem(BUDGET_KEY, text)
+  const own = (hub: string, text: string) => {
+    const next = { ...wallet, [hub]: Number(text.replace(/\D/g, '').slice(0, 7)) }
+    setWallet(next)
+    localStorage.setItem(BUDGET_KEY, JSON.stringify(next))
   }
   const coins = flips.data.items.find((f) => f.pure)
   const kind = (f: Flip) => category.get(f.itemId) ?? 'Autres'
@@ -69,16 +90,19 @@ export function FlipTab({ values, league }: { values?: Values; league: string })
       {coins && <CoinsOnly flip={coins} />}
       {every.length > 0 && (
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-          <span className="flex items-center gap-2">
-            <label className="flex items-center gap-2">
-              <strong className="font-semibold text-foreground">Mon budget</strong>
-              <input
-                className={`${field} w-28 tabular-nums`} inputMode="decimal" placeholder="sans limite"
-                value={typed} onChange={(e) => type(e.target.value)}
-              />
-              <ItemIcon name="Divine Orb" size={18} /><span className="sr-only">en divines</span>
-            </label>
-            <Info>Ta plus grosse mise pour un flip. Les quantités s’y adaptent, en unités entières comme en jeu. Sur 14 jours, environ 8 flips sur 10 étaient gagnants, mais ils rapportaient 30 à 40 % de moins qu’annoncé.</Info>
+          <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <strong className="font-semibold text-foreground">Mon budget</strong>
+            {COINS.map(([hub, label]) => (
+              <label key={hub} className="flex items-center gap-1.5">
+                <input
+                  className={`${field} w-16 text-right tabular-nums`} inputMode="numeric" aria-label={`Budget en ${label}`} placeholder="0"
+                  value={wallet[hub] || ''} onChange={(e) => own(hub, e.target.value)}
+                />
+                <ItemIcon name={hub} size={18} />
+              </label>
+            ))}
+            {!limited && <span>sans limite</span>}
+            <Info>Ce que tu veux miser sur un flip. S’il faut changer une monnaie avant d’acheter, son coût est déduit du gain. Sur 14 jours : avec du chaos et des exalted, 9 flips sur 10 gagnants ; avec des divines seules, 3 sur 4, et souvent moitié moins de gain qu’annoncé.</Info>
           </span>
           {all.length > 0 && (
             <label className="flex items-center gap-2">
@@ -106,7 +130,7 @@ export function FlipTab({ values, league }: { values?: Values; league: string })
             <Th right info="Valeur des objets à acheter pour obtenir ce gain.">Mise</Th>
             <Th right info="Du côté le moins actif, achat ou revente.">Ventes / h</Th>
             <Th right info="Temps estimé avant que tes deux ordres passent, d’après les offres affichées. Certaines peuvent être fausses.">Attente</Th>
-            <Th right info="Taxe en or pour gagner 1 divine avec les deux ordres, non déduite du gain. Dessous : l’or en plus si tu rechanges ensuite vers ta monnaie de départ.">Or par div</Th>
+            <Th right info="Taxe en or pour gagner 1 divine avec les deux ordres, non déduite du gain. Dessous : l’or en plus si tu rechanges ensuite vers la monnaie d’achat. L’or d’un change avant l’achat n’est pas compté.">Or par div</Th>
           </>}
         >
           {rows.slice(0, PAGE).map((f) => {
@@ -115,7 +139,10 @@ export function FlipTab({ values, league }: { values?: Values; league: string })
               <tr key={f.itemId} className="border-t border-border/50">
                 <Td><ItemName name={f.name} /><span className="block pl-[2.375rem] text-xs text-muted-foreground">{kind(f)}</span></Td>
                 <Td right><Pill tone="up">{formatPct(f.gain)}</Pill></Td>
-                <Td><Rate rate={f.buyRate} hub={f.buyHub} /></Td>
+                <Td>
+                  <Rate rate={f.buyRate} hub={f.buyHub} />
+                  {f.changes && f.changes.length > 0 && <ChangeFirst changes={f.changes} />}
+                </Td>
                 <Td><Rate rate={f.sellRate} hub={f.sellHub} /></Td>
                 <Td right>
                   <Price div={f.divPerHour} single />

@@ -44,8 +44,10 @@ export async function itemValues(league: string, hour: Date) {
     queryMarket<Row>(['values.sql'], { league, share: 0.1, since }),
     // Troc direct entre les trois devises : le taux chaos/exalted n'est pas exactement
     // celui qu'on déduit en passant par la divine.
-    pool.query<{ from: string; to: string; rate: number }>(
-      `SELECT a.name AS "from", b.name AS "to", sum(vol_to)::float8 / sum(vol_from)::float8 AS rate
+    pool.query<{ from: string; to: string; rate: number; safe: number }>(
+      `SELECT a.name AS "from", b.name AS "to", sum(vol_to)::float8 / sum(vol_from)::float8 AS rate,
+              -- Avec la marge de sécurité de flips.sql.
+              avg(rate_avg * 0.75 + rate_worst * 0.25)::float8 AS safe
        FROM edges JOIN items a ON a.id = from_id JOIN items b ON b.id = to_id
        WHERE league_id = (SELECT id FROM leagues WHERE name = $1) AND hour > $2::timestamptz - interval '3 hours'
          AND a.name = ANY($3) AND b.name = ANY($3) GROUP BY 1, 2`,

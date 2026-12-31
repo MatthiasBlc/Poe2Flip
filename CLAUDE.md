@@ -69,8 +69,9 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
 - L'onglet Flip (demandé par Matthias) montre l'achat-revente d'un **objet** entre deux devises, seulement au-delà de 10 % de
   gain aux prix prudents, retour à la devise de départ compris, et hors pics de prix (`server/sql/flips.sql`). Entre
   devises seules, le backtest perd : l'onglet n'affiche que le résultat du meilleur tour, pour information.
-- « Mon budget » (Flip, `src/lib/budget.ts`) réduit les quantités au lieu de masquer les grosses mises, compte l'arrondi
-  aux unités entières et reclasse par gain par heure. Vérifié par `--only flips` (tableau 8 bis). Réglage gardé dans le navigateur.
+- « Mon budget » (Flip, `src/lib/budget.ts`) en divine, chaos et exalted, réduit les quantités au lieu de masquer les grosses
+  mises et reclasse par gain par heure. Il compte l'arrondi aux unités entières et le change à faire avant l'achat, et écarte
+  un flip qui perdrait avec une seule unité reçue de moins. Vérifié par `--only flips` (tableau 8 bis). Réglage gardé dans le navigateur.
 - Le classement se fait en divines gagnées par heure (10 % du volume), et non en pourcentage.
 - Le gain en % oppose le prix retenu au prix **moyen** de la devise habituelle, jamais deux prix prudents. Les gros
   pourcentages viennent d'objets valant moins d'un chaos : vrais échanges, mais environ 0,1 div par heure. Toujours
