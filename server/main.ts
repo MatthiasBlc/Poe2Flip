@@ -2,7 +2,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
 import { watch } from './collect'
 import { migrate } from './db'
-import { BadRequest, leagues, refreshViews, uniques, view } from './views'
+import { BadRequest, leagues, refreshViews, track, uniques, view } from './views'
 import { guard, loadAssets, send, type Asset } from './web'
 
 const PORT = Number(process.env.PORT ?? 8787)
@@ -19,6 +19,7 @@ async function route(req: IncomingMessage): Promise<unknown> {
     case 'GET /api/leagues': return leagues()
     case 'GET /api/venues': return view('venues', league())
     case 'GET /api/flips': return view('flips', league())
+    case 'GET /api/track': return track(league())
     case 'GET /api/values': return view('values', league())
     case 'GET /api/loot': return view('loot', league())
     case 'GET /api/uniques': return uniques(league())

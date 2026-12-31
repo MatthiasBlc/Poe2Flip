@@ -6,6 +6,7 @@ import { formatPct, formatQty, shortHub } from '@/lib/format'
 import { ItemIcon, ItemLink } from '@/lib/icons'
 import { advised, bestOf, shownGain, usualOf } from '@/lib/venues'
 import { Price, Rate } from './Price'
+import { Track } from './Track'
 import { Lead, Missing, Pill, Table, Td, Th, field } from './ui'
 
 const PAGE = 50
@@ -67,7 +68,7 @@ function Gain({ venue }: { venue: Venue }) {
   return venue.side === 'sell' ? <Pill tone="up">{formatPct(gain)}</Pill> : <Pill tone="save">{formatPct(-gain)}</Pill>
 }
 
-export function VenuesTab({ side, venues }: { side: Side; venues: Venue[] }) {
+export function VenuesTab({ side, venues, league }: { side: Side; venues: Venue[]; league: string }) {
   const [search, setSearch] = useState('')
   const [minPerHour, setMinPerHour] = useState(10)
   const [open, setOpen] = useState<number | null>(null)
@@ -83,11 +84,14 @@ export function VenuesTab({ side, venues }: { side: Side; venues: Venue[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <Lead info="Prix tirés de ventes réelles, pas des offres affichées. En tête : ce qui rapporte le plus par heure. Rien ne garantit que ton ordre passe à ce prix.">
-        {sell
-          ? <>La devise qui <strong className="text-emerald-300">paie le mieux</strong> chaque objet.</>
-          : <>La devise avec laquelle chaque objet <strong className="text-sky-300">coûte le moins</strong>.</>}
-      </Lead>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+        <Lead info="Prix tirés de ventes réelles, pas des offres affichées. En tête : ce qui rapporte le plus par heure. Rien ne garantit que ton ordre passe à ce prix.">
+          {sell
+            ? <>La devise qui <strong className="text-emerald-300">paie le mieux</strong> chaque objet.</>
+            : <>La devise avec laquelle chaque objet <strong className="text-sky-300">coûte le moins</strong>.</>}
+        </Lead>
+        <Track tab={side} league={league} />
+      </div>
       <div className="flex flex-wrap items-center gap-4">
         <input
           className={`${field} w-72`} placeholder="Chercher un objet" aria-label="Chercher un objet"

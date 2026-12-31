@@ -20,6 +20,9 @@ Elle tourne sur ta machine ou sur un serveur, et son interface est en français.
 | **Acheter** | La devise avec laquelle un objet coûte le moins cher. |
 | **Valeurs** | La valeur de chaque objet et son évolution sur 24 h et 7 jours. |
 
+Flip, Vendre et Acheter indiquent la part de leurs conseils des 7 derniers jours qui auraient été gagnants, d'après les
+ventes réelles des heures suivantes.
+
 Dans Vendre et Acheter, déplie un objet pour comparer toutes les devises.
 
 Le bouton « Activer les alertes » envoie une notification du navigateur quand un nouveau flip ou une nouvelle

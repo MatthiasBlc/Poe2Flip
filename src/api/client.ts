@@ -87,6 +87,20 @@ export interface Flip {
   goldBackPerDiv: number | null
 }
 
+/** Ce que les 20 premiers conseils de chaque heure ont donné ensuite, sur 7 jours. */
+export interface Track {
+  tab: 'flip' | Side
+  cases: number
+  /** Heures avec au moins un conseil vérifié. */
+  hours: number
+  /** Part de conseils gagnants ; un conseil resté sans vente compte comme perdu. */
+  won: number
+  won24h: number | null
+  /** Gain ou économie, médianes : annoncé, puis constaté. */
+  planned: number
+  actual: number
+}
+
 export interface Values {
   hour: string
   items: ItemValue[]
@@ -107,6 +121,8 @@ export const fetchLeagues = () => request<string[]>('/leagues')
 export const fetchVenues = (league: string) =>
   request<{ hour: string; items: Venue[] }>(`/venues${q(league)}`)
 export const fetchFlips = (league: string) => request<{ hour: string; items: Flip[] }>(`/flips${q(league)}`)
+/** null tant que le premier bilan n'est pas prêt. */
+export const fetchTrack = (league: string) => request<{ hour: string; items: Track[] } | null>(`/track${q(league)}`)
 export const fetchValues = (league: string) => request<Values>(`/values${q(league)}`)
 export const fetchLoot = (league: string) => request<{ hour: string; items: LootDay[] }>(`/loot${q(league)}`)
 export const fetchUniques = (league: string) => request<UniquePrice[]>(`/uniques${q(league)}`)
