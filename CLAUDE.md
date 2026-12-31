@@ -1,6 +1,6 @@
 # PoeFlip
 
-Application web locale (interface en français) qui aide à échanger au mieux sur le Currency Exchange
+Application web (interface en français), en local ou en ligne derrière un mot de passe, qui aide à échanger au mieux sur le Currency Exchange
 de Path of Exile 2.
 
 **But :** trouver des échanges réellement rentables, prouvés sur des trades exécutés et non sur les
@@ -36,12 +36,14 @@ Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pou
 ## Architecture
 
 - `server/` : TypeScript lancé par tsx. `main.ts` (API HTTP et import), `collect.ts` (relevés GGG),
-  `market.ts` (exécute les fichiers SQL), `backtest.ts`.
+  `market.ts` (exécute les fichiers SQL), `web.ts` (mot de passe et interface compilée), `backtest.ts`.
 - `server/sql/` : le calcul. `base.sql`, puis `venues.sql`, puis `venues-live.sql` (affichage) ou
   `venues-*backtest.sql`. `venues.sql` est partagé : le modifier change l'affichage et le backtest.
 - `server/data/` : `conditions.json`, `farm-sessions.json` et `boss-runs.json` s'écrivent à la main ; `uniques-catalog.json`
   et `gold-fees.json` sont générés.
 - `src/` : React, Tailwind, React Query. Alias `@/` vers `src/`.
+- `docker/` et `.github/workflows/deploy.yml` : mise en ligne à chaque fusion dans `master` (registre privé, Portainer,
+  Traefik). Le dépôt est public : adresse, mots de passe et clés restent dans les secrets GitHub.
 - `archive/2026-06/` : ancienne interface, pour mémoire. `memory/` et `docs/` datent aussi de juin
   2026 et décrivent en partie cette ancienne approche.
 

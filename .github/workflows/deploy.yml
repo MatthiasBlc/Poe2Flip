@@ -1,0 +1,105 @@
+name: Vérifie et met en ligne
+
+# PR : types, interface et image, sans rien publier.
+# master : image envoyée au registre privé, puis stack Portainer mise à jour.
+# Tant que les secrets manquent (docker/prod.env.example), rien n'est publié et le run reste vert.
+on:
+  pull_request:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+
+      - name: Publier ou non
+        id: mode
+        env:
+          READY: ${{ secrets.REGISTRY_URL != '' && secrets.REGISTRY_USERNAME != '' && secrets.REGISTRY_PASSWORD != '' && secrets.PORTAINER_URL != '' && secrets.PORTAINER_API != '' && secrets.ENDPOINT_ID != '' && secrets.APP_HOST != '' && secrets.APP_PASSWORD != '' && secrets.POSTGRES_PASSWORD != '' }}
+          REGISTRY_URL: ${{ secrets.REGISTRY_URL }}
+        run: |
+          TAG="sha-${GITHUB_SHA::7}"
+          PUBLISH=false
+          if [ "$GITHUB_REF" = refs/heads/master ]; then
+            if [ "$READY" = true ]; then PUBLISH=true
+            else echo "::notice::Mise en ligne ignorée : il manque des secrets, voir docker/prod.env.example."; fi
+          fi
+          {
+            echo "tag=$TAG"
+            echo "publish=$PUBLISH"
+            echo "image=${REGISTRY_URL:-local}/poeflip:$TAG"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Connexion au registre
+        if: steps.mode.outputs.publish == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ secrets.REGISTRY_URL }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: docker/Dockerfile
+          build-args: VERSION=${{ steps.mode.outputs.tag }}
+          load: ${{ steps.mode.outputs.publish != 'true' }}
+          push: ${{ steps.mode.outputs.publish == 'true' }}
+          tags: ${{ steps.mode.outputs.publish == 'true' && steps.mode.outputs.image || 'poeflip:essai' }}
+          provenance: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Démarre la vraie stack, sans Traefik : seule vérification de l'image avant la mise en ligne.
+      - name: Essai de la stack
+        if: steps.mode.outputs.publish != 'true'
+        env:
+          REGISTRY_URL: essai.local
+          TAG: ${{ steps.mode.outputs.tag }}
+          APP_HOST: essai.local
+          APP_PASSWORD: mot-de-passe-d-essai
+          POSTGRES_PASSWORD: essai
+        run: |
+          docker tag poeflip:essai "essai.local/poeflip:$TAG"
+          docker network create proxy
+          docker compose -f docker/compose.prod.yml up -d --wait --wait-timeout 120 || {
+            docker compose -f docker/compose.prod.yml logs; exit 1; }
+          ask() { docker exec poeflip-app wget -qO- "$@" 2>&1; }
+          ask http://127.0.0.1:8787/health | grep -F "$TAG"
+          ask http://127.0.0.1:8787/ | grep -F 401
+          ask "http://moi:$APP_PASSWORD@127.0.0.1:8787/" | grep -F '<title>PoeFlip'
+
+      - name: Mise en ligne
+        if: steps.mode.outputs.publish == 'true'
+        run: ./docker/deploy.sh
+        env:
+          TAG: ${{ steps.mode.outputs.tag }}
+          PORTAINER_URL: ${{ secrets.PORTAINER_URL }}
+          PORTAINER_API: ${{ secrets.PORTAINER_API }}
+          ENDPOINT_ID: ${{ secrets.ENDPOINT_ID }}
+          REGISTRY_URL: ${{ secrets.REGISTRY_URL }}
+          APP_HOST: ${{ secrets.APP_HOST }}
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}

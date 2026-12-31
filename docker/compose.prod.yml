@@ -1,0 +1,71 @@
+# Stack de production, envoyée à Portainer par docker/deploy.sh.
+# Portainer remplace les ${VAR} : aucun secret n'est écrit ici, le dépôt est public.
+name: poeflip
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: '10m'
+    max-file: '3'
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: poeflip-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: poeflip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: poeflip
+    # Les requêtes parallèles dépassent parfois les 64 Mo que Docker accorde par défaut.
+    shm_size: 256m
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - internal
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U poeflip -d poeflip']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    logging: *logging
+
+  app:
+    image: ${REGISTRY_URL:?}/poeflip:${TAG:?}
+    container_name: poeflip-app
+    restart: unless-stopped
+    init: true
+    environment:
+      # Nom du conteneur et non « postgres » : ce nom peut exister aussi sur le réseau proxy.
+      DATABASE_URL: postgres://poeflip:${POSTGRES_PASSWORD:?}@poeflip-postgres:5432/poeflip
+      APP_PASSWORD: ${APP_PASSWORD:?}
+    networks:
+      - internal
+      - proxy
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1:8787/health']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.docker.network=proxy'
+      - 'traefik.http.routers.poeflip.rule=Host(`${APP_HOST:?}`)'
+      - 'traefik.http.routers.poeflip.entrypoints=https'
+      - 'traefik.http.routers.poeflip.tls.certresolver=cloudflare'
+      - 'traefik.http.services.poeflip.loadbalancer.server.port=8787'
+    logging: *logging
+
+networks:
+  internal:
+  # Réseau de Traefik, déjà présent sur le serveur.
+  proxy:
+    external: true
+
+volumes:
+  pgdata:
