@@ -4,6 +4,7 @@
 // « npm run dev » lance aussi l'import automatique de chaque nouvelle heure.
 import { pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { cleanEndedLeagues } from './cleanup'
 import { migrate, pool } from './db'
 import { loadGoldFees } from './gold'
 
@@ -145,11 +146,12 @@ async function fillNames(): Promise<void> {
   console.log(`${known.length}/${rows.length} nom(s) d'objet résolu(s)`)
 }
 
-/** Importe les heures manquantes, puis complète noms et taxes. */
+/** Importe les heures manquantes, complète noms et taxes, puis efface les ligues terminées. */
 export async function sync(days: number): Promise<void> {
   await catchUp(days)
   await fillNames()
   await loadGoldFees()
+  await cleanEndedLeagues()
 }
 
 /** Synchronise tout de suite, puis après chaque heure pile. Ne rend jamais la main. */

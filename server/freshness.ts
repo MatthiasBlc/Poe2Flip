@@ -1,11 +1,11 @@
 // Dit quelles données figées sont périmées, sans rien modifier :  npm run fraicheur
 // Code de sortie 0 même s'il y a des alertes : c'est un rapport, pas un test.
 import { readdir, readFile } from 'node:fs/promises'
+import { PERMANENT } from './cleanup'
 
 const HEADERS = { 'User-Agent': 'poe2-flip-finder/0.2' }
 /** Au-delà, une donnée se relit même sans nouvelle ligue. */
 const MAX_DAYS = 45
-const PERMANENT = /^(HC )?(Standard|Hardcore|Early Access)$/
 
 interface Dated { checkedAt?: string; fetchedAt?: string; league?: string }
 const read = async <T>(name: string) =>

@@ -36,6 +36,7 @@ Il n'y a pas de tests automatisés : vérifier avec `typecheck`, le backtest pou
 ## Architecture
 
 - `server/` : TypeScript lancé par tsx. `main.ts` (API HTTP et import), `collect.ts` (relevés GGG),
+  `cleanup.ts` (efface les relevés d'une ligue terminée, 48 relevés après sa disparition et une fois la suivante lancée),
   `market.ts` (exécute les fichiers SQL), `web.ts` (mot de passe et interface compilée), `backtest.ts`.
 - `server/sql/` : le calcul. `base.sql`, puis `venues.sql`, puis `venues-live.sql` (affichage) ou
   `venues-*backtest.sql`. `venues.sql` est partagé : le modifier change l'affichage et le backtest.
