@@ -1,0 +1,11 @@
+.git
+.github
+.claude
+node_modules
+dist
+archive
+docs
+memory
+*.md
+.env*
+*.tsbuildinfo
