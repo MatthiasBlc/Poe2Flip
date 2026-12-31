@@ -61,6 +61,7 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
 ## Décisions prises
 
 - Postgres plutôt que SQLite.
+- Matthias ne joue que dans les ligues temporaires : Standard, Hardcore et Early Access ne sont ni importées ni gardées.
 - Le cœur est le choix de la bonne devise pour **un seul ordre** (vendre ou acheter). Les boucles
   d'arbitrage ont été écartées : trop coûteuses en or, ou fondées sur des pics qui disparaissent.
   Elles ne restent que dans le backtest.

@@ -1,7 +1,8 @@
-// Efface les relevés des ligues terminées, une fois la ligue suivante lancée. Effacement définitif.
+// Efface les relevés des ligues permanentes, et ceux des ligues terminées une fois la suivante lancée.
+// Effacement définitif.
 import { pool } from './db'
 
-/** Ligues sans fin : jamais effacées. */
+/** Ligues sans fin : ni importées, ni gardées. */
 export const PERMANENT = /^(HC )?(Standard|Hardcore|Early Access)$/
 /** Nombre de relevés récents, non vides, où la ligue terminée doit être totalement absente. */
 const WINDOW = 48
@@ -32,14 +33,19 @@ async function endedLeagues(): Promise<League[]> {
   return temporary.filter((l) => !alive.has(family(l.name)) && l.first.getTime() < newest)
 }
 
-export async function cleanEndedLeagues(): Promise<void> {
-  const ended = await endedLeagues()
-  if (ended.length === 0) return
-  const ids = ended.map((l) => l.id)
+async function permanentLeagues(): Promise<Pick<League, 'id' | 'name'>[]> {
+  const { rows } = await pool.query<{ id: number; name: string }>('SELECT id, name FROM leagues')
+  return rows.filter((l) => PERMANENT.test(l.name))
+}
+
+export async function cleanLeagues(): Promise<void> {
+  const useless = [...await permanentLeagues(), ...await endedLeagues()]
+  if (useless.length === 0) return
+  const ids = useless.map((l) => l.id)
   // Les heures restent dans « digests », sinon l'import irait les rechercher.
   const { rowCount } = await pool.query('DELETE FROM market_hours WHERE league_id = ANY($1)', [ids])
   await pool.query('DELETE FROM leagues WHERE id = ANY($1)', [ids])
-  console.log(`Ligue(s) terminée(s) effacée(s) : ${ended.map((l) => l.name).join(', ')} (${rowCount} lignes)`)
-  // Rend la place au disque. Bloque les lectures quelques secondes : il ne reste que peu de lignes.
+  console.log(`Ligue(s) effacée(s) : ${useless.map((l) => l.name).join(', ')} (${rowCount} lignes)`)
+  // Rend la place au disque. Bloque les lectures le temps de recopier les lignes gardées.
   await pool.query('VACUUM (FULL, ANALYZE) market_hours')
 }

@@ -64,10 +64,11 @@ const loot = (league: string) => hourly('loot', league, async (hour) => ({
   })).filter((r) => LOOT.has(r.name)),
 }))
 
+// Entre deux ligues, les relevés sont vides : on garde la dernière ligue connue.
 async function leagues(): Promise<unknown> {
   const { rows } = await pool.query(
     `SELECT l.name FROM market_hours m JOIN leagues l ON l.id = m.league_id
-     WHERE hour > (SELECT max(hour) FROM digests) - interval '24 hours' AND vol_a > 0
+     WHERE hour > (SELECT max(hour) FROM digests WHERE markets > 0) - interval '24 hours' AND vol_a > 0
      GROUP BY l.name ORDER BY count(*) DESC`,
   )
   return rows.map((r) => r.name)
