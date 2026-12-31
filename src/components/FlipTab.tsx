@@ -4,6 +4,7 @@ import { fetchFlips, type Flip, type Values } from '@/api/client'
 import { formatBig, formatPct, formatQty, shortHub } from '@/lib/format'
 import { ItemIcon, ItemName } from '@/lib/icons'
 import { Price, Rate } from './Price'
+import { Track } from './Track'
 import { field, Info, Lead, Missing, Pill, Table, Td, Th, Warn } from './ui'
 
 const PAGE = 50
@@ -41,10 +42,13 @@ export function FlipTab({ values, league }: { values?: Values; league: string })
 
   return (
     <div className="flex flex-col gap-4">
-      <Lead info="Prix tirés de ventes réelles, avec une marge de sécurité. Le gain compte le retour à ta monnaie de départ. En tête : ce qui rapporte le plus par heure.">
-        Achète avec une monnaie, <strong className="text-orange-300">revends contre une autre</strong>.
-      </Lead>
-      <Warn info="Vérifié sur 14 jours de Conquerors of Wraeclast en SC : 82 % de flips gagnants la première semaine, 91 % la seconde, en achetant une heure après et en revendant l’heure suivante. À mi-chemin du pire prix de l’heure, il ne reste presque rien.">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+        <Lead info="Prix tirés de ventes réelles, avec une marge de sécurité. Le gain compte le retour à ta monnaie de départ. En tête : ce qui rapporte le plus par heure.">
+          Achète avec une monnaie, <strong className="text-orange-300">revends contre une autre</strong>.
+        </Lead>
+        <Track tab="flip" league={league} />
+      </div>
+      <Warn info="Vérifié sur 14 jours : à mi-chemin du pire prix de l’heure, il ne reste presque rien.">
         N’accepte pas moins bien que ces prix : le gain disparaît vite.
       </Warn>
       {coins && <CoinsOnly flip={coins} />}

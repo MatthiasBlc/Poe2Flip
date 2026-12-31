@@ -31,6 +31,26 @@ const VIEWS = {
 }
 export type View = keyof typeof VIEWS
 
+/** Ce que les conseils affichés ont donné aux heures suivantes, par ligue. Environ 6 s par requête : hors de `VIEWS`. */
+const tracks = new Map<string, { hour: Date; items: object[] }>()
+
+async function computeTrack(league: string): Promise<void> {
+  const hour = await lastHour(league)
+  if (tracks.get(league)?.hour.getTime() === hour.getTime()) return
+  const opts = { league, share: 0.1 }
+  tracks.set(league, {
+    hour,
+    items: [
+      // 7 jours de conseils, 3 h pour les vérifier et le recul dont chaque signal a besoin.
+      ...await queryMarket<object>(['flips.sql', 'track-flips.sql', 'track.sql'], { ...opts, since: since(hour, 185) }),
+      ...await queryMarket<object>(['venues.sql', 'track-venues.sql', 'track.sql'], { ...opts, since: since(hour, 171) }),
+    ],
+  })
+}
+
+/** Dernier bilan prêt, ou null : ne fait jamais attendre l'app. */
+export const track = (league: string) => tracks.get(league) ?? null
+
 /** Les vues d'une ligue pour une même heure ; une vue en échec manque et se recalcule à la demande. */
 interface Snapshot { hour: Date; views: Map<View, Promise<object>> }
 const snapshots = new Map<string, Snapshot>()
@@ -104,5 +124,8 @@ export async function refreshViews(): Promise<void> {
     console.log(`${league} : vues prêtes en ${((Date.now() - start) / 1000).toFixed(1)} s`)
   }
   for (const league of snapshots.keys()) if (!names.includes(league)) snapshots.delete(league)
+  for (const league of tracks.keys()) if (!names.includes(league)) tracks.delete(league)
   current = names
+  // En dernier, une fois les nouveaux prix servis : l'ancien bilan reste affiché en attendant.
+  for (const league of names) await computeTrack(league).catch((err) => console.error(`Suivi des conseils, ${league} :`, err))
 }

@@ -88,6 +88,10 @@ L'API `trade2/exchange` répond 401 sans connexion : ne pas bâtir dessus.
   objets de boss et du butin général, toujours en confiance faible car elle ignore le temps passé.
 - Alertes (`src/lib/alerts.ts`) : notifications du navigateur, app ouverte dans un onglet. Seuil de 5 div par heure,
   une affaire n'est annoncée qu'à son apparition (12 h sans elle). Discord reporté par Matthias.
+- Suivi des conseils (`server/sql/track*.sql`, `src/components/Track.tsx`) : les 20 premiers conseils de chaque heure de Flip,
+  Vendre et Acheter, recalculés avec le code actuel sur 7 jours et comparés aux ventes suivantes, avec les règles du backtest.
+  Une seule ligne par onglet, rien sur l'accueil : Matthias n'en veut pas si ça pollue l'app. Calculé hors de `VIEWS`,
+  après la mise en service des nouveaux prix, pour ne jamais les retarder.
 - Partout où une monnaie est plus avantageuse qu'une autre, le montrer avec `BetterHub` (`src/components/Price.tsx`) : vert
   pour vendre, bleu pour acheter. Objets : mêmes filtres que Vendre et Acheter (`betterHubs`). Entre divine, chaos et
   exalted : à partir de 5 % d'écart entre prix moyens (`hubChange`, vérifié par `--only hubs`) ; au prix prudent, l'écart disparaît.
