@@ -1,6 +1,6 @@
 {
  "source": "https://poe2db.tw/us/",
- "fetchedAt": "2026-12-29T13:07:14.589Z",
+ "fetchedAt": "2027-01-02T07:17:36.685Z",
  "league": "Conquerors of Wraeclast",
  "uniques": [
   "Ab Aeterno",
@@ -678,7 +678,9 @@
   {
    "name": "Fate of the Vaal",
    "url": "https://poe2db.tw/us/Fate_of_the_Vaal_league",
-   "bosses": [],
+   "bosses": [
+    "Atziri, the Red Queen"
+   ],
    "items": [
     "Core Destabiliser",
     "Vaal Armourer's Infuser",
@@ -798,19 +800,19 @@
   },
   {
    "name": "Atziri's Contempt",
-   "source": "Fate of the Vaal"
+   "source": "Atziri, the Red Queen"
   },
   {
    "name": "Atziri's Rule",
-   "source": "Fate of the Vaal"
+   "source": "Atziri, the Red Queen"
   },
   {
    "name": "Atziri's Splendour",
-   "source": "Fate of the Vaal"
+   "source": "Atziri, the Red Queen"
   },
   {
    "name": "Atziri's Step",
-   "source": "Fate of the Vaal"
+   "source": "Atziri, the Red Queen"
   },
   {
    "name": "Belmund's Bandolier",
@@ -870,7 +872,7 @@
   },
   {
    "name": "Drillneck",
-   "source": "Fate of the Vaal"
+   "source": "Atziri, the Red Queen"
   },
   {
    "name": "Eshtera's Path",
@@ -886,7 +888,7 @@
   },
   {
    "name": "Flesh Crucible",
-   "source": "Fate of the Vaal"
+   "source": "Atziri, the Red Queen"
   },
   {
    "name": "Forgotten Warden",
@@ -910,7 +912,7 @@
   },
   {
    "name": "Grip of Kulemak",
-   "source": "Abyss"
+   "source": "Vessel of Kulemak"
   },
   {
    "name": "Hand of Wisdom and Action",
@@ -931,6 +933,10 @@
   {
    "name": "Horror's Flight",
    "source": "The Raven Trickster"
+  },
+  {
+   "name": "Immaculate Adherence",
+   "source": "The Arbiter of Divinity"
   },
   {
    "name": "Ingenuity",
@@ -1122,7 +1128,7 @@
   },
   {
    "name": "The Unborn Lich",
-   "source": "Abyss"
+   "source": "Vessel of Kulemak"
   },
   {
    "name": "The Unleashed",
@@ -1138,7 +1144,7 @@
   },
   {
    "name": "Undying Hate",
-   "source": "Abyss"
+   "source": "Vessel of Kulemak"
   },
   {
    "name": "Unforeseen Consequences",

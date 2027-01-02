@@ -1,50 +1,62 @@
 {
  "source": "https://farmofexile.com/poe2/strategies",
- "checkedAt": "2026-12-29",
+ "checkedAt": "2027-01-02",
  "league": "Conquerors of Wraeclast",
- "raw": ["Divine Orb", "Chaos Orb", "Exalted Orb", "Greater Chaos Orb", "Perfect Chaos Orb", "Greater Exalted Orb", "Perfect Exalted Orb", "Orb of Annulment", "Fracturing Orb", "Orb of Chance", "Greater Jeweller's Orb", "Perfect Jeweller's Orb", "Perfect Orb of Transmutation", "Perfect Orb of Augmentation"],
+ "raw": ["Divine Orb", "Chaos Orb", "Exalted Orb", "Greater Chaos Orb", "Perfect Chaos Orb", "Greater Exalted Orb", "Perfect Exalted Orb", "Orb of Annulment", "Fracturing Orb", "Orb of Chance", "Greater Jeweller's Orb", "Perfect Jeweller's Orb", "Perfect Orb of Transmutation", "Perfect Orb of Augmentation", "Greater Regal Orb", "Perfect Regal Orb", "Orb of Alchemy", "Vaal Orb", "Glassblower's Bauble", "Blacksmith's Whetstone", "Armourer's Scrap", "Arcanist's Etcher", "Gemcutter's Prism"],
  "sessions": [
   {
    "content": "Expedition", "title": "Juiced Grand Expedition", "author": "efrything",
    "url": "https://farmofexile.com/poe2/article/juiced-grand-expedition-farm",
-   "runs": 67, "divPerHour": 53.7, "rawNoted": true,
+   "runs": 67, "divPerHour": 52.3, "rawNoted": true,
    "loot": { "Divine Orb": 162, "Chaos Orb": 485, "Greater Chaos Orb": 60, "Perfect Chaos Orb": 4, "Perfect Exalted Orb": 27, "Orb of Annulment": 29, "Fracturing Orb": 3, "Perfect Orb of Augmentation": 6, "Astrid's Creativity": 4, "Perfect Flux": 1 }
   },
   {
    "content": "Ritual", "title": "Omens et Head of the King", "author": "Warlug",
    "url": "https://farmofexile.com/poe2/article/ritual-omen-farming-with-head-of-the-king-chains",
-   "runs": 10, "divPerHour": 50.2, "rawNoted": false,
+   "runs": 10, "divPerHour": 54.3, "rawNoted": false,
    "loot": { "Omen of Whittling": 3, "Omen of Sinistral Annulment": 1, "Omen of Dextral Annulment": 1, "Omen of Sanctification": 2, "Omen of Dextral Crystallisation": 1, "Omen of Sinistral Crystallisation": 1, "Omen of the Blessed": 1, "Omen of Catalysing Exaltation": 5 }
   },
   {
    "content": "Ritual", "title": "Rituels en ville", "author": "FGKorbyn21",
    "url": "https://farmofexile.com/poe2/article/ritual-farming-in-cities",
-   "runs": 6, "divPerHour": 39.8, "rawNoted": true,
+   "runs": 6, "divPerHour": 29.2, "rawNoted": true,
    "loot": { "Omen of Whittling": 2, "Omen of Dextral Erasure": 1, "Omen of Dextral Crystallisation": 3, "Omen of Sinistral Crystallisation": 1, "Call of the Shadows": 6, "Perfect Jeweller's Orb": 1, "Greater Jeweller's Orb": 1, "Divine Orb": 3, "Cryptic Key": 2 }
   },
   {
    "content": "Breach", "title": "Breach Hive", "author": "ImSidVicious",
    "url": "https://farmofexile.com/poe2/article/breach-hive-farm",
-   "runs": 50, "divPerHour": 29.7, "rawNoted": true,
-   "loot": { "Breachlord Sac": 8, "Exalted Orb": 438, "Chaos Orb": 228, "Divine Orb": 38, "Greater Exalted Orb": 23, "Orb of Chance": 13, "Perfect Jeweller's Orb": 9, "Perfect Orb of Transmutation": 9, "Perfect Orb of Augmentation": 8, "Greater Chaos Orb": 5, "Orb of Annulment": 4, "Perfect Exalted Orb": 3, "Essence of the Breach": 12, "Perfect Essence of Battle": 6 }
+   "runs": 50, "divPerHour": 29.2, "rawNoted": true,
+   "loot": { "Breachlord Sac": 8, "Exalted Orb": 438, "Chaos Orb": 228, "Divine Orb": 38, "Greater Exalted Orb": 23, "Orb of Chance": 13, "Perfect Jeweller's Orb": 9, "Perfect Orb of Transmutation": 9, "Perfect Orb of Augmentation": 8, "Greater Chaos Orb": 5, "Orb of Annulment": 4, "Perfect Exalted Orb": 3, "Essence of the Breach": 12, "Perfect Essence of Battle": 6, "Esh's Prowess": 1, "Breachlord's Amalgam": 1 }
   },
   {
    "content": "Abyss", "title": "Omens et invitations (Amanamu)", "author": "MisoxShiru",
    "url": "https://farmofexile.com/poe2/article/amanamu-abyss-farming-for-omens-and-invitations",
-   "runs": 20, "divPerHour": 26.1, "rawNoted": false,
+   "runs": 20, "divPerHour": 29, "rawNoted": false,
    "loot": { "Omen of Light": 1, "Omen of Abyssal Echoes": 4, "Kulemak's Invitation": 6 }
   },
   {
    "content": "Abyss", "title": "Abysses en ville (Ulaman)", "author": "Redviles",
    "url": "https://farmofexile.com/poe2/article/abyss-city-farm-with-ulaman",
-   "runs": 30, "divPerHour": 18.4, "rawNoted": true,
+   "runs": 30, "divPerHour": 20, "rawNoted": true,
    "loot": { "Divine Orb": 60, "Omen of Light": 2.5, "Omen of Abyssal Echoes": 0.5 }
   },
   {
-   "content": "The Trial of Chaos", "title": "Épreuves de 30 salles", "author": null,
+   "content": "The Trial of Chaos", "title": "Épreuves de 30 salles", "author": "Gooseferatu003",
    "url": "https://farmofexile.com/poe2/article/trial-of-chaos-30-round-farm",
-   "runs": 10, "divPerHour": 20.2, "rawNoted": true,
+   "runs": 10, "divPerHour": 20, "rawNoted": true,
    "loot": { "Divine Orb": 13, "Chaos Orb": 229, "Perfect Exalted Orb": 2, "Orb of Annulment": 6, "Greater Chaos Orb": 3, "Jiquani's Soul Core of Severing": 1, "Opiloti's Soul Core of Assault": 2, "Tzamoto's Soul Core of Ferocity": 2, "Jiquani's Soul Core of Malediction": 1, "Soul Core of Azcapa": 3 }
+  },
+  {
+   "content": "Breach", "title": "Catalyseurs en ville", "author": "Deathboi523",
+   "url": "https://farmofexile.com/poe2/article/breach-catalyst-city-farm",
+   "runs": 20, "divPerHour": 49.1, "rawNoted": true,
+   "loot": { "Divine Orb": 15, "Exalted Orb": 240, "Greater Exalted Orb": 5, "Chaos Orb": 55, "Greater Chaos Orb": 3, "Greater Regal Orb": 6, "Perfect Regal Orb": 1, "Perfect Orb of Transmutation": 3, "Perfect Orb of Augmentation": 6, "Greater Jeweller's Orb": 6, "Perfect Jeweller's Orb": 2, "Orb of Alchemy": 101, "Orb of Chance": 5, "Orb of Annulment": 7, "Vaal Orb": 42, "Glassblower's Bauble": 6, "Blacksmith's Whetstone": 38, "Armourer's Scrap": 42, "Arcanist's Etcher": 13, "Gemcutter's Prism": 19, "Adaptive Catalyst": 30, "Carapace Catalyst": 52, "Chayula's Catalyst": 9, "Esh's Catalyst": 30, "Flesh Catalyst": 58, "Necrotic Catalyst": 18, "Neural Catalyst": 35, "Reaver Catalyst": 19, "Sibilant Catalyst": 38, "Skittering Catalyst": 10, "Tul's Catalyst": 34, "Uul-Netol's Catalyst": 23, "Xoph's Catalyst": 35, "Refined Adaptive Catalyst": 4, "Refined Carapace Catalyst": 21, "Refined Chayula's Catalyst": 3, "Refined Esh's Catalyst": 5, "Refined Flesh Catalyst": 12, "Refined Necrotic Catalyst": 8, "Refined Neural Catalyst": 13, "Refined Reaver Catalyst": 7, "Refined Sibilant Catalyst": 2, "Refined Tul's Catalyst": 5, "Refined Xoph's Catalyst": 6 }
+  },
+  {
+   "content": "Expedition", "title": "Expedition avec 200 % de Delirium", "author": "efrything",
+   "url": "https://farmofexile.com/poe2/article/200-delirium-expedition-farm",
+   "runs": 40, "divPerHour": 47.1, "rawNoted": true,
+   "loot": { "Divine Orb": 177, "Chaos Orb": 555, "Greater Chaos Orb": 78, "Perfect Chaos Orb": 6, "Exalted Orb": 1880, "Greater Exalted Orb": 94, "Perfect Exalted Orb": 7, "Orb of Annulment": 54, "Perfect Orb of Augmentation": 25, "Uncut Skill Gem (Level 20)": 1, "Expedition Logbook": 43 }
   }
  ]
 }
