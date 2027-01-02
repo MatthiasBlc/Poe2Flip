@@ -156,6 +156,8 @@ const mechanics = await Promise.all(MECHANICS.map(async ([name, path]) => {
 }))
 // Zarokh n'est pas dans le menu de sa page (elle n'en a pas).
 mechanics.find((m) => m.name === 'Trial of the Sekhemas')!.bosses = ['Zarokh, the Temporal']
+// Le menu de Fate of the Vaal n'a pas de rubrique Boss : sans elle, le butin d'Atziri quitterait ce contenu.
+mechanics.find((m) => m.name === 'Fate of the Vaal')!.bosses = ['Atziri, the Red Queen']
 
 // Banc de reforge : 3 objets identiques en donnent 1. src/lib/reforge.ts choisit ce qui est affiché.
 const bench = (await page('Reforging_Bench')).split('X of a Kind Recipe')[1]?.split('</table>')[0] ?? ''
